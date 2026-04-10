@@ -25,7 +25,6 @@ templ heroSection(images []model.ClinicImage) {
 	<div
 		id="home"
 		class="w-full h-full mb-16 md:mb-0 lg:pt-0 relative bg-black"
-		x-data={ "{ currentIndex: 0, images: " + marshalImages(images) + ", init() { setInterval(() => { this.currentIndex = (this.currentIndex + 1) % this.images.length; }, 5000); } }" }
 	>
 		<div class="max-w-[1280px] h-full w-full mx-auto">
 			<div class="flex flex-col h-full md:flex-row relative z-10">
@@ -33,7 +32,7 @@ templ heroSection(images []model.ClinicImage) {
 				<div class="relative h-full mt-16 md:w-1/2 xl:mt-10 flex items-center justify-center">
 					<div class="h-svh md:h-full lg:h-lvh">
 						<img
-							src="/public/assets/torrealba-negro.jpg"
+							src="../../public/assets/torrealba-negro.jpg"
 							class="h-full object-contain"
 							alt="Logo T"
 						/>
@@ -54,26 +53,33 @@ templ heroSection(images []model.ClinicImage) {
 					</div>
 				</div>
 				<!-- Right - Image Carousel -->
-				<div class="relative md:w-1/2 flex items-center justify-center bg-black">
-					<template x-for="(image, index) in images" :key="index">
-						<div
-							x-show="currentIndex === index"
-							x-transition:enter="transition ease-out duration-500"
-							x-transition:enter-start="opacity-5 translate-x-4"
-							x-transition:enter-end="opacity-100 translate-x-0"
-							x-transition:leave="transition ease-in duration-500"
-							x-transition:leave-start="opacity-100 translate-x-0"
-							x-transition:leave-end="opacity-5 -translate-x-4"
-							class="h-full w-full items-center flex absolute inset-0"
-						>
-							<img
-								:src="image.Src"
-								:alt="image.Alt"
-								class="object-cover z-1 rounded-sm w-full h-full cursor-pointer"
-								@click="currentIndex = (currentIndex + 1) % images.length"
-							/>
-						</div>
-					</template>
+				<div
+					class="relative md:w-1/2 flex items-center justify-center bg-black"
+					x-data={ "{ currentIndex: 0, images: " + marshalImages(images) + "}" }
+					x-init="setInterval(() => currentIndex = (currentIndex + 1) % images.length, 5000); images.forEach(img => { new Image().src = img.Src; })"
+				>
+					<div class="grid w-full" style="grid-template: 1fr / 1fr;">
+						<template x-for="(image, index) in images" :key="index">
+							<div
+								x-cloak
+								x-show="currentIndex === index"
+								x-transition:enter="transition ease-out duration-500 delay-500"
+								x-transition:enter-start="opacity-0 translate-x-5"
+								x-transition:enter-end="opacity-100 translate-x-0"
+								x-transition:leave="transition ease-in duration-500"
+								x-transition:leave-start="opacity-100 translate-x-0"
+								x-transition:leave-end="opacity-0 -translate-x-5"
+								class="col-start-1 row-start-1 flex items-center justify-center"
+							>
+								<img
+									:src="image.Src"
+									:alt="image.Alt"
+									class="object-cover z-1 rounded-sm w-full cursor-pointer"
+									@click="currentIndex = (currentIndex + 1) % images.length"
+								/>
+							</div>
+						</template>
+					</div>
 				</div>
 			</div>
 			<!-- Decorative SVG -->
