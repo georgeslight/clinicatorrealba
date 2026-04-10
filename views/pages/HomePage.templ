@@ -1,0 +1,388 @@
+package pages
+
+import (
+	"clinica-torrealba-go/internal/model"
+	"encoding/json"
+)
+
+func marshalImages(images []model.ClinicImage) string {
+	b, _ := json.Marshal(images)
+	return string(b)
+}
+
+templ HomePage(data model.HomeData) {
+	<main>
+		@heroSection(data.ClinicImages)
+		@teamSection(data.Team)
+		@specialitiesSection(data.Specialities)
+		@partnersSection(data.Partners)
+		@bookingSection()
+		@contactSection()
+	</main>
+}
+
+templ heroSection(images []model.ClinicImage) {
+	<div
+		id="home"
+		class="w-full h-full mb-16 md:mb-0 lg:pt-0 relative bg-black"
+		x-data={ "{ currentIndex: 0, images: " + marshalImages(images) + ", init() { setInterval(() => { this.currentIndex = (this.currentIndex + 1) % this.images.length; }, 5000); } }" }
+	>
+		<div class="max-w-[1280px] h-full w-full mx-auto">
+			<div class="flex flex-col h-full md:flex-row relative z-10">
+				<!-- Left - Logo + Text Overlay -->
+				<div class="relative h-full mt-16 md:w-1/2 xl:mt-10 flex items-center justify-center">
+					<div class="h-svh md:h-full lg:h-lvh">
+						<img
+							src="/public/assets/torrealba-negro.jpg"
+							class="h-full object-contain"
+							alt="Logo T"
+						/>
+					</div>
+					<div class="absolute top-0 left-0 h-full w-full bg-black bg-opacity-50 px-8 md:px-10 lg:px-16 lg:pb-16 text-[#ecf0f3] flex flex-col justify-center text-center">
+						<h1 class="hidden">
+							Clínica Dental Santiago | Dentista Santiago | Las Condes | Huechuraba
+						</h1>
+						<h2 class="uppercase font-light pb-[5%]">
+							<span class="font-bold text-center">Bienvenidos</span> a Clínica Dental Torrealba | Santiago
+						</h2>
+						<p class="text-xl text-wrap overflow-auto">
+							Somos una clínica odontológica y estética en la cual contamos
+							con un equipo de especialistas, lo que permite entregar a
+							nuestros pacientes todos los tratamientos necesarios para su
+							salud dental de manera integral.
+						</p>
+					</div>
+				</div>
+				<!-- Right - Image Carousel -->
+				<div class="relative md:w-1/2 flex items-center justify-center bg-black">
+					<template x-for="(image, index) in images" :key="index">
+						<div
+							x-show="currentIndex === index"
+							x-transition:enter="transition ease-out duration-500"
+							x-transition:enter-start="opacity-5 translate-x-4"
+							x-transition:enter-end="opacity-100 translate-x-0"
+							x-transition:leave="transition ease-in duration-500"
+							x-transition:leave-start="opacity-100 translate-x-0"
+							x-transition:leave-end="opacity-5 -translate-x-4"
+							class="h-full w-full items-center flex absolute inset-0"
+						>
+							<img
+								:src="image.Src"
+								:alt="image.Alt"
+								class="object-cover z-1 rounded-sm w-full h-full cursor-pointer"
+								@click="currentIndex = (currentIndex + 1) % images.length"
+							/>
+						</div>
+					</template>
+				</div>
+			</div>
+			<!-- Decorative SVG -->
+			<div class="hidden md:block absolute bottom-0 inset-x-0 md:h-0 z-10 bg-transparent mx-auto">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 70 100"
+					preserveAspectRatio="none"
+					class="absolute bottom-[25%] h-[55px] lg:h-[100px] w-[100%] z-10"
+				>
+					<path d="M0 0 L50 90 L100 -50 V100 H0" fill="#ecf0f3"></path>
+				</svg>
+			</div>
+		</div>
+	</div>
+}
+
+templ teamSection(team []model.TeamMember) {
+	<div id="team" class="w-full py-16">
+		<div class="max-w-[1240px] mx-auto w-full h-full justify-center">
+			<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center">
+				Nuestro Equipo
+			</h2>
+			<div
+				class="w-full relative"
+				x-data="{
+					current: 0,
+					total: 0,
+					perView: 4,
+					init() {
+						this.total = this.$refs.track.children.length;
+						this.updatePerView();
+						window.addEventListener('resize', () => this.updatePerView());
+						setInterval(() => { this.next(); }, 5000);
+					},
+					updatePerView() {
+						if (window.innerWidth < 641) this.perView = 2;
+						else if (window.innerWidth < 1025) this.perView = 3;
+						else this.perView = 4;
+						if (this.current > this.total - this.perView) this.current = Math.max(0, this.total - this.perView);
+					},
+					next() {
+						if (this.current < this.total - this.perView) this.current++;
+						else this.current = 0;
+					},
+					prev() {
+						if (this.current > 0) this.current--;
+						else this.current = this.total - this.perView;
+					}
+				}"
+			>
+				<!-- Navigation buttons -->
+				<button @click="prev()" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-transparent shadow-none text-[#2cd5c4] hover:text-[#1bb3a6] p-2">
+					<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+					</svg>
+				</button>
+				<button @click="next()" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-transparent shadow-none text-[#2cd5c4] hover:text-[#1bb3a6] p-2">
+					<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+					</svg>
+				</button>
+				<!-- Slider track -->
+				<div class="overflow-hidden px-10">
+					<div
+						x-ref="track"
+						class="flex transition-transform duration-500 ease-in-out gap-6"
+						:style="'transform: translateX(-' + (current * (100 / perView)) + '%);'"
+					>
+						for _, member := range team {
+							<div class="flex-shrink-0" :style="'width: calc(' + (100 / perView) + '% - 1.5rem * ' + ((perView - 1) / perView) + ');'">
+								<div class="relative flex items-center justify-center h-auto w-full rounded-xl group">
+									<img class="rounded-md relative w-full" src={ member.Src } alt={ member.Alt } loading="lazy"/>
+									<div class="text-wrap absolute bottom-0 left-0 right-0 h-1/3 bg-[#132634] bg-opacity-80 transition-all duration-500 ease-in-out transform opacity-75 group-hover:opacity-100 rounded-b-md">
+										<h3 class="text-sm sm:text-base xl:text-xl text-white text-center px-1 pt-1.5 pb-0.5 sm:py-1.5 lg:py-3 text-wrap">
+											{ member.Title }
+										</h3>
+										<ul class="text-xs sm:text-sm xl:text-lg px-1 text-white text-center list m-auto w-fit leading-normal lg:leading-relaxed h-auto break-words text-wrap">
+											for _, desc := range member.Description {
+												<li>{ desc }</li>
+											}
+										</ul>
+									</div>
+								</div>
+							</div>
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+templ specialitiesSection(specialities []model.Speciality) {
+	<div id="specialities" class="w-full py-16">
+		<div class="max-w-[1240px] mx-auto w-full h-full flex-col justify-center">
+			<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center">
+				Nuestras especialidades
+			</h2>
+			<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-16">
+				for _, spec := range specialities {
+					<div class="rounded-md flex flex-col items-center max-w-[350px] mx-auto">
+						<a
+							href={ templ.SafeURL("/servicios/" + spec.Route) }
+							class="hover:underline underline-offset-2 decoration-2 hover:scale-105 ease-in-out duration-300"
+						>
+							<img
+								src={ spec.Src }
+								alt={ spec.Alt }
+								class="rounded-t-md"
+								loading="lazy"
+							/>
+							<div class="flex items-center justify-center py-3">
+								<h3 class="text-center font-didot font-bold text-xl">
+									{ spec.Title }
+								</h3>
+							</div>
+						</a>
+						<p class="text-center px-3">{ spec.Description }</p>
+					</div>
+				}
+			</div>
+		</div>
+	</div>
+}
+
+templ partnersSection(partners []model.Partner) {
+	<div class="w-full py-16">
+		<div class="mx-auto w-full h-full justify-center">
+			<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center text-2xl md:text-3xl">
+				Nuestros Partners
+			</h2>
+			<div
+				class="w-full px-5 sm:px-20 relative"
+				x-data="{
+					current: 0,
+					total: 0,
+					perView: 4,
+					init() {
+						this.total = this.$refs.partnerTrack.children.length;
+						this.updatePerView();
+						window.addEventListener('resize', () => this.updatePerView());
+						setInterval(() => { this.next(); }, 5000);
+					},
+					updatePerView() {
+						if (window.innerWidth < 641) this.perView = 2;
+						else if (window.innerWidth < 1025) this.perView = 3;
+						else this.perView = 4;
+						if (this.current > this.total - this.perView) this.current = Math.max(0, this.total - this.perView);
+					},
+					next() {
+						if (this.current < this.total - this.perView) this.current++;
+						else this.current = 0;
+					},
+					prev() {
+						if (this.current > 0) this.current--;
+						else this.current = this.total - this.perView;
+					}
+				}"
+			>
+				<div class="overflow-hidden">
+					<div
+						x-ref="partnerTrack"
+						class="flex transition-transform duration-500 ease-in-out gap-5"
+						:style="'transform: translateX(-' + (current * (100 / perView)) + '%);'"
+					>
+						for _, partner := range partners {
+							<div class="flex-shrink-0" :style="'width: calc(' + (100 / perView) + '% - 1.25rem * ' + ((perView - 1) / perView) + ');'">
+								<a href={ templ.SafeURL(partner.URL) } target="_blank" rel="noopener noreferrer">
+									<div class="relative flex items-center justify-center h-auto w-full rounded-xl group">
+										<img
+											class="rounded-md relative max-w-36 object-scale-down py-1"
+											src={ partner.Src }
+											alt={ partner.Alt }
+											loading="lazy"
+										/>
+									</div>
+								</a>
+							</div>
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+templ bookingSection() {
+	<div
+		id="booking"
+		class="relative w-full h-full my-16 border-[#e6e6e6] border-opacity-100 text-center mx-auto"
+	>
+		<div class="mx-auto max-w-[1280px] h-full flex-col justify-center grid grid-cols-1 md:grid-cols-3 gap-4">
+			<!-- Mobile overlay text -->
+			<div class="absolute z-10 md:hidden flex items-center justify-center inset-0">
+				<div class="relative mx-auto px-4 text-center">
+					<h2 class="font-didot tracking-widest uppercase pb-4 text-[#2cd5c4]">
+						Reserva tu cita
+					</h2>
+					<div class="hover:scale-105 ease-in-out duration-300">
+						<a
+							href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="px-8 py-2 font-bold text-white bg-[#2cd5c4] rounded-2xl hover:bg-[#1bb3a6]"
+						>
+							Agenda por Dentalink
+						</a>
+					</div>
+				</div>
+			</div>
+			<!-- Image -->
+			<div class="relative col-span-3 md:col-span-2">
+				<img
+					src="/public/images-clinic/monito_cut.jpg"
+					alt="monito"
+					class="w-full h-full object-fill md:max-h-96"
+				/>
+				<div class="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent to-[#ecf0f3] w-1/4 left-3/4"></div>
+			</div>
+			<!-- Desktop right side -->
+			<div class="hidden md:relative z-10 md:flex justify-center items-center bg-[#ecf0f3]">
+				<div class="max-w-[320px] mx-auto 2xl:ml-0 px-4">
+					<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] text-left pb-10">
+						Reserva tu cita
+					</h2>
+					<div class="hover:scale-105 ease-in-out duration-300">
+						<a
+							href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="w-full px-8 sm:px-4 lg:px-8 py-2 font-bold text-white bg-[#2cd5c4] rounded-2xl hover:bg-[#1bb3a6]"
+						>
+							Agenda por Dentalink
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+templ contactSection() {
+	<div
+		id="contact"
+		class="w-full max-w-full lg:max-w-screen-lg mx-auto py-16"
+	>
+		<div class="grid lg:grid-cols-8 gap-8">
+			<!-- Left -->
+			<div class="col-span-4 w-full h-full">
+				<div class="lg:p-4 h-full max-w-screen-vw flex items-center justify-center">
+					<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center">
+						¡Ven a conocernos!
+					</h2>
+				</div>
+			</div>
+			<!-- Right -->
+			<div class="col-span-4 w-full h-auto p-4">
+				<div>
+					<div class="px-6 py-2 flex items-start">
+						<div class="pt-1">
+							<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 384 512">
+								<path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"></path>
+							</svg>
+						</div>
+						<p>Av. Pedro Fontova 6651, Local 33, Huechuraba, Región Metropolitana</p>
+					</div>
+					<div class="px-6 py-2 flex items-start">
+						<div class="pt-1">
+							<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 384 512">
+								<path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"></path>
+							</svg>
+						</div>
+						<p>Av. la Dehesa 1201, Oficina 227, Torre Oriente, Región Metropolitana</p>
+					</div>
+					<a
+						href="/ubicacion"
+						class="inline-block bg-[#2cd5c4] hover:bg-[#1bb3a6] text-white py-1 px-4 rounded-2xl mt-1 ml-12 mb-4 text-center"
+					>
+						Ver Ubicación
+					</a>
+				</div>
+				<div class="px-6 py-2 flex items-start">
+					<div class="pt-1">
+						<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 512 512">
+							<path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"></path>
+						</svg>
+					</div>
+					<a href="tel:+569 4098 7902" class="hover:underline">+569 4098 7902</a>
+				</div>
+				<div class="px-6 py-2 flex items-start">
+					<div class="pt-1">
+						<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 512 512">
+							<path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path>
+						</svg>
+					</div>
+					<a href="mailto:clinicadentaltorrealba@gmail.com" target="_blank" rel="noopener noreferrer" class="hover:underline">
+						clinicadentaltorrealba@gmail.com
+					</a>
+				</div>
+				<div class="px-6 py-2 flex items-start">
+					<div class="pt-1">
+						<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 448 512">
+							<path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H64C28.7 64 0 92.7 0 128v16 48V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V192 144 128c0-35.3-28.7-64-64-64H344V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H152V24zM48 192H400V448c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192z"></path>
+						</svg>
+					</div>
+					<p>Lunes a Viernes de 9:00 a 19:30 hrs.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+}

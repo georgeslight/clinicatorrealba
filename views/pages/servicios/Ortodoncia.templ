@@ -1,0 +1,81 @@
+package servicios
+
+import "clinica-torrealba/internal/model"
+
+templ OrtodonciaPage() {
+	<div class="w-full h-full pb-1">
+		<div class="h-full w-full mx-auto">
+			<div class="bg-gradient-to-tl from-[#8F9BAB] to-[#E0E4E7] bg-opacity-75">
+				<div class="w-full max-w-[1280px] mx-auto grid md:grid-cols-2 gap-6">
+					<div class="col-span-1 relative flex flex-col justify-center items-center px-8 mt-16 md:mt-0">
+						<div class="w-full text-center flex flex-col items-center">
+							<h2 class="pt-0 sm:pt-8 text-center font-bold text-3xl md:text-4xl lg:text-5xl font-didot uppercase text-black tracking-widest">
+								Ortodoncia
+							</h2>
+							<div class="bg-[#2cd5c4] w-2/3 h-1 my-1"></div>
+						</div>
+						<div class="font-helvetica py-10 text-center lg:text-lg xl:text-xl">
+							<p class="leading-relaxed">
+								Especialidad de la odontología que se ocupa en tratar las
+								<span class="font-bold"> alteraciones maxilares </span> y
+								<span class="font-bold"> mal posición dentaria </span> en
+								niños, adolescentes y adultos. Logrando mejorar la higiene,
+								estética dental y autoestima del paciente.
+							</p>
+						</div>
+					</div>
+					<div class="col-span-1">
+						<img
+							class="object-cover z-1 rounded-sm h-full w-full"
+							src="/public/ortodoncia/ortodoncia.png"
+							alt="Foto Ortodoncia"
+						/>
+					</div>
+				</div>
+			</div>
+			<!-- Treatments -->
+			<div class="max-w-[1000px] 2xl:max-w-[1280px] mx-auto">
+				<div class="py-16 grid md:grid-cols-2 gap-6 mx-2 lg:mx-0">
+					for _, t := range model.GetOrtodonciaData()[:2] {
+						@treatmentCard(t)
+					}
+				</div>
+				<div class="flex-col justify-center md:w-1/2 items-center text-center object-center mx-2 md:mx-auto lg:px-2.5">
+					for _, t := range model.GetOrtodonciaData()[2:] {
+						@treatmentCard(t)
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+templ treatmentCard(t model.Treatment) {
+	<div class="w-full h-full shadow-sm shadow-gray-300 rounded-sm relative">
+		<div class="relative rounded-sm flex flex-col items-center mx-auto border-[1px] border-[#e6e6e6] border-opacity-50 h-full pb-20">
+			<div class="relative">
+				<img
+					src={ t.ImageSrc }
+					alt={ t.ImageAlt }
+					class="object-contain"
+				/>
+				<div class="absolute inset-0 bg-gradient-to-t from-[#ecf0f3] to-transparent top-1/2 h-1/2"></div>
+			</div>
+			<div class="w-full text-center flex flex-col items-center">
+				<h3 class="text-2xl font-medium font-didot">{ t.Name }</h3>
+				<div class="bg-[#2cd5c4] w-1/2 h-[2px] my-1"></div>
+				<p class="font-helvetica text-sm font-light pt-2 px-6">{ t.Description }</p>
+			</div>
+			<div class="absolute flex flex-col text-center items-center bottom-0 mb-4">
+				<a
+					href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="w-52 px-8 sm:px-4 lg:px-8 py-2 font-bold text-white bg-[#2cd5c4] rounded-sm hover:bg-[#1bb3a6] uppercase font-helvetica"
+				>
+					Pide Cita
+				</a>
+			</div>
+		</div>
+	</div>
+}

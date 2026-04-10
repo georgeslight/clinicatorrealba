@@ -1,0 +1,102 @@
+package servicios
+
+templ ServiceLayout(page templ.Component) {
+	<div class="w-full pt-20">
+		<div class="h-full w-full mx-auto">
+			<div class="flex-grow md:overflow-y-auto">
+				@page
+			</div>
+		</div>
+		@bookingCTA()
+		@serviceContact()
+	</div>
+}
+
+templ bookingCTA() {
+	<div
+		id="booking"
+		class="relative w-full h-full my-16 border-[#e6e6e6] border-opacity-100 text-center mx-auto"
+	>
+		<div class="mx-auto max-w-[1280px] h-full flex-col justify-center grid grid-cols-1 md:grid-cols-3 gap-4">
+			<div class="absolute z-10 md:hidden flex items-center justify-center inset-0">
+				<div class="relative mx-auto px-4 text-center">
+					<h2 class="font-didot tracking-widest uppercase pb-4 text-[#2cd5c4]">
+						Reserva tu cita
+					</h2>
+					<div class="hover:scale-105 ease-in-out duration-300">
+						<a href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda" target="_blank" rel="noopener noreferrer" class="px-8 py-2 font-bold text-white bg-[#2cd5c4] rounded-2xl hover:bg-[#1bb3a6]">
+							Agenda por Dentalink
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="relative col-span-3 md:col-span-2">
+				<img src="/public/images-clinic/monito_cut.jpg" alt="monito" class="w-full h-full object-fill md:max-h-96"/>
+				<div class="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent to-[#ecf0f3] w-1/4 left-3/4"></div>
+			</div>
+			<div class="hidden md:relative z-10 md:flex justify-center items-center bg-[#ecf0f3]">
+				<div class="max-w-[320px] mx-auto 2xl:ml-0 px-4">
+					<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] text-left pb-10">
+						Reserva tu cita
+					</h2>
+					<div class="hover:scale-105 ease-in-out duration-300">
+						<a href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda" target="_blank" rel="noopener noreferrer" class="w-full px-8 sm:px-4 lg:px-8 py-2 font-bold text-white bg-[#2cd5c4] rounded-2xl hover:bg-[#1bb3a6]">
+							Agenda por Dentalink
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+templ serviceContact() {
+	<div id="contact" class="w-full max-w-full lg:max-w-screen-lg mx-auto py-16">
+		<div class="grid lg:grid-cols-8 gap-8">
+			<div class="col-span-4 w-full h-full">
+				<div class="lg:p-4 h-full max-w-screen-vw flex items-center justify-center">
+					<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center">
+						¡Ven a conocernos!
+					</h2>
+				</div>
+			</div>
+			<div class="col-span-4 w-full h-auto p-4">
+				<div>
+					<div class="px-6 py-2 flex items-start">
+						<div class="pt-1">
+							<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"></path></svg>
+						</div>
+						<p>Av. Pedro Fontova 6651, Local 33, Huechuraba, Región Metropolitana</p>
+					</div>
+					<div class="px-6 py-2 flex items-start">
+						<div class="pt-1">
+							<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"></path></svg>
+						</div>
+						<p>Av. la Dehesa 1201, Oficina 227, Torre Oriente, Región Metropolitana</p>
+					</div>
+					<a href="/ubicacion" class="inline-block bg-[#2cd5c4] hover:bg-[#1bb3a6] text-white py-1 px-4 rounded-2xl mt-1 ml-12 mb-4 text-center">
+						Ver Ubicación
+					</a>
+				</div>
+				<div class="px-6 py-2 flex items-start">
+					<div class="pt-1">
+						<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"></path></svg>
+					</div>
+					<a href="tel:+569 4098 7902" class="hover:underline">+569 4098 7902</a>
+				</div>
+				<div class="px-6 py-2 flex items-start">
+					<div class="pt-1">
+						<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path></svg>
+					</div>
+					<a href="mailto:clinicadentaltorrealba@gmail.com" target="_blank" rel="noopener noreferrer" class="hover:underline">clinicadentaltorrealba@gmail.com</a>
+				</div>
+				<div class="px-6 py-2 flex items-start">
+					<div class="pt-1">
+						<svg class="mr-3 w-4 h-4 text-[#2cd5c4]" fill="currentColor" viewBox="0 0 448 512"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H64C28.7 64 0 92.7 0 128v16 48V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V192 144 128c0-35.3-28.7-64-64-64H344V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H152V24zM48 192H400V448c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192z"></path></svg>
+					</div>
+					<p>Lunes a Viernes de 9:00 a 19:30 hrs.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+}

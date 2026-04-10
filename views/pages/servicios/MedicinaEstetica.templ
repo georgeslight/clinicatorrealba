@@ -1,0 +1,57 @@
+package servicios
+
+import "clinica-torrealba/internal/model"
+
+templ MedicinaEsteticaPage() {
+	<div class="w-full h-full pb-1">
+		<div class="h-full w-full mx-auto">
+			<div class="bg-gradient-to-tl from-[#8F9BAB] to-[#E0E4E7] bg-opacity-75">
+				<div class="w-full max-w-[1280px] mx-auto grid md:grid-cols-2 gap-6">
+					<div class="col-span-1 relative flex flex-col justify-center items-center px-8 mt-16 md:mt-0">
+						<div class="w-full text-center flex flex-col items-center">
+							<h2 class="pt-0 sm:pt-8 text-center font-bold text-3xl md:text-4xl lg:text-5xl font-didot uppercase text-black tracking-widest">
+								Medicina Estética
+							</h2>
+							<div class="bg-[#2cd5c4] w-2/3 h-1 my-1"></div>
+						</div>
+						<div class="font-helvetica py-10 text-center lg:text-lg xl:text-xl">
+							<p class="leading-relaxed">
+								Procedimientos estéticos no invasivos que buscan
+								<span class="font-bold"> prevenir y tratar el envejecimiento facial</span>.
+								Estos procedimientos buscan obtener resultados naturales a
+								través del aumento de hidratación, mejora de la calidad de
+								piel, disminución de flacidez y de líneas finas y corrección de
+								proporciones faciales.
+							</p>
+						</div>
+					</div>
+					<div class="col-span-1">
+						<img
+							class="object-cover z-1 rounded-sm h-full w-full"
+							src="/public/medicina-estetica/IMG_2003.png"
+							alt="Foto Medicina Estética"
+						/>
+					</div>
+				</div>
+			</div>
+			<!-- Cases Gallery -->
+			<div class="max-w-[1000px] 2xl:max-w-[1280px] mx-auto">
+				<div class="flex-col justify-center py-16 space-y-5 md:space-y-10 items-center text-center object-center mx-2 md:mx-auto px-1 sm:px-2.5 md:pm-0">
+					for _, c := range model.GetAestheticsData() {
+						<div class="w-full h-full shadow-sm shadow-gray-300 rounded-sm relative">
+							<div class="relative rounded-sm flex flex-col items-center mx-auto border-[1px] border-[#e6e6e6] border-opacity-50 h-full">
+								<div class="relative">
+									<img
+										src={ c.ImageSrc }
+										alt={ c.ImageAlt }
+										class="object-contain"
+									/>
+								</div>
+							</div>
+						</div>
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+}

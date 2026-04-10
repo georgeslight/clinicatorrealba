@@ -1,0 +1,26 @@
+package layouts
+
+import "clinica-torrealba/views/components"
+
+templ BaseLayout(page templ.Component) {
+	<!DOCTYPE html>
+	<html lang="es" class="h-full">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>Clínica Dental Torrealba | Estética Facial, Cirugía Oral, Ortodoncia, Rehabilitación Oral, Endodoncia, y Implantología y Periodoncia</title>
+			<meta name="description" content="Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética con atención especializada y personalizada."/>
+			<link rel="stylesheet" href="/static/css/styles.css"/>
+			<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+			<link rel="icon" type="image/png" sizes="32x32" href="/public/favicon.ico"/>
+		</head>
+		<body class="h-full flex flex-col w-full mx-auto">
+			@components.Navbar()
+			<div class="flex-1 w-full">
+				@page
+			</div>
+			@components.Footer()
+			@components.FloatingIcons()
+		</body>
+	</html>
+}
