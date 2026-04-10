@@ -6,10 +6,10 @@ import (
 
 	"github.com/a-h/templ"
 
-	"clinica-torrealba/internal/model"
-	"clinica-torrealba/views/layouts"
-	"clinica-torrealba/views/pages"
-	"clinica-torrealba/views/pages/servicios"
+	"gitlab.com/ligeros/clinicatorrealba/internal/model"
+	"gitlab.com/ligeros/clinicatorrealba/views/layouts"
+	"gitlab.com/ligeros/clinicatorrealba/views/pages"
+	"gitlab.com/ligeros/clinicatorrealba/views/pages/servicios"
 )
 
 func main() {
@@ -18,7 +18,7 @@ func main() {
 	http.Handle("/static/", http.StripPrefix("/static/", staticFs))
 
 	// Serve existing public assets (images, fonts, etc.)
-	publicFs := http.FileServer(http.Dir("../public"))
+	publicFs := http.FileServer(http.Dir("./public"))
 	http.Handle("/public/", http.StripPrefix("/public/", publicFs))
 
 	// Routes

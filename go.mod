@@ -1,4 +1,4 @@
-module clinica-torrealba
+module gitlab.com/ligeros/clinicatorrealba
 
 go 1.24.10
 
