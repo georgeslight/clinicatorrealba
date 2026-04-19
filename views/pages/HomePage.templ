@@ -109,25 +109,60 @@ templ teamSection(team []model.TeamMember) {
 					current: 0,
 					total: 0,
 					perView: 4,
+					wrapping: false,
+					skip: true,
+					rk: 0,
+					offset: 0,
 					init() {
 						this.total = this.$refs.track.children.length;
+						const items = Array.from(this.$refs.track.children);
+						items.forEach(c => this.$refs.track.appendChild(c.cloneNode(true)));
+						items.reverse().forEach(c => this.$refs.track.prepend(c.cloneNode(true)));
+						this.offset = this.total;
+						this.current = this.offset;
 						this.updatePerView();
 						window.addEventListener('resize', () => this.updatePerView());
 						setInterval(() => { this.next(); }, 5000);
+						this.$nextTick(() => {
+							requestAnimationFrame(() => { this.skip = false; });
+						});
 					},
 					updatePerView() {
 						if (window.innerWidth < 641) this.perView = 2;
 						else if (window.innerWidth < 1025) this.perView = 3;
 						else this.perView = 4;
-						if (this.current > this.total - this.perView) this.current = Math.max(0, this.total - this.perView);
+						this.rk++;
+					},
+					px(c, r) {
+						const el = this.$refs.track.children[c];
+						return el ? el.offsetLeft : 0;
+					},
+					resetPos(to) {
+						this.wrapping = true;
+						setTimeout(() => {
+							this.skip = true;
+							this.current = to;
+							this.$nextTick(() => {
+								requestAnimationFrame(() => {
+									this.skip = false;
+									this.wrapping = false;
+								});
+							});
+						}, 500);
 					},
 					next() {
-						if (this.current < this.total - this.perView) this.current++;
-						else this.current = 0;
+						if (this.wrapping) return;
+						this.current++;
+						if (this.current >= this.offset + this.total) {
+							this.resetPos(this.offset);
+						}
 					},
 					prev() {
-						if (this.current > 0) this.current--;
-						else this.current = this.total - this.perView;
+						if (this.wrapping) return;
+						this.current--;
+						if (this.current <= this.offset - this.perView) {
+							this.resetPos(this.current + this.total);
+						}
 					}
 				}"
 			>
@@ -142,8 +177,8 @@ templ teamSection(team []model.TeamMember) {
 					<div class="overflow-hidden flex-1">
 						<div
 							x-ref="track"
-							class="flex transition-transform duration-500 ease-in-out gap-6"
-							:style="'transform: translateX(-' + (current * (100 / perView)) + '%);'"
+							class="flex gap-6"
+							:style="'transform: translateX(-' + px(current, rk) + 'px); transition: ' + (skip ? 'none' : 'transform 500ms ease-in-out') + ';'"
 						>
 							for _, member := range team {
 								<div class="flex-shrink-0" :style="'width: calc(' + (100 / perView) + '% - 1.5rem * ' + ((perView - 1) / perView) + ');'">
