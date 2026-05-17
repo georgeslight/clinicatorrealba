@@ -44,6 +44,7 @@
           '';
 
           postInstall = ''
+            mv $out/bin/cmd $out/bin/${projectName}
             cp -r ./static $out/static
             cp -r ./public $out/public
           '';
