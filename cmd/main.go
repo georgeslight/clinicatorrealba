@@ -55,7 +55,7 @@ func ubicacionHandler(w http.ResponseWriter, r *http.Request) {
 
 func serviceHandler(page templ.Component) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		wrapped := servicios.ServiceLayout(page)
+		wrapped := layouts.ServiceLayout(page)
 		html := layouts.BaseLayout(wrapped)
 		html.Render(r.Context(), w)
 	}
