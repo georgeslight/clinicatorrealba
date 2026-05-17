@@ -1,0 +1,117 @@
+package components
+
+import "gitlab.com/ligeros/clinicatorrealba/internal/model"
+
+templ TeamSlider(team []model.TeamMember) {
+	<div id="team" class="w-full py-16">
+		<div class="max-w-[1240px] mx-auto w-full h-full justify-center">
+			<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center">
+				Nuestro Equipo
+			</h2>
+			<div
+				class="w-full"
+				x-data="{
+					current: 0,
+					total: 0,
+					perView: 4,
+					wrapping: false,
+					skip: true,
+					rk: 0,
+					offset: 0,
+					init() {
+						this.total = this.$refs.track.children.length;
+						const items = Array.from(this.$refs.track.children);
+						items.forEach(c => this.$refs.track.appendChild(c.cloneNode(true)));
+						items.reverse().forEach(c => this.$refs.track.prepend(c.cloneNode(true)));
+						this.offset = this.total;
+						this.current = this.offset;
+						this.updatePerView();
+						window.addEventListener('resize', () => this.updatePerView());
+						setInterval(() => { this.next(); }, 5000);
+						this.$nextTick(() => {
+							requestAnimationFrame(() => { this.skip = false; });
+						});
+					},
+					updatePerView() {
+						if (window.innerWidth < 641) this.perView = 2;
+						else if (window.innerWidth < 1025) this.perView = 3;
+						else this.perView = 4;
+						this.rk++;
+					},
+					px(c, r) {
+						const el = this.$refs.track.children[c];
+						return el ? el.offsetLeft : 0;
+					},
+					resetPos(to) {
+						this.wrapping = true;
+						setTimeout(() => {
+							this.skip = true;
+							this.current = to;
+							this.$nextTick(() => {
+								requestAnimationFrame(() => {
+									this.skip = false;
+									this.wrapping = false;
+								});
+							});
+						}, 500);
+					},
+					next() {
+						if (this.wrapping) return;
+						this.current++;
+						if (this.current >= this.offset + this.total) {
+							this.resetPos(this.offset);
+						}
+					},
+					prev() {
+						if (this.wrapping) return;
+						this.current--;
+						if (this.current <= this.offset - this.perView) {
+							this.resetPos(this.current + this.total);
+						}
+					}
+				}"
+			>
+				<div class="flex items-center gap-2">
+					<!-- Left navigation button -->
+					<button @click="prev()" class="flex-shrink-0 bg-transparent shadow-none text-[#2cd5c4] hover:text-[#1bb3a6] p-2">
+						<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+						</svg>
+					</button>
+					<!-- Slider track -->
+					<div class="overflow-hidden flex-1">
+						<div
+							x-ref="track"
+							class="flex gap-6"
+							:style="'transform: translateX(-' + px(current, rk) + 'px); transition: ' + (skip ? 'none' : 'transform 500ms ease-in-out') + ';'"
+						>
+							for _, member := range team {
+								<div class="flex-shrink-0" :style="'width: calc(' + (100 / perView) + '% - 1.5rem * ' + ((perView - 1) / perView) + ');'">
+									<div class="relative flex items-center justify-center h-auto w-full rounded-xl group">
+										<img class="rounded-md relative w-full" src={ member.Src } alt={ member.Alt } loading="lazy"/>
+										<div class="text-wrap absolute bottom-0 left-0 right-0 h-1/3 bg-[#132634] bg-opacity-80 transition-all duration-500 ease-in-out transform opacity-75 group-hover:opacity-100 rounded-b-md">
+											<h3 class="text-sm sm:text-base xl:text-xl text-white text-center px-1 pt-1.5 pb-0.5 sm:py-1.5 lg:py-3 text-wrap">
+												{ member.Title }
+											</h3>
+											<ul class="text-xs sm:text-sm xl:text-lg px-1 text-white text-center list m-auto w-fit leading-normal lg:leading-relaxed h-auto break-words text-wrap">
+												for _, desc := range member.Description {
+													<li>{ desc }</li>
+												}
+											</ul>
+										</div>
+									</div>
+								</div>
+							}
+						</div>
+					</div>
+					<!-- Right navigation button -->
+					<button @click="next()" class="flex-shrink-0 bg-transparent shadow-none text-[#2cd5c4] hover:text-[#1bb3a6] p-2">
+						<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+}
