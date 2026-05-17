@@ -1,0 +1,46 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - prod
+
+env:
+  FLY_IMAGE_TAG: registry.fly.io/clinicatorrealba:${{ github.sha }}
+
+jobs:
+  check:
+    runs-on: deploy # host executor: NixOS machine, nix available natively
+    steps:
+      - uses: actions/checkout@v4
+      - run: /run/current-system/sw/bin/nix --extra-experimental-features "nix-command flakes" flake check
+
+  containerize:
+    runs-on: deploy
+    if: github.ref == 'refs/heads/prod'
+    needs: [check]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push image
+        run: |
+          /run/current-system/sw/bin/nix \
+            --extra-experimental-features "nix-command flakes" \
+            --option filter-syscalls false \
+            build .#dockerImage
+          echo "${{ secrets.FLY_API_TOKEN }}" | \
+            /run/current-system/sw/bin/nix run nixpkgs#skopeo -- copy \
+              --dest-creds x:"$(cat -)" \
+              docker-archive:"$(readlink result)" \
+              docker://${{ env.FLY_IMAGE_TAG }}
+
+  deploy:
+    runs-on: deploy
+    if: github.ref == 'refs/heads/prod'
+    needs: [check, containerize]
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Fly.io
+        run: /run/current-system/sw/bin/nix run nixpkgs#flyctl -- deploy -i ${{ env.FLY_IMAGE_TAG }}

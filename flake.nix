@@ -1,8 +1,9 @@
 {
-  description = "Atelier Gerber Flake";
+  description = "Clinica Torrealba Flake";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     templ.url = "github:a-h/templ";
     flake-utils.url = "github:numtide/flake-utils";
   };
@@ -11,6 +12,7 @@
     {
       self,
       nixpkgs,
+      nixpkgs-unstable,
       flake-utils,
       templ,
     }:
@@ -18,42 +20,53 @@
       system:
       let
         pkgs = import nixpkgs { inherit system; };
+        pkgs-unstable = import nixpkgs-unstable { inherit system; };
         templ-cli = templ.packages.${system}.templ;
-        projectName = "atelier-gerber";
+        projectName = "clinicatorrealba";
       in
-      {
-        # Build the Go binary
-        packages.default = pkgs.buildGoModule {
+      let
+        app = pkgs-unstable.buildGoModule {
           pname = projectName;
-          version = "1.0.1";
+          version = "2.0.1";
           src = ./.;
 
           vendorHash = "sha256-ecs48LYOFifUXtEPa+bgwhKyrrAkkSCzQEeyOZkDuIQ=";
 
-          # Disable CGO for static binary
           env.CGO_ENABLED = "0";
 
           preBuild = ''
             ${templ-cli}/bin/templ generate
 
-            # Generate Tailwind CSS
             ${pkgs.tailwindcss_4}/bin/tailwindcss \
               -i ./static/css/input.css \
               -o ./static/css/styles.css \
               --minify
           '';
 
-          # Only include static files needed at runtime
           postInstall = ''
-            mkdir -p $out/static/css
-            cp ./static/css/styles.css $out/static/css/
+            cp -r ./static $out/static
+            cp -r ./public $out/public
           '';
+        };
+      in
+      {
+        packages.default = app;
+
+        packages.dockerImage = pkgs.dockerTools.buildLayeredImage {
+          name = projectName;
+          tag = "latest";
+          contents = [ pkgs.cacert ];
+          config = {
+            Cmd = [ "${app}/bin/${projectName}" ];
+            WorkingDir = "${app}";
+            ExposedPorts = { "3000/tcp" = { }; };
+          };
         };
 
         # Development shell
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            go
+            pkgs-unstable.go
             templ-cli
             air
             bun

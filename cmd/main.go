@@ -6,10 +6,10 @@ import (
 
 	"github.com/a-h/templ"
 
-	"gitlab.com/ligeros/clinicatorrealba/internal/model"
-	"gitlab.com/ligeros/clinicatorrealba/views/layouts"
-	"gitlab.com/ligeros/clinicatorrealba/views/pages"
-	"gitlab.com/ligeros/clinicatorrealba/views/pages/servicios"
+	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+	"codeberg.org/ligeros/clinicatorrealba/views/layouts"
+	"codeberg.org/ligeros/clinicatorrealba/views/pages"
+	"codeberg.org/ligeros/clinicatorrealba/views/pages/servicios"
 )
 
 func main() {
