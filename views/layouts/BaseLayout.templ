@@ -13,6 +13,60 @@ templ BaseLayout(page templ.Component) {
 			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 			<title>Clínica Dental Torrealba | Estética Facial, Cirugía Oral, Ortodoncia, Rehabilitación Oral, Endodoncia, y Implantología y Periodoncia</title>
 			<meta name="description" content="Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética con atención especializada y personalizada."/>
+			<!-- Open Graph -->
+			<meta property="og:title" content="Clínica Dental Torrealba | Santiago"/>
+			<meta property="og:description" content="Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética con atención especializada."/>
+			<meta property="og:url" content="https://clinicatorrealba.cl"/>
+			<meta property="og:site_name" content="Clínica Dental Torrealba"/>
+			<meta property="og:image" content="https://clinicatorrealba.cl/public/assets/torrealba.png"/>
+			<meta property="og:image:width" content="1200"/>
+			<meta property="og:image:height" content="630"/>
+			<meta property="og:image:alt" content="Clínica Dental Torrealba"/>
+			<meta property="og:locale" content="es_CL"/>
+			<meta property="og:type" content="website"/>
+			<!-- JSON-LD -->
+			<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Dentist",
+				"name": "Clínica Dental Torrealba",
+				"url": "https://clinicatorrealba.cl",
+				"telephone": "+56940987902",
+				"email": "clinicadentaltorrealba@gmail.com",
+				"image": "https://clinicatorrealba.cl/public/assets/torrealba.png",
+				"description": "Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética.",
+				"address": [
+					{
+						"@type": "PostalAddress",
+						"streetAddress": "Av. Pedro Fontova 6651, Local 33",
+						"addressLocality": "Huechuraba",
+						"addressRegion": "Región Metropolitana",
+						"addressCountry": "CL"
+					},
+					{
+						"@type": "PostalAddress",
+						"streetAddress": "Av. la Dehesa 1201, Oficina 227, Torre Oriente",
+						"addressLocality": "Lo Barnechea",
+						"addressRegion": "Región Metropolitana",
+						"addressCountry": "CL"
+					}
+				],
+				"openingHoursSpecification": [
+					{
+						"@type": "OpeningHoursSpecification",
+						"dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+						"opens": "09:00",
+						"closes": "19:30"
+					}
+				],
+				"sameAs": [
+					"https://www.facebook.com/profile.php?id=61552994867158",
+					"https://www.instagram.com/clinicatorrealba/"
+				],
+				"medicalSpecialty": ["Dentistry"],
+				"priceRange": "$$"
+			}
+			</script>
 			<link rel="stylesheet" href="/static/css/styles.css"/>
 			<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 			<link rel="icon" type="image/png" sizes="32x32" href="/public/favicon.ico"/>
