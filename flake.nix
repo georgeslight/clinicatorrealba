@@ -30,7 +30,7 @@
           version = "2.0.1";
           src = ./.;
 
-          vendorHash = "sha256-ecs48LYOFifUXtEPa+bgwhKyrrAkkSCzQEeyOZkDuIQ=";
+          vendorHash = "sha256-7KZe028i54yv8aXoNqPACcgzn6fl4HtHgA/xHKHhPCg=";
 
           env.CGO_ENABLED = "0";
 
