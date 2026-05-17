@@ -11,8 +11,33 @@ templ Navbar() {
 				window.addEventListener('scroll', () => {
 					this.shadow = window.scrollY >= 90;
 				});
+				this.$watch('side', val => {
+					if (!val) return;
+					this.$nextTick(() => {
+						const sidebar = document.getElementById('sidebar-content');
+						if (!sidebar) return;
+						const focusable = Array.from(sidebar.querySelectorAll('a, button'));
+						focusable[0]?.focus();
+					});
+				});
+			},
+			trapFocus(e) {
+				if (!this.side) return;
+				const sidebar = document.getElementById('sidebar-content');
+				if (!sidebar) return;
+				const focusable = Array.from(sidebar.querySelectorAll('a, button'));
+				const first = focusable[0];
+				const last = focusable[focusable.length - 1];
+				if (e.key === 'Escape') { this.side = false; return; }
+				if (e.key !== 'Tab') return;
+				if (e.shiftKey) {
+					if (document.activeElement === first) { e.preventDefault(); last?.focus(); }
+				} else {
+					if (document.activeElement === last) { e.preventDefault(); first?.focus(); }
+				}
 			}
 		}"
+		@keydown.window="trapFocus($event)"
 		:class="shadow
 			? 'px-8 py-3 2xl:py-2 fixed w-full shadow-xl z-[100] bg-[rgba(236,240,243,0.8)] transition-all duration-500'
 			: 'px-8 py-5 fixed w-full z-[100] bg-[#ecf0f3] transition-all duration-500'"
@@ -75,11 +100,17 @@ templ Navbar() {
 				}
 			</div>
 			<!-- Mobile Menu Button -->
-			<div @click="side = !side" class="lg:hidden p-auto cursor-pointer">
-				<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<button
+				@click="side = !side"
+				class="lg:hidden p-auto cursor-pointer"
+				:aria-label="side ? 'Cerrar menú' : 'Abrir menú'"
+				:aria-expanded="side"
+				aria-controls="sidebar-content"
+			>
+				<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
 				</svg>
-			</div>
+			</button>
 			<!-- Sidebar Overlay -->
 			<div
 				x-show="side"
@@ -95,6 +126,10 @@ templ Navbar() {
 			></div>
 			<!-- Sidebar -->
 			<div
+				id="sidebar-content"
+				role="dialog"
+				aria-modal="true"
+				aria-label="Menú de navegación"
 				:class="side ? 'translate-x-0' : '-translate-x-full'"
 				class="fixed left-0 top-0 w-[75%] sm:w-[60%] md:w-[45%] h-full bg-[#ecf0f3] p-10 z-50 lg:hidden transform transition-transform duration-500 ease-in-out"
 				@touchstart.passive="startX = $event.touches[0].clientX; startY = $event.touches[0].clientY"
