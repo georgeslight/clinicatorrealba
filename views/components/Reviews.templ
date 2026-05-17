@@ -1,0 +1,222 @@
+package components
+
+templ Reviews() {
+	<div
+		id="reviews"
+		class="w-full py-16"
+		x-data="{
+			reviews: [],
+			origCount: 0,
+			summary: null,
+			error: false,
+			expanded: null,
+			current: 0,
+			perView: 3,
+			wrapping: false,
+			skip: true,
+			rk: 0,
+			WIDGET_ID: '480efc38-f868-4d4a-820c-00327542da87',
+			WRITE_REVIEW_URL: 'https://featurable.com/go/from-widget?url=https%3A%2F%2Fwww.google.com%2Fmaps%2Fplace%2F%2Fdata%3D!4m3!3m2!1s0x9662c7646f0e3fc5%3A0xb4de474ee30c38ba!12e1%3Fg_mp%3DCiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA&widget=480efc38-f868-4d4a-820c-00327542da87&referrer=https%3A%2F%2Ffeaturable.com%2Fapp%2Fwidgets%2Fv2%2F480efc38-f868-4d4a-820c-00327542da87',
+			async init() {
+				this.updatePerView();
+				window.addEventListener('resize', () => this.updatePerView());
+				try {
+					const r = await fetch('https://featurable.com/api/v2/widgets/' + this.WIDGET_ID);
+					const json = await r.json();
+					if (json.success) {
+						this.summary = json.widget.gbpLocationSummary;
+						const raw = json.widget.reviews;
+						this.origCount = raw.length;
+						const withClones = [...raw];
+						raw.forEach(c => withClones.push({...c, _cloneKey: c.id + '_r'}));
+						[...raw].reverse().forEach(c => withClones.unshift({...c, _cloneKey: c.id + '_l'}));
+						this.reviews = withClones;
+						this.current = this.origCount;
+						this.$nextTick(() => { requestAnimationFrame(() => { this.skip = false; }); });
+						setInterval(() => { this.next(); }, 4000);
+					} else {
+						this.error = true;
+					}
+				} catch(e) {
+					this.error = true;
+				}
+			},
+			updatePerView() {
+				if (window.innerWidth < 641) this.perView = 1;
+				else if (window.innerWidth < 1025) this.perView = 2;
+				else this.perView = 3;
+				this.rk++;
+			},
+			px(c) {
+				const el = this.$refs.track && this.$refs.track.children[c];
+				return el ? el.offsetLeft : 0;
+			},
+			resetPos(to) {
+				this.wrapping = true;
+				setTimeout(() => {
+					this.skip = true;
+					this.current = to;
+					this.$nextTick(() => {
+						requestAnimationFrame(() => {
+							this.skip = false;
+							this.wrapping = false;
+						});
+					});
+				}, 500);
+			},
+			next() {
+				if (this.wrapping) return;
+				this.current++;
+				if (this.current >= this.origCount + this.origCount) {
+					this.resetPos(this.origCount);
+				}
+			},
+			prev() {
+				if (this.wrapping) return;
+				this.current--;
+				if (this.current <= this.origCount - this.perView) {
+					this.resetPos(this.current + this.origCount);
+				}
+			},
+			goTo(i) {
+				if (this.wrapping) return;
+				this.current = this.origCount + i;
+			},
+			activeDot() { return this.origCount > 0 ? this.current % this.origCount : 0; },
+			stars(n) { return [1,2,3,4,5].map(i => i <= n ? '★' : '☆').join(''); },
+			avatarColor(name) {
+				const colors = ['#660091','#693eb4','#0f7868','#ae230d','#b1004a','#295817','#4b53b2','#7a5b50'];
+				return colors[name.charCodeAt(0) % colors.length];
+			},
+			timeAgo(dateStr) {
+				const days = Math.floor((Date.now() - new Date(dateStr).getTime()) / 86400000);
+				if (days === 0) return 'hoy';
+				if (days === 1) return 'ayer';
+				if (days < 30) return 'hace ' + days + ' días';
+				const m = Math.floor(days / 30);
+				if (m < 12) return 'hace ' + m + ' mes' + (m > 1 ? 'es' : '');
+				const y = Math.floor(m / 12);
+				return 'hace ' + y + ' año' + (y > 1 ? 's' : '');
+			},
+			toggleExpand(id) { this.expanded = this.expanded === id ? null : id; },
+			reviewText(r) { return r.originalText || r.text || ''; }
+		}"
+	>
+		<div class="max-w-[1240px] mx-auto w-full">
+			<!-- Error state -->
+			<template x-if="error">
+				<div class="text-center text-gray-400 text-sm py-8">
+					No se pudieron cargar las reseñas.
+					<a :href="WRITE_REVIEW_URL" target="_blank" rel="noopener noreferrer" class="text-[#2cd5c4] hover:underline">Ver en Google</a>
+				</div>
+			</template>
+			<!-- Loaded state -->
+			<template x-if="!error && summary">
+				<div>
+					<!-- Header -->
+					<div class="flex items-center justify-between mb-6">
+						<div class="flex items-center gap-3">
+							<!-- Google logo -->
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5">
+								<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+								<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+								<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+								<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+							</svg>
+							<div>
+								<p class="text-xs text-gray-500">Google Rating</p>
+								<div class="flex items-center gap-1">
+									<span class="text-xl font-bold" x-text="summary.rating.toFixed(1)"></span>
+									<span class="text-yellow-400" x-text="stars(Math.round(summary.rating))"></span>
+								</div>
+								<a :href="summary.writeAReviewUri" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">
+									Ver nuestras <span x-text="summary.reviewsCount"></span> reseñas
+								</a>
+							</div>
+						</div>
+						<a
+							:href="WRITE_REVIEW_URL"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="bg-[#2cd5c4] hover:bg-[#1bb3a6] text-white py-2 px-4 rounded-2xl text-sm"
+						>
+							Escribe una reseña
+						</a>
+					</div>
+					<!-- Slider -->
+					<div class="overflow-hidden w-full">
+						<div
+							x-ref="track"
+							class="flex gap-6 items-stretch"
+							:style="'transform: translateX(-' + px(current) + 'px); transition: ' + (skip ? 'none' : 'transform 500ms ease-in-out') + ';'"
+						>
+								<template x-for="(review, idx) in reviews" :key="(review._cloneKey || review.id) + '_' + idx">
+									<div
+										class="flex-shrink-0"
+										:style="'width: calc(' + (100 / perView) + '% - 1.5rem * ' + ((perView - 1) / perView) + ');'"
+									>
+										<div class="bg-white rounded-xl shadow p-4 flex flex-col gap-3 h-full">
+											<!-- Author -->
+											<div class="flex items-center gap-2">
+												<template x-if="review.author && review.author.avatarUrl">
+													<img :src="review.author.avatarUrl" :alt="review.author.name || 'Anónimo'" class="w-9 h-9 rounded-full object-cover flex-shrink-0" referrerpolicy="no-referrer"/>
+												</template>
+												<template x-if="!(review.author && review.author.avatarUrl)">
+													<div
+														class="w-9 h-9 rounded-full flex items-center justify-center text-white font-semibold text-sm flex-shrink-0"
+														:style="'background-color: ' + avatarColor(review.author && review.author.name ? review.author.name : 'A')"
+														x-text="(review.author && review.author.name ? review.author.name : 'A').charAt(0).toUpperCase()"
+													></div>
+												</template>
+												<div>
+													<p class="text-sm font-medium" x-text="review.author && review.author.name ? review.author.name : 'Anónimo'"></p>
+													<p class="text-xs text-gray-400" x-text="timeAgo(review.publishedAt)"></p>
+												</div>
+											</div>
+											<!-- Text -->
+											<p class="text-sm text-gray-700">
+												<span x-text="expanded === review.id || reviewText(review).length <= 200 ? reviewText(review) : reviewText(review).slice(0, 200) + '...'"></span>
+												<template x-if="reviewText(review).length > 200">
+													<button
+														@click="toggleExpand(review.id)"
+														class="ml-1 text-blue-500 text-xs bg-transparent border-none cursor-pointer"
+														x-text="expanded === review.id ? 'Ver menos' : 'Ver más'"
+													></button>
+												</template>
+											</p>
+											<!-- Footer -->
+											<div class="flex items-center justify-between mt-auto">
+												<span class="text-yellow-400" x-text="stars(review.rating ? review.rating.value : 5)"></span>
+												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5">
+													<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+													<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+													<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+													<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+												</svg>
+											</div>
+										</div>
+									</div>
+								</template>
+							</div>
+					</div>
+					<!-- Bottom controls: prev | dots | next -->
+					<div class="flex items-center justify-between mt-4">
+						<button @click="prev()" class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-1 cursor-pointer leading-none text-6xl w-12 h-12 flex items-center justify-center">‹</button>
+						<div class="flex gap-2 items-center">
+							<template x-for="(_, i) in Array.from({length: origCount})" :key="i">
+								<button
+									@click="goTo(i)"
+									class="rounded-full border-none cursor-pointer transition-all duration-300 p-0"
+									:style="activeDot() === i
+										? 'width:12px;height:12px;background:#2cd5c4;'
+										: 'width:8px;height:8px;background:#d1d5db;'"
+								></button>
+							</template>
+						</div>
+						<button @click="next()" class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-1 cursor-pointer leading-none text-6xl w-12 h-12 flex items-center justify-center">›</button>
+					</div>
+				</div>
+			</template>
+		</div>
+	</div>
+}

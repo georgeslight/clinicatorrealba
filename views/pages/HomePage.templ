@@ -3,6 +3,7 @@ package pages
 import (
 	"encoding/json"
 	"gitlab.com/ligeros/clinicatorrealba/internal/model"
+	"gitlab.com/ligeros/clinicatorrealba/views/components"
 )
 
 func marshalImages(images []model.ClinicImage) string {
@@ -18,6 +19,7 @@ templ HomePage(data model.HomeData) {
 		@partnersSection(data.Partners)
 		@bookingSection()
 		@contactSection()
+		@components.Reviews()
 	</main>
 }
 
