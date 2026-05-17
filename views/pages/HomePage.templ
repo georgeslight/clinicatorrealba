@@ -57,8 +57,8 @@ templ heroSection(images []model.ClinicImage) {
 				<!-- Right - Image Carousel -->
 				<div
 					class="relative md:w-1/2 flex items-center justify-center bg-black"
-					x-data={ "{ currentIndex: 0, images: " + marshalImages(images) + "}" }
-					x-init="setInterval(() => currentIndex = (currentIndex + 1) % images.length, 5000); images.forEach(img => { new Image().src = img.Src; })"
+					x-data={ "{ currentIndex: 0, timer: null, images: " + marshalImages(images) + ", resetTimer() { clearInterval(this.timer); this.timer = setInterval(() => { this.currentIndex = (this.currentIndex + 1) % this.images.length; }, 5000); } }" }
+					x-init="timer = setInterval(() => currentIndex = (currentIndex + 1) % images.length, 5000); images.forEach(img => { new Image().src = img.Src; })"
 				>
 					<div class="grid w-full" style="grid-template: 1fr / 1fr;">
 						<template x-for="(image, index) in images" :key="index">
@@ -77,7 +77,7 @@ templ heroSection(images []model.ClinicImage) {
 									:src="image.Src"
 									:alt="image.Alt"
 									class="object-cover z-1 rounded-sm w-full cursor-pointer"
-									@click="currentIndex = (currentIndex + 1) % images.length"
+									@click="currentIndex = (currentIndex + 1) % images.length; resetTimer()"
 								/>
 							</div>
 						</template>

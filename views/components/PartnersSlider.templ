@@ -27,7 +27,7 @@ templ PartnersSlider(partners []model.Partner) {
 						this.current = this.offset;
 						this.updatePerView();
 						window.addEventListener('resize', () => this.updatePerView());
-						setInterval(() => { this.next(); }, 5000);
+						this.timer = setInterval(() => { this.next(); }, 5000);
 						this.$nextTick(() => {
 							requestAnimationFrame(() => { this.skip = false; });
 						});
@@ -55,6 +55,10 @@ templ PartnersSlider(partners []model.Partner) {
 							});
 						}, 500);
 					},
+					resetTimer() {
+						clearInterval(this.timer);
+						this.timer = setInterval(() => { this.next(); }, 5000);
+					},
 					next() {
 						if (this.wrapping) return;
 						this.current++;
@@ -79,7 +83,7 @@ templ PartnersSlider(partners []model.Partner) {
 					>
 						for _, partner := range partners {
 							<div class="flex-shrink-0" :style="'width: calc(' + (100 / perView) + '% - 1.25rem * ' + ((perView - 1) / perView) + ');'">
-								<a href={ templ.SafeURL(partner.URL) } target="_blank" rel="noopener noreferrer">
+								<a href={ templ.SafeURL(partner.URL) } target="_blank" rel="noopener noreferrer" @click="resetTimer()">
 									<div class="relative flex items-center justify-center h-auto w-full rounded-xl group">
 										<img
 											class="rounded-md relative max-w-36 object-scale-down py-1"

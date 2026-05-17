@@ -33,7 +33,7 @@ templ Reviews() {
 						this.reviews = withClones;
 						this.current = this.origCount;
 						this.$nextTick(() => { requestAnimationFrame(() => { this.skip = false; }); });
-						setInterval(() => { this.next(); }, 4000);
+						this.timer = setInterval(() => { this.next(); }, 4000);
 					} else {
 						this.error = true;
 					}
@@ -77,6 +77,10 @@ templ Reviews() {
 				if (this.current <= this.origCount - this.perView) {
 					this.resetPos(this.current + this.origCount);
 				}
+			},
+			resetTimer() {
+				clearInterval(this.timer);
+				this.timer = setInterval(() => { this.next(); }, 4000);
 			},
 			goTo(i) {
 				if (this.wrapping) return;
@@ -201,11 +205,11 @@ templ Reviews() {
 					</div>
 					<!-- Bottom controls: prev | dots | next -->
 					<div class="flex items-center justify-between mt-4">
-						<button @click="prev()" class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-1 cursor-pointer leading-none text-6xl w-12 h-12 flex items-center justify-center">‹</button>
+						<button @click="prev(); resetTimer()" class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-1 cursor-pointer leading-none text-6xl w-12 h-12 flex items-center justify-center">‹</button>
 						<div class="flex gap-2 items-center">
 							<template x-for="(_, i) in Array.from({length: origCount})" :key="i">
 								<button
-									@click="goTo(i)"
+									@click="goTo(i); resetTimer()"
 									class="rounded-full border-none cursor-pointer transition-all duration-300 p-0"
 									:style="activeDot() === i
 										? 'width:12px;height:12px;background:#2cd5c4;'
@@ -213,7 +217,7 @@ templ Reviews() {
 								></button>
 							</template>
 						</div>
-						<button @click="next()" class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-1 cursor-pointer leading-none text-6xl w-12 h-12 flex items-center justify-center">›</button>
+						<button @click="next(); resetTimer()" class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-1 cursor-pointer leading-none text-6xl w-12 h-12 flex items-center justify-center">›</button>
 					</div>
 				</div>
 			</template>
