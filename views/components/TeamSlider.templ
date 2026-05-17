@@ -3,8 +3,8 @@ package components
 import "gitlab.com/ligeros/clinicatorrealba/internal/model"
 
 templ TeamSlider(team []model.TeamMember) {
-	<div id="team" class="w-full py-16">
-		<div class="max-w-[1240px] mx-auto w-full h-full justify-center">
+	<div id="team" class="w-full py-16 overflow-hidden">
+		<div class="max-w-[1335px] mx-auto w-full h-full justify-center">
 			<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center">
 				Nuestro Equipo
 			</h2>
@@ -33,7 +33,7 @@ templ TeamSlider(team []model.TeamMember) {
 						});
 					},
 					updatePerView() {
-						if (window.innerWidth < 641) this.perView = 2;
+						if (window.innerWidth < 641) this.perView = 1;
 						else if (window.innerWidth < 1025) this.perView = 3;
 						else this.perView = 4;
 						this.rk++;
@@ -71,15 +71,19 @@ templ TeamSlider(team []model.TeamMember) {
 					}
 				}"
 			>
-				<div class="flex items-center gap-2">
+				<div class="relative flex items-center gap-2">
 					<!-- Left navigation button -->
-					<button @click="prev()" class="flex-shrink-0 bg-transparent shadow-none text-[#2cd5c4] hover:text-[#1bb3a6] p-2">
+					<button
+						@click="prev()"
+						:style="perView === 1 ? 'position:absolute;left:4px;top:50%;transform:translateY(-50%);z-index:10;' : 'position:static;'"
+						class="flex-shrink-0 bg-transparent shadow-none text-[#2cd5c4] hover:text-[#1bb3a6] p-2"
+					>
 						<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
 						</svg>
 					</button>
 					<!-- Slider track -->
-					<div class="overflow-hidden flex-1">
+					<div class="overflow-hidden flex-1" :style="perView === 1 ? 'padding: 0 25%;' : ''">
 						<div
 							x-ref="track"
 							class="flex gap-6"
@@ -105,7 +109,11 @@ templ TeamSlider(team []model.TeamMember) {
 						</div>
 					</div>
 					<!-- Right navigation button -->
-					<button @click="next()" class="flex-shrink-0 bg-transparent shadow-none text-[#2cd5c4] hover:text-[#1bb3a6] p-2">
+					<button
+						@click="next()"
+						:style="perView === 1 ? 'position:absolute;right:4px;top:50%;transform:translateY(-50%);z-index:10;' : 'position:static;'"
+						class="flex-shrink-0 bg-transparent shadow-none text-[#2cd5c4] hover:text-[#1bb3a6] p-2"
+					>
 						<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
 						</svg>
