@@ -13,6 +13,8 @@ templ BaseLayout(page templ.Component) {
 			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 			<title>Clínica Dental Torrealba | Estética Facial, Cirugía Oral, Ortodoncia, Rehabilitación Oral, Endodoncia, y Implantología y Periodoncia</title>
 			<meta name="description" content="Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética con atención especializada y personalizada."/>
+			<link rel="canonical" href="https://clinicatorrealba.cl"/>
+			<meta name="facebook-domain-verification" content="smo4262rgxsdsngpy6sktt01l9ppm4"/>
 			<!-- Open Graph -->
 			<meta property="og:title" content="Clínica Dental Torrealba | Santiago"/>
 			<meta property="og:description" content="Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética con atención especializada."/>
@@ -24,6 +26,11 @@ templ BaseLayout(page templ.Component) {
 			<meta property="og:image:alt" content="Clínica Dental Torrealba"/>
 			<meta property="og:locale" content="es_CL"/>
 			<meta property="og:type" content="website"/>
+			<!-- Twitter Card -->
+			<meta name="twitter:card" content="summary_large_image"/>
+			<meta name="twitter:title" content="Clínica Dental Torrealba | Santiago"/>
+			<meta name="twitter:description" content="Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética."/>
+			<meta name="twitter:image" content="https://clinicatorrealba.cl/public/assets/torrealba.png"/>
 			<!-- JSON-LD -->
 			<script type="application/ld+json">
 			{
@@ -67,9 +74,11 @@ templ BaseLayout(page templ.Component) {
 				"priceRange": "$$"
 			}
 			</script>
+			<link rel="manifest" href="/manifest.json"/>
 			<link rel="stylesheet" href="/static/css/styles.css"/>
 			<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-			<link rel="icon" type="image/png" sizes="32x32" href="/public/favicon.ico"/>
+			<link rel="icon" type="image/png" href="/public/assets/torrealba.png"/>
+			<link rel="apple-touch-icon" href="/public/assets/torrealba.png"/>
 		</head>
 		<body class="h-full flex flex-col w-full mx-auto">
 			@components.Navbar()

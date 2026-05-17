@@ -1,0 +1,16 @@
+{
+  "name": "Clínica Dental Torrealba",
+  "short_name": "Clínica Dental Torrealba",
+  "description": "En Clínica Dental Torrealba, ubicada en Santiago, ofrecemos una amplia gama de servicios dentales especializados para cuidar tu salud bucal. Contamos con expertos en cirugía oral, endodoncia, implantología y periodoncia, ortodoncia, rehabilitación oral y medicina estética.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ecf0f3",
+  "theme_color": "#ecf0f3",
+  "icons": [
+    {
+      "src": "/public/assets/torrealba.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
