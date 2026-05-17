@@ -1,0 +1,57 @@
+package components
+
+templ Booking() {
+	<div
+		id="booking"
+		class="relative w-full h-full my-16 border-[#e6e6e6] border-opacity-100 text-center mx-auto"
+	>
+		<div class="mx-auto max-w-[1280px] h-full flex-col justify-center grid grid-cols-1 md:grid-cols-3 gap-4">
+			<!-- Mobile overlay text -->
+			<div class="absolute z-10 md:hidden flex items-center justify-center inset-0">
+				<div class="relative mx-auto px-4 text-center">
+					<h2 class="font-didot tracking-widest uppercase pb-4 text-[#2cd5c4]">
+						Reserva tu cita
+					</h2>
+					<div class="hover:scale-105 ease-in-out duration-300">
+						<a
+							href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="px-8 py-2 font-bold text-white bg-[#2cd5c4] rounded-2xl hover:bg-[#1bb3a6]"
+						>
+							Agenda por Dentalink
+						</a>
+					</div>
+				</div>
+			</div>
+			<!-- Image -->
+			<div class="relative col-span-3 md:col-span-2">
+				<img
+					src="/public/images-clinic/monito_cut.jpg"
+					alt="monito"
+					class="w-full h-full object-fill md:max-h-96"
+				/>
+				<div class="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent to-[#ecf0f3] w-1/4 left-3/4"></div>
+				<div class="hidden xl:block absolute inset-0 bg-gradient-to-r from-[#ecf0f3] to-transparent w-1/4 right-3/4"></div>
+			</div>
+			<!-- Desktop right side -->
+			<div class="hidden md:relative z-10 md:flex justify-center items-center bg-[#ecf0f3]">
+				<div class="max-w-[320px] mx-auto 2xl:ml-0 px-4">
+					<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] text-left pb-10">
+						Reserva tu cita
+					</h2>
+					<div class="hover:scale-105 ease-in-out duration-300">
+						<a
+							href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="w-full px-8 sm:px-4 lg:px-8 py-2 font-bold text-white bg-[#2cd5c4] rounded-2xl hover:bg-[#1bb3a6]"
+						>
+							Agenda por Dentalink
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+}
