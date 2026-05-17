@@ -29,7 +29,7 @@ func GetSpecialitiesData() []Speciality {
 			Alt:         "Cirugía imagen",
 			Description: "Intervenciones especializadas para abordar una variedad de problemas bucales.",
 			Title:       "Cirugía oral",
-			Route:       "cirujia-oral",
+			Route:       "cirugia-oral",
 		},
 		{
 			Src:         "/public/specialities/rehabilitacion-oral.png",
