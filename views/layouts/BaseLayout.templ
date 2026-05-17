@@ -1,24 +1,27 @@
 package layouts
 
-import "gitlab.com/ligeros/clinicatorrealba/views/components"
+import (
+	"gitlab.com/ligeros/clinicatorrealba/internal/model"
+	"gitlab.com/ligeros/clinicatorrealba/views/components"
+)
 
-templ BaseLayout(page templ.Component) {
+templ BaseLayout(page templ.Component, meta model.PageMeta) {
 	<!DOCTYPE html>
 	<html
-			lang="es"
-			class="h-full"
-		>
+		lang="es"
+		class="h-full"
+	>
 		<head>
 			<meta charset="UTF-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-			<title>Clínica Dental Torrealba | Estética Facial, Cirugía Oral, Ortodoncia, Rehabilitación Oral, Endodoncia, y Implantología y Periodoncia</title>
-			<meta name="description" content="Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética con atención especializada y personalizada."/>
-			<link rel="canonical" href="https://clinicatorrealba.cl"/>
+			<title>{ meta.Title }</title>
+			<meta name="description" content={ meta.Description }/>
+			<link rel="canonical" href={ meta.Canonical }/>
 			<meta name="facebook-domain-verification" content="smo4262rgxsdsngpy6sktt01l9ppm4"/>
 			<!-- Open Graph -->
-			<meta property="og:title" content="Clínica Dental Torrealba | Santiago"/>
-			<meta property="og:description" content="Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética con atención especializada."/>
-			<meta property="og:url" content="https://clinicatorrealba.cl"/>
+			<meta property="og:title" content={ meta.Title }/>
+			<meta property="og:description" content={ meta.Description }/>
+			<meta property="og:url" content={ meta.Canonical }/>
 			<meta property="og:site_name" content="Clínica Dental Torrealba"/>
 			<meta property="og:image" content="https://clinicatorrealba.cl/public/assets/torrealba.png"/>
 			<meta property="og:image:width" content="1200"/>
@@ -28,8 +31,8 @@ templ BaseLayout(page templ.Component) {
 			<meta property="og:type" content="website"/>
 			<!-- Twitter Card -->
 			<meta name="twitter:card" content="summary_large_image"/>
-			<meta name="twitter:title" content="Clínica Dental Torrealba | Santiago"/>
-			<meta name="twitter:description" content="Clínica Dental Torrealba en Santiago ofrece cirugía oral, ortodoncia, implantología y periodoncia, endodoncia, rehabilitación oral y medicina estética."/>
+			<meta name="twitter:title" content={ meta.Title }/>
+			<meta name="twitter:description" content={ meta.Description }/>
 			<meta name="twitter:image" content="https://clinicatorrealba.cl/public/assets/torrealba.png"/>
 			<!-- JSON-LD -->
 			<script type="application/ld+json">

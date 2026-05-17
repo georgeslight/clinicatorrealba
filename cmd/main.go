@@ -13,67 +13,117 @@ import (
 )
 
 func main() {
-	// Serve static CSS/JS
-	staticFs := http.FileServer(http.Dir("./static"))
-	http.Handle("/static/", http.StripPrefix("/static/", staticFs))
+	mux := http.NewServeMux()
 
-	// Serve existing public assets (images, fonts, etc.)
+	// Static assets with cache headers
+	staticFs := http.FileServer(http.Dir("./static"))
+	mux.Handle("/static/", cacheControl(http.StripPrefix("/static/", staticFs), 3600))
+
 	publicFs := http.FileServer(http.Dir("./public"))
-	http.Handle("/public/", http.StripPrefix("/public/", publicFs))
+	mux.Handle("/public/", cacheControl(http.StripPrefix("/public/", publicFs), 604800))
 
 	// Well-known root files
-	http.HandleFunc("/sitemap.xml", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/sitemap.xml", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/xml")
 		http.ServeFile(w, r, "./static/sitemap.xml")
 	})
-	http.HandleFunc("/robots.txt", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/robots.txt", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain")
 		http.ServeFile(w, r, "./static/robots.txt")
 	})
-	http.HandleFunc("/manifest.json", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/manifest.json", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/manifest+json")
 		http.ServeFile(w, r, "./static/manifest.json")
 	})
-	http.HandleFunc("/google5fd4cc9c68ef5167.html", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/google5fd4cc9c68ef5167.html", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "./public/google5fd4cc9c68ef5167.html")
 	})
 
+	// Health check
+	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain")
+		w.WriteHeader(http.StatusOK)
+		fmt.Fprint(w, "ok")
+	})
+
 	// Routes
-	http.HandleFunc("/", homeHandler)
-	http.HandleFunc("/ubicacion", ubicacionHandler)
+	mux.HandleFunc("/", homeHandler)
+	mux.HandleFunc("/ubicacion", ubicacionHandler)
 
 	// Servicios routes
-	http.HandleFunc("/servicios/cirugia-oral", serviceHandler(servicios.CirugiaOralPage()))
-	http.HandleFunc("/servicios/ortodoncia", serviceHandler(servicios.OrtodonciaPage()))
-	http.HandleFunc("/servicios/medicina-estetica", serviceHandler(servicios.MedicinaEsteticaPage()))
-	http.HandleFunc("/servicios/endodoncia", serviceHandler(servicios.EndodonciaPage()))
-	http.HandleFunc("/servicios/rehabilitacion-oral", serviceHandler(servicios.RehabilitacionOralPage()))
-	http.HandleFunc("/servicios/implantalogia-periodoncia", serviceHandler(servicios.ImplantologiaPeridonciaPage()))
+	mux.HandleFunc("/servicios/cirugia-oral", serviceHandler(servicios.CirugiaOralPage(), model.CirugiaOralMeta()))
+	mux.HandleFunc("/servicios/ortodoncia", serviceHandler(servicios.OrtodonciaPage(), model.OrtodociaMeta()))
+	mux.HandleFunc("/servicios/medicina-estetica", serviceHandler(servicios.MedicinaEsteticaPage(), model.MedicinaEsteticaMeta()))
+	mux.HandleFunc("/servicios/endodoncia", serviceHandler(servicios.EndodonciaPage(), model.EndodonciaMeta()))
+	mux.HandleFunc("/servicios/rehabilitacion-oral", serviceHandler(servicios.RehabilitacionOralPage(), model.RehabilitacionOralMeta()))
+	mux.HandleFunc("/servicios/implantalogia-periodoncia", serviceHandler(servicios.ImplantologiaPeridonciaPage(), model.ImplantologiaPeridociaMeta()))
+
+	handler := securityHeaders(httpsRedirect(mux))
 
 	fmt.Println("Listening on :3000")
-	http.ListenAndServe(":3000", nil)
+	http.ListenAndServe(":3000", handler)
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
-		http.NotFound(w, r)
+		notFoundHandler(w, r)
 		return
 	}
 	homePage := pages.HomePage(model.GetHomeData())
-	html := layouts.BaseLayout(homePage)
+	html := layouts.BaseLayout(homePage, model.HomeMeta())
 	html.Render(r.Context(), w)
 }
 
 func ubicacionHandler(w http.ResponseWriter, r *http.Request) {
 	locationPage := pages.LocationPage()
-	html := layouts.BaseLayout(locationPage)
+	html := layouts.BaseLayout(locationPage, model.UbicacionMeta())
 	html.Render(r.Context(), w)
 }
 
-func serviceHandler(page templ.Component) http.HandlerFunc {
+func serviceHandler(page templ.Component, meta model.PageMeta) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		wrapped := layouts.ServiceLayout(page)
-		html := layouts.BaseLayout(wrapped)
+		html := layouts.BaseLayout(wrapped, meta)
 		html.Render(r.Context(), w)
 	}
+}
+
+func notFoundHandler(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotFound)
+	notFoundPage := pages.NotFoundPage()
+	html := layouts.BaseLayout(notFoundPage, model.PageMeta{
+		Title:       "Página no encontrada | Clínica Dental Torrealba",
+		Description: "La página que buscas no existe.",
+		Canonical:   "https://clinicatorrealba.cl",
+	})
+	html.Render(r.Context(), w)
+}
+
+func securityHeaders(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Frame-Options", "SAMEORIGIN")
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		w.Header().Set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+		w.Header().Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+		next.ServeHTTP(w, r)
+	})
+}
+
+func httpsRedirect(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("X-Forwarded-Proto") == "http" {
+			target := "https://" + r.Host + r.URL.RequestURI()
+			http.Redirect(w, r, target, http.StatusMovedPermanently)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+func cacheControl(next http.Handler, maxAge int) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", fmt.Sprintf("public, max-age=%d", maxAge))
+		next.ServeHTTP(w, r)
+	})
 }
