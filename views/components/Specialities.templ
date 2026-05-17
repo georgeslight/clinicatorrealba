@@ -1,0 +1,36 @@
+package components
+
+import "gitlab.com/ligeros/clinicatorrealba/internal/model"
+
+templ Specialities(specialities []model.Speciality) {
+	<div id="specialities" class="w-full py-16">
+		<div class="max-w-[1240px] mx-auto w-full h-full flex-col justify-center">
+			<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center">
+				Nuestras especialidades
+			</h2>
+			<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-16">
+				for _, spec := range specialities {
+					<div class="rounded-md flex flex-col items-center max-w-[350px] mx-auto">
+						<a
+							href={ templ.SafeURL("/servicios/" + spec.Route) }
+							class="hover:underline underline-offset-2 decoration-2 hover:scale-105 ease-in-out duration-300"
+						>
+							<img
+								src={ spec.Src }
+								alt={ spec.Alt }
+								class="rounded-t-md"
+								loading="lazy"
+							/>
+							<div class="flex items-center justify-center py-3">
+								<h3 class="text-center font-didot font-bold text-xl">
+									{ spec.Title }
+								</h3>
+							</div>
+						</a>
+						<p class="text-center px-3">{ spec.Description }</p>
+					</div>
+				}
+			</div>
+		</div>
+	</div>
+}
