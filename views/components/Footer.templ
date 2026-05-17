@@ -7,8 +7,9 @@ import (
 )
 
 templ Footer() {
-	<footer class="px-4 py-16 md:p-8 lg:p-10 text-center border-y-[1px] border-gray-500 mx-auto max-w-[90%]">
-		<div class="mx-auto pb-16 max-w-screen-xl text-center">
+	<footer class="w-full flex justify-center">
+		<div class="px-4 py-16 md:p-8 lg:p-10 text-center border-y-[1px] border-gray-500 w-[90%]">
+		<div class="pb-16 text-center">
 			<span class="flex justify-center items-center tracking-widest uppercase text-lg font-semibold text-gray-500">
 				Convenios
 			</span>
@@ -89,6 +90,7 @@ templ Footer() {
 			<span class="text-sm text-gray-500 sm:text-center p-4">
 				© { strconv.Itoa(time.Now().Year()) } Clinica Dental Torrealba. Todos los derechos reservados.
 			</span>
+		</div>
 		</div>
 	</footer>
 }
