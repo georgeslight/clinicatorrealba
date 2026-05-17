@@ -1,19 +1,13 @@
 package pages
 
 import (
-	"encoding/json"
 	"gitlab.com/ligeros/clinicatorrealba/internal/model"
 	"gitlab.com/ligeros/clinicatorrealba/views/components"
 )
 
-func marshalImages(images []model.ClinicImage) string {
-	b, _ := json.Marshal(images)
-	return string(b)
-}
-
 templ HomePage(data model.HomeData) {
 	<main>
-		@heroSection(data.ClinicImages)
+		@components.Hero(data.ClinicImages)
 		@components.TeamSlider(data.Team)
 		@components.Specialities(data.Specialities)
 		@components.PartnersSlider(data.Partners)
@@ -21,80 +15,4 @@ templ HomePage(data model.HomeData) {
 		@components.Contact()
 		@components.Reviews()
 	</main>
-}
-
-templ heroSection(images []model.ClinicImage) {
-	<div
-		id="home"
-		class="w-full h-full mb-16 md:mb-0 lg:pt-0 relative bg-black overflow-hidden"
-	>
-		<div class="max-w-[1280px] h-full w-full mx-auto">
-			<div class="flex flex-col h-full md:flex-row relative z-10">
-				<!-- Left - Logo + Text Overlay -->
-				<div class="relative h-full mt-16 md:w-1/2 xl:mt-10 flex items-center justify-center">
-					<div class="h-svh md:h-full lg:h-lvh">
-						<img
-							src="../../public/assets/torrealba-negro.jpg"
-							class="h-full object-contain"
-							alt="Logo T"
-						/>
-					</div>
-					<div class="absolute top-0 left-0 h-full w-full bg-black bg-opacity-50 px-8 md:px-10 lg:px-16 lg:pb-16 text-[#ecf0f3] flex flex-col justify-center text-center">
-						<h1 class="hidden">
-							Clínica Dental Santiago | Dentista Santiago | Las Condes | Huechuraba
-						</h1>
-						<h2 class="uppercase font-light pb-[5%]">
-							<span class="font-bold text-center">Bienvenidos</span> a Clínica Dental Torrealba | Santiago
-						</h2>
-						<p class="text-xl text-wrap overflow-auto">
-							Somos una clínica odontológica y estética en la cual contamos
-							con un equipo de especialistas, lo que permite entregar a
-							nuestros pacientes todos los tratamientos necesarios para su
-							salud dental de manera integral.
-						</p>
-					</div>
-				</div>
-				<!-- Right - Image Carousel -->
-				<div
-					class="relative md:w-1/2 flex items-center justify-center bg-black overflow-hidden"
-					x-data={ "{ currentIndex: 0, timer: null, images: " + marshalImages(images) + ", resetTimer() { clearInterval(this.timer); this.timer = setInterval(() => { this.currentIndex = (this.currentIndex + 1) % this.images.length; }, 5000); } }" }
-					x-init="timer = setInterval(() => currentIndex = (currentIndex + 1) % images.length, 5000); images.forEach(img => { new Image().src = img.Src; })"
-				>
-					<div class="grid w-full" style="grid-template: 1fr / 1fr;">
-						<template x-for="(image, index) in images" :key="index">
-							<div
-								x-cloak
-								x-show="currentIndex === index"
-								x-transition:enter="transition ease-out duration-500 delay-500"
-								x-transition:enter-start="opacity-0 translate-x-5"
-								x-transition:enter-end="opacity-100 translate-x-0"
-								x-transition:leave="transition ease-in duration-500"
-								x-transition:leave-start="opacity-100 translate-x-0"
-								x-transition:leave-end="opacity-0 -translate-x-5"
-								class="col-start-1 row-start-1 flex items-center justify-center"
-							>
-								<img
-									:src="image.Src"
-									:alt="image.Alt"
-									class="object-cover z-1 rounded-sm w-full cursor-pointer"
-									@click="currentIndex = (currentIndex + 1) % images.length; resetTimer()"
-								/>
-							</div>
-						</template>
-					</div>
-				</div>
-			</div>
-			<!-- Decorative SVG -->
-			<div class="hidden md:block absolute bottom-0 inset-x-0 md:h-0 z-10 bg-transparent mx-auto">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					viewBox="0 0 70 100"
-					preserveAspectRatio="none"
-					class="absolute bottom-[25%] h-[55px] lg:h-[100px] w-[100%] z-10"
-				>
-					<path d="M0 0 L50 90 L100 -50 V100 H0" class="fill-[#ecf0f3]"></path>
-				</svg>
-			</div>
-		</div>
-	</div>
 }

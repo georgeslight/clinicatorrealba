@@ -43,7 +43,7 @@ func main() {
 	http.HandleFunc("/ubicacion", ubicacionHandler)
 
 	// Servicios routes
-http.HandleFunc("/servicios/cirugia-oral", serviceHandler(servicios.CirugiaOralPage()))
+	http.HandleFunc("/servicios/cirugia-oral", serviceHandler(servicios.CirugiaOralPage()))
 	http.HandleFunc("/servicios/ortodoncia", serviceHandler(servicios.OrtodonciaPage()))
 	http.HandleFunc("/servicios/medicina-estetica", serviceHandler(servicios.MedicinaEsteticaPage()))
 	http.HandleFunc("/servicios/endodoncia", serviceHandler(servicios.EndodonciaPage()))
