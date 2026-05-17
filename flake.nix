@@ -55,7 +55,7 @@
         packages.dockerImage = pkgs.dockerTools.buildLayeredImage {
           name = projectName;
           tag = "latest";
-          contents = [ pkgs.cacert ];
+          contents = [ pkgs.cacert app ];
           config = {
             Cmd = [ "${app}/bin/${projectName}" ];
             WorkingDir = "${app}";
