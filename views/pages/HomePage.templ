@@ -16,7 +16,7 @@ templ HomePage(data model.HomeData) {
 		@heroSection(data.ClinicImages)
 		@components.TeamSlider(data.Team)
 		@specialitiesSection(data.Specialities)
-		@partnersSection(data.Partners)
+		@components.PartnersSlider(data.Partners)
 		@components.Booking()
 		@components.Contact()
 		@components.Reviews()
@@ -127,67 +127,6 @@ templ specialitiesSection(specialities []model.Speciality) {
 						<p class="text-center px-3">{ spec.Description }</p>
 					</div>
 				}
-			</div>
-		</div>
-	</div>
-}
-
-templ partnersSection(partners []model.Partner) {
-	<div class="w-full py-16">
-		<div class="mx-auto w-full h-full justify-center">
-			<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center text-2xl md:text-3xl">
-				Nuestros Partners
-			</h2>
-			<div
-				class="w-full px-5 sm:px-20 relative"
-				x-data="{
-					current: 0,
-					total: 0,
-					perView: 4,
-					init() {
-						this.total = this.$refs.partnerTrack.children.length;
-						this.updatePerView();
-						window.addEventListener('resize', () => this.updatePerView());
-						setInterval(() => { this.next(); }, 5000);
-					},
-					updatePerView() {
-						if (window.innerWidth < 641) this.perView = 2;
-						else if (window.innerWidth < 1025) this.perView = 3;
-						else this.perView = 4;
-						if (this.current > this.total - this.perView) this.current = Math.max(0, this.total - this.perView);
-					},
-					next() {
-						if (this.current < this.total - this.perView) this.current++;
-						else this.current = 0;
-					},
-					prev() {
-						if (this.current > 0) this.current--;
-						else this.current = this.total - this.perView;
-					}
-				}"
-			>
-				<div class="overflow-hidden">
-					<div
-						x-ref="partnerTrack"
-						class="flex transition-transform duration-500 ease-in-out gap-5"
-						:style="'transform: translateX(-' + (current * (100 / perView)) + '%);'"
-					>
-						for _, partner := range partners {
-							<div class="flex-shrink-0" :style="'width: calc(' + (100 / perView) + '% - 1.25rem * ' + ((perView - 1) / perView) + ');'">
-								<a href={ templ.SafeURL(partner.URL) } target="_blank" rel="noopener noreferrer">
-									<div class="relative flex items-center justify-center h-auto w-full rounded-xl group">
-										<img
-											class="rounded-md relative max-w-36 object-scale-down py-1"
-											src={ partner.Src }
-											alt={ partner.Alt }
-											loading="lazy"
-										/>
-									</div>
-								</a>
-							</div>
-						}
-					</div>
-				</div>
 			</div>
 		</div>
 	</div>
