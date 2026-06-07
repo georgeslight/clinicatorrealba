@@ -2,7 +2,7 @@
   description = "Clinica Torrealba Flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     templ.url = "github:a-h/templ";
     flake-utils.url = "github:numtide/flake-utils";
@@ -68,17 +68,18 @@
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             pkgs-unstable.go
+            pkgs-unstable.air
             templ-cli
-            air
             bun
             fswatch
+            watchman
             tailwindcss_4
             flyctl
           ];
 
           shellHook = ''
             make help
-            exec zsh
+            # exec zsh
           '';
         };
       }

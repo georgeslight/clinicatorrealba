@@ -2,6 +2,7 @@
 GO_BIN := $(shell which go)
 BUN_BIN := $(shell which bun)
 TEMPL_BIN := $(shell which templ)
+AIR_BIN := $(shell which air)
 
 # Project info
 PROJECT_NAME := $(shell basename $(CURDIR))
@@ -40,7 +41,7 @@ build: templ css
 watch:
 	@printf "\n$(CYAN)Watching for changes$(RESET)\n"
 	@tailwindcss -i $(STATIC_DIR)/css/input.css -o $(STATIC_DIR)/css/styles.css --watch=always &
-	@air
+	@$(AIR_BIN)
 
 serve: templ css
 	@printf "\n$(CYAN)Starting server$(RESET)\n"

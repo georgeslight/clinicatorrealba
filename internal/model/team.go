@@ -10,31 +10,31 @@ type TeamMember struct {
 func GetTeamData() []TeamMember {
 	return []TeamMember{
 		{
-			Src:         "/public/team/IMG_3278.jpgret.jpg",
+			Src:         "/public/team/IMG_3278.webp",
 			Alt:         "Foto Dr. Alfredo Torrealba",
 			Description: []string{"Director Clínico", "Odontología General", "Ortodoncia"},
 			Title:       "Dr. Alfredo Torrealba",
 		},
 		{
-			Src:         "/public/team/IMG_3341.jpgret.jpg",
+			Src:         "/public/team/IMG_3341.webp",
 			Alt:         "Foto Dra. Romina Slight",
 			Description: []string{"Estética Facial"},
 			Title:       "Dra. Romina Slight",
 		},
 		{
-			Src:         "/public/team/IMG_1563ret.jpg",
+			Src:         "/public/team/IMG_1563.webp",
 			Alt:         "Foto Dra. Camila Lam",
 			Description: []string{"Endodoncia", "Estética facial"},
 			Title:       "Dra. Camila Lam",
 		},
 		{
-			Src:         "/public/team/IMG_3452.jpgret.jpg",
+			Src:         "/public/team/IMG_3452.webp",
 			Alt:         "Foto Dra. Paola Bedoya",
 			Description: []string{"Ortodoncia"},
 			Title:       "Dra. Paola Bedoya",
 		},
 		{
-			Src:         "/public/team/IMG_1594ret.jpg",
+			Src:         "/public/team/IMG_1594.webp",
 			Alt:         "Foto Dra. Macarena Muñoz",
 			Description: []string{"Rehabilitación oral"},
 			Title:       "Dra. Macarena Muñoz",

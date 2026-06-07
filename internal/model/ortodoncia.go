@@ -12,19 +12,19 @@ func GetOrtodonciaData() []Treatment {
 		{
 			Name:        "Ortodoncia convencional metálica",
 			Description: "Realizado con brackets de acero inoxidable.",
-			ImageSrc:    "/public/ortodoncia/metalicos.png",
+			ImageSrc:    "/public/ortodoncia/metalicos.webp",
 			ImageAlt:    "Ortodoncia metálica",
 		},
 		{
 			Name:        "Ortodoncia convencional cerámica",
 			Description: "Realizado con brackets de cerámica que son más estéticos y menos visibles, ya que su color es similar al de los dientes.",
-			ImageSrc:    "/public/ortodoncia/ceramics.png",
+			ImageSrc:    "/public/ortodoncia/ceramics.webp",
 			ImageAlt:    "Ortodoncia cerámica",
 		},
 		{
 			Name:        "Alineadores",
 			Description: "Es el tratamiento más moderno para lograr la alineación dental. Consiste en placas transparentes, removibles y estéticas, que ejercen las fuerzas hasta lograr la posición deseada.",
-			ImageSrc:    "/public/ortodoncia/alineadores.png",
+			ImageSrc:    "/public/ortodoncia/alineadores.webp",
 			ImageAlt:    "Alineadores",
 		},
 	}
