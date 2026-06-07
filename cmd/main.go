@@ -1,8 +1,10 @@
 package main
 
 import (
+	"compress/gzip"
 	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/a-h/templ"
 
@@ -58,7 +60,7 @@ func main() {
 	mux.HandleFunc("/servicios/rehabilitacion-oral", serviceHandler(servicios.RehabilitacionOralPage(), model.RehabilitacionOralMeta()))
 	mux.HandleFunc("/servicios/implantalogia-periodoncia", serviceHandler(servicios.ImplantologiaPeridonciaPage(), model.ImplantologiaPeridociaMeta()))
 
-	handler := securityHeaders(httpsRedirect(mux))
+	handler := securityHeaders(httpsRedirect(gzipMiddleware(mux)))
 
 	fmt.Println("Listening on :3000")
 	http.ListenAndServe(":3000", handler)
@@ -118,6 +120,43 @@ func httpsRedirect(next http.Handler) http.Handler {
 			return
 		}
 		next.ServeHTTP(w, r)
+	})
+}
+
+type gzipResponseWriter struct {
+	gz *gzip.Writer
+	http.ResponseWriter
+	sniffed bool
+}
+
+func (w *gzipResponseWriter) Write(b []byte) (int, error) {
+	if !w.sniffed {
+		if w.Header().Get("Content-Type") == "" {
+			w.Header().Set("Content-Type", http.DetectContentType(b))
+		}
+		w.sniffed = true
+	}
+	return w.gz.Write(b)
+}
+
+func gzipMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+			next.ServeHTTP(w, r)
+			return
+		}
+		if i := strings.LastIndex(r.URL.Path, "."); i >= 0 {
+			switch r.URL.Path[i:] {
+			case ".webp", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".woff", ".woff2":
+				next.ServeHTTP(w, r)
+				return
+			}
+		}
+		w.Header().Set("Content-Encoding", "gzip")
+		w.Header().Del("Content-Length")
+		gz, _ := gzip.NewWriterLevel(w, gzip.BestSpeed)
+		defer gz.Close()
+		next.ServeHTTP(&gzipResponseWriter{gz: gz, ResponseWriter: w}, r)
 	})
 }
 
