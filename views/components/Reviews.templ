@@ -17,12 +17,12 @@ templ Reviews() {
 			rk: 0,
 			touchStartX: 0,
 			WIDGET_ID: '480efc38-f868-4d4a-820c-00327542da87',
-			WRITE_REVIEW_URL: 'https://featurable.com/go/from-widget?url=https%3A%2F%2Fwww.google.com%2Fmaps%2Fplace%2F%2Fdata%3D!4m3!3m2!1s0x9662c7646f0e3fc5%3A0xb4de474ee30c38ba!12e1%3Fg_mp%3DCiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA&widget=480efc38-f868-4d4a-820c-00327542da87&referrer=https%3A%2F%2Ffeaturable.com%2Fapp%2Fwidgets%2Fv2%2F480efc38-f868-4d4a-820c-00327542da87',
+			WRITE_REVIEW_URL: 'https://search.google.com/local/writereview?placeid=ChIJxT8Ob2THYpYRujgM405H3rQ',
 			async init() {
 				this.updatePerView();
 				window.addEventListener('resize', () => this.updatePerView());
 				try {
-					const r = await fetch('https://featurable.com/api/v2/widgets/' + this.WIDGET_ID);
+					const r = await fetch('/api/reviews');
 					const json = await r.json();
 					if (json.success) {
 						this.summary = json.widget.gbpLocationSummary;

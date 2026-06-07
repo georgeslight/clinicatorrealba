@@ -3,8 +3,11 @@ package main
 import (
 	"compress/gzip"
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/a-h/templ"
 
@@ -40,6 +43,9 @@ func main() {
 	mux.HandleFunc("/google5fd4cc9c68ef5167.html", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "./public/google5fd4cc9c68ef5167.html")
 	})
+
+	// Reviews proxy
+	mux.HandleFunc("/api/reviews", reviewsHandler)
 
 	// Health check
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
@@ -165,4 +171,41 @@ func cacheControl(next http.Handler, maxAge int) http.Handler {
 		w.Header().Set("Cache-Control", fmt.Sprintf("public, max-age=%d", maxAge))
 		next.ServeHTTP(w, r)
 	})
+}
+
+var (
+	reviewsCache    []byte
+	reviewsCacheAt  time.Time
+	reviewsCacheMu  sync.Mutex
+	reviewsWidgetID = "480efc38-f868-4d4a-820c-00327542da87"
+)
+
+func reviewsHandler(w http.ResponseWriter, r *http.Request) {
+	reviewsCacheMu.Lock()
+	defer reviewsCacheMu.Unlock()
+
+	if time.Since(reviewsCacheAt) < time.Hour && reviewsCache != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.Write(reviewsCache)
+		return
+	}
+
+	resp, err := http.Get("https://featurable.com/api/v2/widgets/" + reviewsWidgetID)
+	if err != nil || resp.StatusCode != http.StatusOK {
+		http.Error(w, "upstream error", http.StatusBadGateway)
+		return
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		http.Error(w, "read error", http.StatusBadGateway)
+		return
+	}
+
+	reviewsCache = body
+	reviewsCacheAt = time.Now()
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(body)
 }
