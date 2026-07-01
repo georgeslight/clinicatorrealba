@@ -1,14 +1,9 @@
 package components
 
 import (
-	"encoding/json"
+	"fmt"
 	"codeberg.org/ligeros/clinicatorrealba/internal/model"
 )
-
-func marshalImages(images []model.ClinicImage) string {
-	b, _ := json.Marshal(images)
-	return string(b)
-}
 
 templ Hero(images []model.ClinicImage) {
 	<div
@@ -46,14 +41,16 @@ templ Hero(images []model.ClinicImage) {
 				<!-- Right - Image Carousel -->
 				<div
 					class="relative md:w-1/2 flex items-center justify-center bg-black overflow-hidden"
-					x-data={ "{ currentIndex: 0, timer: null, images: " + marshalImages(images) + ", resetTimer() { clearInterval(this.timer); this.timer = setInterval(() => { this.currentIndex = (this.currentIndex + 1) % this.images.length; }, 5000); } }" }
-					x-init="timer = setInterval(() => currentIndex = (currentIndex + 1) % images.length, 5000); images.forEach(img => { new Image().src = img.Src; })"
+					x-data={ fmt.Sprintf("{ currentIndex: 0, timer: null, count: %d, resetTimer() { clearInterval(this.timer); this.timer = setInterval(() => { this.currentIndex = (this.currentIndex + 1) %% this.count; }, 5000); } }", len(images)) }
+					x-init="timer = setInterval(() => currentIndex = (currentIndex + 1) % count, 5000)"
 				>
 					<div class="grid w-full" style="grid-template: 1fr / 1fr;">
-						<template x-for="(image, index) in images" :key="index">
+						for i, image := range images {
 							<div
-								x-cloak
-								x-show="currentIndex === index"
+								if i > 0 {
+									x-cloak
+								}
+								x-show={ fmt.Sprintf("currentIndex === %d", i) }
 								x-transition:enter="transition ease-out duration-500 delay-500"
 								x-transition:enter-start="opacity-0 translate-x-5"
 								x-transition:enter-end="opacity-100 translate-x-0"
@@ -63,13 +60,16 @@ templ Hero(images []model.ClinicImage) {
 								class="col-start-1 row-start-1 flex items-center justify-center"
 							>
 								<img
-									:src="image.Src"
-									:alt="image.Alt"
+									src={ image.Src }
+									alt={ image.Alt }
+									if i == 0 {
+										fetchpriority="high"
+									}
 									class="object-cover z-1 rounded-sm w-full cursor-pointer"
-									@click="currentIndex = (currentIndex + 1) % images.length; resetTimer()"
+									@click="currentIndex = (currentIndex + 1) % count; resetTimer()"
 								/>
 							</div>
-						</template>
+						}
 					</div>
 				</div>
 			</div>

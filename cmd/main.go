@@ -22,10 +22,10 @@ func main() {
 
 	// Static assets with cache headers
 	staticFs := http.FileServer(http.Dir("./static"))
-	mux.Handle("/static/", cacheControl(http.StripPrefix("/static/", staticFs), 3600))
+	mux.Handle("/static/", cacheControl(http.StripPrefix("/static/", staticFs), "public, max-age=3600"))
 
 	publicFs := http.FileServer(http.Dir("./public"))
-	mux.Handle("/public/", cacheControl(http.StripPrefix("/public/", publicFs), 604800))
+	mux.Handle("/public/", cacheControl(http.StripPrefix("/public/", publicFs), "public, max-age=604800, immutable"))
 
 	// Well-known root files
 	mux.HandleFunc("/sitemap.xml", func(w http.ResponseWriter, r *http.Request) {
@@ -166,9 +166,9 @@ func gzipMiddleware(next http.Handler) http.Handler {
 	})
 }
 
-func cacheControl(next http.Handler, maxAge int) http.Handler {
+func cacheControl(next http.Handler, value string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Cache-Control", fmt.Sprintf("public, max-age=%d", maxAge))
+		w.Header().Set("Cache-Control", value)
 		next.ServeHTTP(w, r)
 	})
 }
