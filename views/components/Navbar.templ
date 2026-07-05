@@ -38,9 +38,8 @@ templ Navbar() {
 			}
 		}"
 		@keydown.window="trapFocus($event)"
-		:class="shadow
-			? 'px-8 py-3 2xl:py-2 fixed w-full shadow-xl z-[100] bg-[rgba(236,240,243,0.8)] dark:bg-[rgba(21,27,35,0.85)] transition-all duration-500'
-			: 'px-8 py-5 fixed w-full z-[100] bg-[#ecf0f3] dark:bg-[#151b23] transition-all duration-500'"
+		class="px-8 py-5 fixed w-full z-[100] bg-[#ecf0f3] dark:bg-[#151b23] transition-all duration-500"
+		:class="shadow ? '!py-3 2xl:!py-2 shadow-xl !bg-[rgba(236,240,243,0.8)] dark:!bg-[rgba(21,27,35,0.85)]' : ''"
 	>
 		<div class="flex justify-between items-center h-full 2xl:pl-16">
 			<!-- Logo -->
@@ -49,6 +48,8 @@ templ Navbar() {
 					<img
 						src="/public/assets/torrealba.webp"
 						alt="Logo Nombre Clinica"
+						width="875"
+						height="110"
 						class="object-contain w-full h-auto dark:brightness-[1.9]"
 						loading="eager"
 					/>
@@ -150,6 +151,8 @@ templ Navbar() {
 							<img
 								src="/public/assets/torrealba.webp"
 								alt="Logo Nombre Clinica"
+								width="875"
+								height="110"
 								class="w-full h-auto dark:brightness-[1.9]"
 							/>
 						</a>
