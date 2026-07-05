@@ -65,6 +65,5 @@ help:
 	@printf "  make watch$(RESET)         $(ARROW) Watch for changes\n"
 	@printf "  make serve$(RESET)         $(ARROW) Start server\n"
 	@printf "  make templ$(RESET)         $(ARROW) Generate templ files\n"
-	@printf "  make css$(RESET)           $(ARROW) Generate CSS\n"
-	@printf "  make clean$(RESET)         $(ARROW) Clean build files\n"
+	@printf "  make css$(RESET)           $(ARROW) Generate CSS\n"	@printf "  make clean$(RESET)         $(ARROW) Clean build files\n"
 	@printf "  make deploy$(RESET)        $(ARROW) Production build\n"

@@ -34,10 +34,39 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  /* Matches the body background so the page-leave fade never flashes white. */
+  background-color: #ecf0f3;
 }
 
 html.dark {
   color-scheme: dark;
+  background-color: #151b23;
+}
+
+/* Page transition: the navbar renders instantly (identical on every page, so
+   it reads as static), while the content below starts as the page background
+   and fades in — giving images time to load behind the fade. Works in every
+   browser. The View Transitions block adds a cross-fade from the old page on
+   top, where supported (Chrome/Edge 126+, Safari 18.2+; Firefox skips it). */
+@media (prefers-reduced-motion: no-preference) {
+  .page-fade {
+    animation: page-fade-in 0.9s ease-out 0.15s both;
+  }
+
+  @keyframes page-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.3s;
+  }
 }
 
 @theme {
