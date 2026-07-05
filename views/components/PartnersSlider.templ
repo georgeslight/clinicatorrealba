@@ -86,7 +86,7 @@ templ PartnersSlider(partners []model.Partner) {
 								<a href={ templ.SafeURL(partner.URL) } target="_blank" rel="noopener noreferrer" @click="resetTimer()">
 									<div class="relative flex items-center justify-center h-auto w-full rounded-xl group">
 										<img
-											class="rounded-md relative max-w-36 object-scale-down py-1"
+											class={ "rounded-md relative max-w-36 object-scale-down py-1 " + partner.DarkClass }
 											src={ partner.Src }
 											alt={ partner.Alt }
 											loading="lazy"

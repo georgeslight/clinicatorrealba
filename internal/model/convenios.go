@@ -5,21 +5,26 @@ type Convenio struct {
 	Alt   string
 	Title string
 	URL   string
+	// DarkClass holds Tailwind classes applied to the logo <img> so
+	// dark-on-transparent artwork stays visible in dark mode.
+	DarkClass string
 }
 
 func GetConveniosData() []Convenio {
 	return []Convenio{
 		{
-			Src:   "/public/convenios/logo-bancoDeChile.webp",
-			Alt:   "Logo Banco de Chile",
-			Title: "Banco de Chile",
-			URL:   "https://portales.bancochile.cl/personas/beneficios/bienestar/salud/detalles/clinica-odontologica-torrealba",
+			Src:       "/public/convenios/logo-bancoDeChile.webp",
+			Alt:       "Logo Banco de Chile",
+			Title:     "Banco de Chile",
+			URL:       "https://portales.bancochile.cl/personas/beneficios/bienestar/salud/detalles/clinica-odontologica-torrealba",
+			DarkClass: "dark:brightness-0 dark:invert",
 		},
 		{
-			Src:   "/public/convenios/logo-isapreFundaciónBancoEstado.webp",
-			Alt:   "Logo Isapre Fundación Banco Estado",
-			Title: "Isapre Fundación Banco Estado",
-			URL:   "https://www.isaprefundacion.cl/",
+			Src:       "/public/convenios/logo-isapreFundaciónBancoEstado.webp",
+			Alt:       "Logo Isapre Fundación Banco Estado",
+			Title:     "Isapre Fundación Banco Estado",
+			URL:       "https://www.isaprefundacion.cl/",
+			DarkClass: "dark:brightness-[1.6]",
 		},
 		{
 			Src:   "/public/convenios/logo-dentalAssist.webp",
@@ -40,10 +45,11 @@ func GetConveniosData() []Convenio {
 			URL:   "http://cepapumahue.cl/1967/w3-channel.html",
 		},
 		{
-			Src:   "/public/convenios/logo-municipalidadDeHuechuraba.webp",
-			Alt:   "Logo Municipalidad de Huechuraba",
-			Title: "Municipalidad de Huechuraba",
-			URL:   "https://www.huechuraba.cl/",
+			Src:       "/public/convenios/logo-municipalidadDeHuechuraba.webp",
+			Alt:       "Logo Municipalidad de Huechuraba",
+			Title:     "Municipalidad de Huechuraba",
+			URL:       "https://www.huechuraba.cl/",
+			DarkClass: "dark:brightness-[1.6]",
 		},
 	}
 }

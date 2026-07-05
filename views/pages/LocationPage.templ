@@ -44,7 +44,7 @@ templ LocationPage() {
 							:href="location.mapsUrl"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300"
+							class="block p-6 bg-white dark:bg-[#1e2733] rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300"
 						>
 							<div class="flex items-start">
 								<svg class="mr-3 w-5 h-5 text-[#2cd5c4] mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 384 512">
@@ -52,7 +52,7 @@ templ LocationPage() {
 								</svg>
 								<div>
 									<h3 class="font-bold text-lg" x-text="location.name"></h3>
-									<p class="text-gray-600" x-text="location.address"></p>
+									<p class="text-gray-600 dark:text-gray-300" x-text="location.address"></p>
 									<span class="text-[#2cd5c4] text-sm mt-2 inline-block hover:underline">Cómo llegar →</span>
 								</div>
 							</div>

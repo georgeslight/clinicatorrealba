@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 	"strings"
 	"sync"
 	"time"
@@ -69,7 +70,10 @@ func main() {
 	handler := securityHeaders(httpsRedirect(gzipMiddleware(mux)))
 
 	fmt.Println("Listening on :3000")
-	http.ListenAndServe(":3000", handler)
+	if err := http.ListenAndServe(":3000", handler); err != nil {
+		fmt.Fprintln(os.Stderr, "server error:", err)
+		os.Exit(1)
+	}
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {

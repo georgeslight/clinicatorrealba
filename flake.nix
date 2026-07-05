@@ -78,8 +78,8 @@
           ];
 
           shellHook = ''
+            exec zsh
             make help
-            # exec zsh
           '';
         };
       }

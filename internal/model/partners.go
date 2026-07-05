@@ -1,10 +1,11 @@
 package model
 
 type Partner struct {
-	Src   string
-	Alt   string
-	Title string
-	URL   string
+	Src       string
+	Alt       string
+	Title     string
+	URL       string
+	DarkClass string
 }
 
 func GetPartnersData() []Partner {
@@ -16,10 +17,11 @@ func GetPartnersData() []Partner {
 			URL:   "https://www.onyx17.com/",
 		},
 		{
-			Src:   "/public/partners/galderma-logo.webp",
-			Alt:   "Foto Galderma",
-			Title: "Galderma",
-			URL:   "https://www.galderma.com/",
+			Src:       "/public/partners/galderma-logo.webp",
+			Alt:       "Foto Galderma",
+			Title:     "Galderma",
+			URL:       "https://www.galderma.com/",
+			DarkClass: "dark:brightness-0 dark:invert",
 		},
 		{
 			Src:   "/public/partners/colgate-logo.webp",
@@ -28,16 +30,18 @@ func GetPartnersData() []Partner {
 			URL:   "https://www.colgate.com/es-cl",
 		},
 		{
-			Src:   "/public/partners/polaoffice-logo.webp",
-			Alt:   "Foto Pola Office",
-			Title: "Pola Office",
-			URL:   "https://www.sdi.com.au/es-sp/product/polaoffice-plus/",
+			Src:       "/public/partners/polaoffice-logo.webp",
+			Alt:       "Foto Pola Office",
+			Title:     "Pola Office",
+			URL:       "https://www.sdi.com.au/es-sp/product/polaoffice-plus/",
+			DarkClass: "dark:brightness-[1.6]",
 		},
 		{
-			Src:   "/public/partners/kerr-logo.webp",
-			Alt:   "Foto Kerr",
-			Title: "Kerr",
-			URL:   "https://www.kerrdental.com/es-cl/",
+			Src:       "/public/partners/kerr-logo.webp",
+			Alt:       "Foto Kerr",
+			Title:     "Kerr",
+			URL:       "https://www.kerrdental.com/es-cl/",
+			DarkClass: "dark:brightness-0 dark:invert",
 		},
 	}
 }

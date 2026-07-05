@@ -5,11 +5,11 @@ import "codeberg.org/ligeros/clinicatorrealba/internal/model"
 templ OrtodonciaPage() {
 	<div class="w-full h-full pb-1">
 		<div class="h-full w-full mx-auto">
-			<div class="bg-gradient-to-tl from-[#8F9BAB] to-[#E0E4E7] bg-opacity-75">
+			<div class="bg-gradient-to-tl from-[#8F9BAB] to-[#E0E4E7] dark:from-[#b9c3cf] dark:via-[#2b3442] dark:to-[#1a212b] bg-opacity-75">
 				<div class="w-full max-w-[1280px] mx-auto grid md:grid-cols-2 gap-6">
 					<div class="col-span-1 relative flex flex-col justify-center items-center px-8 mt-16 md:mt-0">
 						<div class="w-full text-center flex flex-col items-center">
-							<h2 class="pt-0 sm:pt-8 text-center font-bold text-3xl md:text-4xl lg:text-5xl font-didot uppercase text-black tracking-widest">
+							<h2 class="pt-0 sm:pt-8 text-center font-bold text-3xl md:text-4xl lg:text-5xl font-didot uppercase text-black dark:text-white tracking-widest">
 								Ortodoncia
 							</h2>
 							<div class="bg-[#2cd5c4] w-2/3 h-1 my-1"></div>
@@ -51,15 +51,15 @@ templ OrtodonciaPage() {
 }
 
 templ treatmentCard(t model.Treatment) {
-	<div class="w-full h-full shadow-sm shadow-gray-300 rounded-sm relative">
-		<div class="relative rounded-sm flex flex-col items-center mx-auto border-[1px] border-[#e6e6e6] border-opacity-50 h-full pb-20">
+	<div class="w-full h-full shadow-sm shadow-gray-300 dark:shadow-gray-900 rounded-sm relative">
+		<div class="relative rounded-sm flex flex-col items-center mx-auto border-[1px] border-[#e6e6e6] dark:border-[#2b3442] border-opacity-50 h-full pb-20 dark:bg-white dark:text-gray-800">
 			<div class="relative">
 				<img
 					src={ t.ImageSrc }
 					alt={ t.ImageAlt }
 					class="object-contain"
 				/>
-				<div class="absolute inset-0 bg-gradient-to-t from-[#ecf0f3] to-transparent top-1/2 h-1/2"></div>
+				<div class="absolute inset-0 bg-gradient-to-t from-[#ecf0f3] dark:from-white to-transparent top-1/2 h-1/2"></div>
 			</div>
 			<div class="w-full text-center flex flex-col items-center">
 				<h3 class="text-2xl font-medium font-didot">{ t.Name }</h3>
@@ -71,7 +71,7 @@ templ treatmentCard(t model.Treatment) {
 					href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="w-52 px-8 sm:px-4 lg:px-8 py-2 font-bold text-white bg-[#2cd5c4] rounded-sm hover:bg-[#1bb3a6] uppercase font-helvetica"
+					class="w-52 px-8 sm:px-4 lg:px-8 py-2 font-bold text-white dark:text-black bg-[#2cd5c4] rounded-sm hover:bg-[#1bb3a6] uppercase font-helvetica"
 				>
 					Pide Cita
 				</a>

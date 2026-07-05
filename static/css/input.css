@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
   font-family: 'Montserrat';
   src: url('/public/fonts/Montserrat-latin.woff2') format('woff2');
@@ -31,6 +33,11 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 @theme {
@@ -41,7 +48,7 @@ html {
 
 @layer base {
   body {
-    @apply bg-[#ECF0F3] text-[#1f2937] tracking-wide font-montserrat;
+    @apply bg-[#ECF0F3] text-[#1f2937] dark:bg-[#151b23] dark:text-gray-200 tracking-wide font-montserrat;
   }
 
   h1,

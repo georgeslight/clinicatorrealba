@@ -77,11 +77,21 @@ templ BaseLayout(page templ.Component, meta model.PageMeta) {
 				"priceRange": "$$"
 			}
 			</script>
+			<script>
+				(function () {
+					try {
+						var t = localStorage.getItem("theme");
+						if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+							document.documentElement.classList.add("dark");
+						}
+					} catch (e) {}
+				})();
+			</script>
 			<link rel="preload" as="image" href="/public/assets/torrealba-negro.webp"/>
 			<link rel="preload" as="font" type="font/woff2" href="/public/fonts/Montserrat-latin.woff2" crossorigin/>
 			<link rel="preload" as="font" type="font/woff2" href="/public/fonts/Didot.woff2" crossorigin/>
 			<link rel="manifest" href="/manifest.json"/>
-			<link rel="stylesheet" href="/static/css/styles.css"/>
+			<link rel="stylesheet" href={ templ.URL("/static/css/styles.css?v=" + cssVersion) }/>
 			<script defer src="/public/js/alpine-3.15.12.min.js"></script>
 			<link rel="icon" type="image/png" href="/public/assets/favicon.ico"/>
 			<link rel="apple-touch-icon" href="/public/assets/favicon.ico"/>
