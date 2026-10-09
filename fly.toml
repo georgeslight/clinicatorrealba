@@ -1,6 +1,14 @@
 app = 'clinicatorrealba'
 primary_region = 'gru'
 
+[env]
+  BASE_URL = 'https://clinicatorrealba.cl'
+  DATABASE_PATH = '/data/portal.db'
+
+[mounts]
+  source = 'portal_data'
+  destination = '/data'
+
 [http_service]
   internal_port = 3000
   force_https = true

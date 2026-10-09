@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /cuenta
 
 Sitemap: https://www.clinicatorrealba.cl/sitemap.xml

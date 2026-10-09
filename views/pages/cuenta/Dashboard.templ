@@ -1,0 +1,107 @@
+package cuenta
+
+import (
+	"fmt"
+	"strconv"
+
+	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+)
+
+templ CalendarSection(cal model.CalendarData) {
+	<section id="calendario" class="bg-white dark:bg-[#1e2733] rounded-lg shadow-md p-4 sm:p-6 mb-10">
+		<div class="flex items-center justify-between mb-4">
+			<a href={ templ.URL("/cuenta?mes=" + cal.PrevMonth) } data-mes={ cal.PrevMonth } class="px-3 py-1 rounded-full hover:bg-[#2cd5c4]/20" aria-label="Mes anterior">←</a>
+			<h2 class="font-didot uppercase tracking-widest">{ cal.MonthLabel }</h2>
+			<a href={ templ.URL("/cuenta?mes=" + cal.NextMonth) } data-mes={ cal.NextMonth } class="px-3 py-1 rounded-full hover:bg-[#2cd5c4]/20" aria-label="Mes siguiente">→</a>
+		</div>
+		<div class="grid grid-cols-7 text-center text-xs uppercase text-gray-500 dark:text-gray-400 mb-2">
+			<span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+		</div>
+		for _, week := range cal.Weeks {
+			<div class="grid grid-cols-7">
+				for _, day := range week {
+					<div class={ "min-h-16 sm:min-h-20 border border-gray-100 dark:border-gray-800 p-1 text-xs",
+						templ.KV("opacity-40", !day.InMonth),
+						templ.KV("ring-2 ring-inset ring-[#2cd5c4]", day.Today) }>
+						<span class="text-gray-500 dark:text-gray-400">{ strconv.Itoa(day.Day) }</span>
+						for _, c := range day.Citas {
+							<div class="mt-1 rounded bg-[#2cd5c4]/20 text-[#0f766e] dark:text-[#2cd5c4] px-1 py-0.5 truncate" title={ c.Hora + " " + c.Dentista }>
+								{ c.Hora }
+							</div>
+						}
+					</div>
+				}
+			</div>
+		}
+	</section>
+}
+
+templ DashboardPage(data model.DashboardData) {
+	<main class="max-w-[1240px] mx-auto w-full px-4 pt-32 pb-24">
+		<div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+			<div>
+				<h1 class="font-didot text-2xl uppercase tracking-widest">Mis citas</h1>
+				<p class="text-sm text-gray-500 dark:text-gray-400">{ data.Email }</p>
+			</div>
+			<div class="flex items-center gap-3">
+				<a href="/cuenta/reservar" class="font-didot uppercase tracking-widest text-xs bg-[#2cd5c4] text-black px-5 py-2.5 rounded-full hover:bg-[#1bb3a6] ease-in-out duration-150 shadow-md">
+					Reservar hora
+				</a>
+				<form method="POST" action="/cuenta/logout">
+					<input type="hidden" name="csrf" value={ data.CSRF }/>
+					<button type="submit" class="text-sm text-gray-500 dark:text-gray-400 hover:text-[#2cd5c4] underline cursor-pointer">Salir</button>
+				</form>
+			</div>
+		</div>
+		if data.Flash != "" {
+			<p class="mb-6 rounded-lg bg-[#2cd5c4]/15 text-[#0f766e] dark:text-[#2cd5c4] px-4 py-3 text-sm">{ data.Flash }</p>
+		}
+		if data.NeedsProfile {
+			<div class="mb-6 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-amber-900 dark:text-amber-200 px-4 py-3 text-sm">
+				Para reservar horas necesitamos tus datos.
+				<a href="/cuenta/perfil" class="underline font-semibold">Completar mi perfil →</a>
+			</div>
+		}
+		@CalendarSection(data.Calendar)
+		<!-- Month nav without full page reload: fetch the calendar fragment
+		     and swap it in place. Links keep real hrefs, so no JS still works. -->
+		<script>
+			document.addEventListener('click', function (e) {
+				var a = e.target.closest('#calendario a[data-mes]');
+				if (!a) return;
+				e.preventDefault();
+				fetch('/cuenta/calendario?mes=' + a.dataset.mes)
+					.then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+					.then(function (html) {
+						document.getElementById('calendario').outerHTML = html;
+						history.replaceState(null, '', '/cuenta?mes=' + a.dataset.mes);
+					})
+					.catch(function () { window.location.href = a.href; });
+			});
+		</script>
+		<!-- Upcoming -->
+		<section>
+			<h2 class="font-didot uppercase tracking-widest mb-4">Próximas citas</h2>
+			if len(data.Upcoming) == 0 {
+				<p class="text-gray-500 dark:text-gray-400">No tienes citas próximas.</p>
+			}
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+				for _, c := range data.Upcoming {
+					<div class="bg-white dark:bg-[#1e2733] rounded-lg shadow-md p-5">
+						<p class="font-semibold capitalize">{ c.FechaHuman } — { c.Hora }</p>
+						<p class="text-sm text-gray-600 dark:text-gray-300">{ c.Dentista } · { fmt.Sprintf("%d min", c.Duracion) }</p>
+						<p class="text-xs mt-1 uppercase tracking-wide text-gray-500 dark:text-gray-400">{ c.Estado }</p>
+						if c.CanModify {
+							<div class="mt-3 flex gap-3 text-sm">
+								<a href={ templ.URL("/cuenta/reservar?cita=" + strconv.Itoa(c.ID)) } class="text-[#0f766e] dark:text-[#2cd5c4] underline">Reprogramar</a>
+								<a href={ templ.URL("/cuenta/citas/cancelar?cita=" + strconv.Itoa(c.ID)) } class="text-red-600 dark:text-red-400 underline">Cancelar</a>
+							</div>
+						} else {
+							<p class="mt-3 text-xs text-gray-400">Para cambios con menos de 24 h, llámanos al +56 9 4098 7902.</p>
+						}
+					</div>
+				}
+			</div>
+		</section>
+	</main>
+}

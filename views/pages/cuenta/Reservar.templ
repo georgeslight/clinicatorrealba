@@ -1,0 +1,182 @@
+package cuenta
+
+import (
+	"strconv"
+
+	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+)
+
+templ ReservarPage(data model.ReservarData) {
+	<main class="max-w-lg mx-auto w-full px-4 pt-32 pb-24">
+		if data.IDCita != 0 {
+			<h1 class="font-didot text-2xl uppercase tracking-widest text-center mb-2">Reprogramar cita</h1>
+			<p class="text-center text-gray-600 dark:text-gray-300 mb-8">Elige el nuevo día para tu cita.</p>
+		} else {
+			<h1 class="font-didot text-2xl uppercase tracking-widest text-center mb-2">Reservar hora</h1>
+			<p class="text-center text-gray-600 dark:text-gray-300 mb-8">Elige sucursal, motivo y día. Luego verás las horas disponibles.</p>
+		}
+		if data.Error != "" {
+			<p class="mb-4 rounded-lg bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-200 px-4 py-3 text-sm">{ data.Error }</p>
+		}
+		<form method="GET" action="/cuenta/reservar/horas" class="bg-white dark:bg-[#1e2733] rounded-lg shadow-md p-6 flex flex-col gap-4">
+			if data.IDCita != 0 {
+				<input type="hidden" name="cita" value={ strconv.Itoa(data.IDCita) }/>
+			}
+			<div>
+				<label class="text-sm font-semibold" for="sucursal">Sucursal</label>
+				<select id="sucursal" name="sucursal" required class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-[#ecf0f3] dark:bg-[#151b23] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#2cd5c4]">
+					for _, s := range data.Sucursales {
+						<option value={ strconv.Itoa(s.ID) }>{ s.Nombre } — { s.Direccion }</option>
+					}
+				</select>
+			</div>
+			<div>
+				<label class="text-sm font-semibold" for="servicio">Motivo de la visita</label>
+				<select id="servicio" name="servicio" required class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-[#ecf0f3] dark:bg-[#151b23] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#2cd5c4]">
+					for _, sv := range data.Servicios {
+						<option value={ sv.Slug }>{ sv.Nombre } ({ strconv.Itoa(sv.Duracion) } min)</option>
+					}
+				</select>
+			</div>
+			<div>
+				<label class="text-sm font-semibold" for="dentista">Profesional</label>
+				<select id="dentista" name="dentista" class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-[#ecf0f3] dark:bg-[#151b23] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#2cd5c4]">
+					<option value="0">Cualquier profesional</option>
+					for _, d := range data.Dentistas {
+						<option value={ strconv.Itoa(d.ID) }>{ d.Nombre } — { d.Especialidad }</option>
+					}
+				</select>
+			</div>
+			<div>
+				<label class="text-sm font-semibold" for="fecha">Día</label>
+				<input id="fecha" type="date" name="fecha" required min={ data.MinFecha } max={ data.MaxFecha } value={ data.MinFecha } class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-[#ecf0f3] dark:bg-[#151b23] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#2cd5c4]"/>
+			</div>
+			<button type="submit" class="font-didot uppercase tracking-widest text-sm bg-[#2cd5c4] text-black px-5 py-3 rounded-full hover:bg-[#1bb3a6] ease-in-out duration-150 shadow-md cursor-pointer">
+				Ver horas disponibles
+			</button>
+		</form>
+		<p class="mt-6 text-center"><a href="/cuenta" class="text-sm text-gray-500 dark:text-gray-400 underline hover:text-[#2cd5c4]">← Volver a mis citas</a></p>
+	</main>
+}
+
+templ SlotsPage(data model.SlotsData) {
+	<main class="max-w-2xl mx-auto w-full px-4 pt-32 pb-24">
+		<h1 class="font-didot text-2xl uppercase tracking-widest text-center mb-2">Horas disponibles</h1>
+		<p class="text-center text-gray-600 dark:text-gray-300 mb-2 capitalize">{ data.FechaHuman }</p>
+		<p class="text-center text-sm text-gray-500 dark:text-gray-400 mb-6">
+			{ data.Servicio.Nombre } · { data.Sucursal.Nombre }
+		</p>
+		if data.Error != "" {
+			<p class="mb-4 rounded-lg bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-200 px-4 py-3 text-sm">{ data.Error }</p>
+		}
+		<div class="flex justify-between mb-6 text-sm">
+			@dayNavLink(data, data.PrevDia, "← Día anterior")
+			@dayNavLink(data, data.NextDia, "Día siguiente →")
+		</div>
+		if len(data.Slots) == 0 {
+			<div class="bg-white dark:bg-[#1e2733] rounded-lg shadow-md p-8 text-center text-gray-500 dark:text-gray-400">
+				No hay horas disponibles este día. Prueba otro día u otro profesional.
+			</div>
+		} else {
+			<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+				for _, s := range data.Slots {
+					<form method="POST" action="/cuenta/reservar/confirmar">
+						<input type="hidden" name="csrf" value={ data.CSRF }/>
+						<input type="hidden" name="sucursal" value={ strconv.Itoa(data.Sucursal.ID) }/>
+						<input type="hidden" name="servicio" value={ data.Servicio.Slug }/>
+						<input type="hidden" name="dentista" value={ strconv.Itoa(data.IDDentista) }/>
+						<input type="hidden" name="fecha" value={ data.Fecha }/>
+						<input type="hidden" name="cita" value={ strconv.Itoa(data.IDCita) }/>
+						<input type="hidden" name="hora" value={ s.Hora }/>
+						<input type="hidden" name="id_dentista" value={ strconv.Itoa(s.IDDentista) }/>
+						<input type="hidden" name="nombre_dentista" value={ s.Dentista }/>
+						<button type="submit" class="w-full bg-white dark:bg-[#1e2733] rounded-lg shadow-md p-3 hover:ring-2 hover:ring-[#2cd5c4] ease-in-out duration-150 cursor-pointer">
+							<span class="block font-semibold">{ s.Hora }</span>
+							<span class="block text-xs text-gray-500 dark:text-gray-400 truncate">{ s.Dentista }</span>
+						</button>
+					</form>
+				}
+			</div>
+		}
+		<p class="mt-8 text-center">
+			<a href={ reservarBackURL(data) } class="text-sm text-gray-500 dark:text-gray-400 underline hover:text-[#2cd5c4]">← Cambiar búsqueda</a>
+		</p>
+	</main>
+}
+
+templ dayNavLink(data model.SlotsData, fecha, label string) {
+	<a
+		href={ templ.URL("/cuenta/reservar/horas?sucursal=" + strconv.Itoa(data.Sucursal.ID) +
+			"&servicio=" + data.Servicio.Slug +
+			"&dentista=" + strconv.Itoa(data.IDDentista) +
+			"&cita=" + strconv.Itoa(data.IDCita) +
+			"&fecha=" + fecha) }
+		class="text-[#0f766e] dark:text-[#2cd5c4] underline"
+	>
+		{ label }
+	</a>
+}
+
+func reservarBackURL(data model.SlotsData) templ.SafeURL {
+	u := "/cuenta/reservar"
+	if data.IDCita != 0 {
+		u += "?cita=" + strconv.Itoa(data.IDCita)
+	}
+	return templ.URL(u)
+}
+
+templ ConfirmarPage(data model.ConfirmarData) {
+	<main class="max-w-md mx-auto w-full px-4 pt-32 pb-24">
+		if data.IDCita != 0 {
+			<h1 class="font-didot text-2xl uppercase tracking-widest text-center mb-8">Confirmar cambio</h1>
+		} else {
+			<h1 class="font-didot text-2xl uppercase tracking-widest text-center mb-8">Confirmar reserva</h1>
+		}
+		<div class="bg-white dark:bg-[#1e2733] rounded-lg shadow-md p-6">
+			<dl class="flex flex-col gap-3 text-sm">
+				<div class="flex justify-between"><dt class="text-gray-500 dark:text-gray-400">Motivo</dt><dd class="font-semibold">{ data.Servicio.Nombre }</dd></div>
+				<div class="flex justify-between"><dt class="text-gray-500 dark:text-gray-400">Sucursal</dt><dd class="font-semibold">{ data.Sucursal.Nombre }</dd></div>
+				<div class="flex justify-between"><dt class="text-gray-500 dark:text-gray-400">Día</dt><dd class="font-semibold capitalize">{ data.FechaHuman }</dd></div>
+				<div class="flex justify-between"><dt class="text-gray-500 dark:text-gray-400">Hora</dt><dd class="font-semibold">{ data.Hora }</dd></div>
+				<div class="flex justify-between"><dt class="text-gray-500 dark:text-gray-400">Profesional</dt><dd class="font-semibold">{ data.Dentista }</dd></div>
+				<div class="flex justify-between"><dt class="text-gray-500 dark:text-gray-400">Duración</dt><dd class="font-semibold">{ strconv.Itoa(data.Servicio.Duracion) } min</dd></div>
+			</dl>
+			<form method="POST" action="/cuenta/reservar/crear" class="mt-6">
+				<input type="hidden" name="csrf" value={ data.CSRF }/>
+				<input type="hidden" name="sucursal" value={ strconv.Itoa(data.Sucursal.ID) }/>
+				<input type="hidden" name="servicio" value={ data.Servicio.Slug }/>
+				<input type="hidden" name="fecha" value={ data.Fecha }/>
+				<input type="hidden" name="cita" value={ strconv.Itoa(data.IDCita) }/>
+				<input type="hidden" name="hora" value={ data.Hora }/>
+				<input type="hidden" name="id_dentista" value={ strconv.Itoa(data.IDDentista) }/>
+				<button type="submit" class="w-full font-didot uppercase tracking-widest text-sm bg-[#2cd5c4] text-black px-5 py-3 rounded-full hover:bg-[#1bb3a6] ease-in-out duration-150 shadow-md cursor-pointer">
+					if data.IDCita != 0 {
+						Confirmar cambio
+					} else {
+						Confirmar reserva
+					}
+				</button>
+			</form>
+		</div>
+		<p class="mt-6 text-center"><a href="/cuenta" class="text-sm text-gray-500 dark:text-gray-400 underline hover:text-[#2cd5c4]">Cancelar y volver</a></p>
+	</main>
+}
+
+templ CancelarPage(data model.CancelarData) {
+	<main class="max-w-md mx-auto w-full px-4 pt-32 pb-24">
+		<h1 class="font-didot text-2xl uppercase tracking-widest text-center mb-8">Cancelar cita</h1>
+		<div class="bg-white dark:bg-[#1e2733] rounded-lg shadow-md p-6 text-center">
+			<p class="capitalize font-semibold">{ data.Cita.FechaHuman } — { data.Cita.Hora }</p>
+			<p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{ data.Cita.Dentista }</p>
+			<p class="mt-4 text-sm text-gray-500 dark:text-gray-400">¿Seguro que quieres cancelar esta cita?</p>
+			<form method="POST" action="/cuenta/citas/cancelar" class="mt-6 flex flex-col gap-3">
+				<input type="hidden" name="csrf" value={ data.CSRF }/>
+				<input type="hidden" name="cita" value={ strconv.Itoa(data.Cita.ID) }/>
+				<button type="submit" class="w-full font-didot uppercase tracking-widest text-sm bg-red-600 text-white px-5 py-3 rounded-full hover:bg-red-700 ease-in-out duration-150 shadow-md cursor-pointer">
+					Sí, cancelar cita
+				</button>
+				<a href="/cuenta" class="text-sm text-gray-500 dark:text-gray-400 underline hover:text-[#2cd5c4]">No, volver</a>
+			</form>
+		</div>
+	</main>
+}

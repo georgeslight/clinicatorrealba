@@ -1,0 +1,43 @@
+package cuenta
+
+import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+
+templ LoginPage(data model.LoginData) {
+	<main class="max-w-md mx-auto w-full px-4 pt-40 pb-24">
+		<h1 class="font-didot text-2xl uppercase tracking-widest text-center mb-2">Mi cuenta</h1>
+		<p class="text-center text-gray-600 dark:text-gray-300 mb-8">
+			Ingresa tu correo y te enviaremos un enlace de acceso. Sin contraseñas.
+		</p>
+		if data.Error != "" {
+			<p class="mb-4 rounded-lg bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-200 px-4 py-3 text-sm">{ data.Error }</p>
+		}
+		<form method="POST" action="/cuenta/login" class="bg-white dark:bg-[#1e2733] rounded-lg shadow-md p-6 flex flex-col gap-4">
+			<label class="text-sm font-semibold" for="email">Correo electrónico</label>
+			<input
+				id="email"
+				type="email"
+				name="email"
+				required
+				autocomplete="email"
+				placeholder="tucorreo@ejemplo.cl"
+				class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-[#ecf0f3] dark:bg-[#151b23] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#2cd5c4]"
+			/>
+			<button type="submit" class="font-didot uppercase tracking-widest text-sm bg-[#2cd5c4] text-black px-5 py-3 rounded-full hover:bg-[#1bb3a6] ease-in-out duration-150 shadow-md cursor-pointer">
+				Enviarme el enlace
+			</button>
+		</form>
+	</main>
+}
+
+templ CheckEmailPage() {
+	<main class="max-w-md mx-auto w-full px-4 pt-40 pb-24 text-center">
+		<h1 class="font-didot text-2xl uppercase tracking-widest mb-4">Revisa tu correo</h1>
+		<div class="bg-white dark:bg-[#1e2733] rounded-lg shadow-md p-8">
+			<p class="text-gray-600 dark:text-gray-300">
+				Si tu correo es válido, te enviamos un enlace de acceso.
+				Es válido por <strong>15 minutos</strong> y solo puede usarse una vez.
+			</p>
+			<p class="mt-4 text-sm text-gray-500 dark:text-gray-400">¿No llegó? Revisa la carpeta de spam.</p>
+		</div>
+	</main>
+}

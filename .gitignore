@@ -85,3 +85,6 @@ build
 # Nix
 .result
 result
+
+# Portal SQLite database
+/data/

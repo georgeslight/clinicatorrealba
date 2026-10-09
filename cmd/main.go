@@ -4,15 +4,21 @@ import (
 	"compress/gzip"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/a-h/templ"
 
+	"codeberg.org/ligeros/clinicatorrealba/internal/config"
+	"codeberg.org/ligeros/clinicatorrealba/internal/dentalink"
 	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+	"codeberg.org/ligeros/clinicatorrealba/internal/portal"
+	"codeberg.org/ligeros/clinicatorrealba/internal/store"
 	"codeberg.org/ligeros/clinicatorrealba/views/layouts"
 	"codeberg.org/ligeros/clinicatorrealba/views/pages"
 	"codeberg.org/ligeros/clinicatorrealba/views/pages/servicios"
@@ -58,6 +64,41 @@ func main() {
 	// Routes
 	mux.HandleFunc("/", homeHandler)
 	mux.HandleFunc("/ubicacion", ubicacionHandler)
+
+	// Patient portal (/cuenta/*): accounts + booking backed by Dentalink
+	cfg := config.FromEnv()
+	if err := os.MkdirAll(filepath.Dir(cfg.DatabasePath), 0o755); err != nil {
+		log.Fatalf("create data dir: %v", err)
+	}
+	st, err := store.Open(cfg.DatabasePath)
+	if err != nil {
+		log.Fatalf("open store: %v", err)
+	}
+	var dl dentalink.API
+	switch {
+	case cfg.DentalinkMock:
+		log.Println("portal: DENTALINK_MOCK=1, using fixture data")
+		dl = dentalink.NewMock()
+	case cfg.DentalinkToken != "":
+		dl = dentalink.NewCached(dentalink.NewClient(cfg.DentalinkToken), time.Hour)
+	}
+	if dl != nil {
+		var mailer portal.Mailer
+		if smtpMailer, err := portal.NewSMTPMailer(); err == nil {
+			mailer = smtpMailer
+		} else {
+			log.Printf("portal: %v — login links will print to stdout", err)
+			mailer = portal.StdoutMailer{}
+		}
+		portal.NewHandler(st, dl, mailer, cfg.BaseURL).Register(mux)
+		go func() {
+			for range time.Tick(time.Hour) {
+				st.PruneExpired()
+			}
+		}()
+	} else {
+		log.Println("portal: disabled (set DENTALINK_TOKEN or DENTALINK_MOCK=1)")
+	}
 
 	// Servicios routes
 	mux.HandleFunc("/servicios/cirugia-oral", serviceHandler(servicios.CirugiaOralPage(), model.CirugiaOralMeta()))
