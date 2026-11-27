@@ -6,13 +6,20 @@ import (
 	"os"
 )
 
-// cssVersion fingerprints the generated stylesheet at startup so the
-// long-lived /static cache is busted whenever the CSS changes.
-var cssVersion = func() string {
+// The generated stylesheet is fingerprinted and inlined at startup. Inlining
+// removes the one render-blocking round trip from the critical path; the file
+// is a build artifact, so reading it once at boot is enough.
+var (
+	cssContent string
+	cssVersion string
+)
+
+func init() {
 	b, err := os.ReadFile("static/css/styles.css")
 	if err != nil {
-		return "0"
+		return
 	}
+	cssContent = string(b)
 	sum := sha256.Sum256(b)
-	return hex.EncodeToString(sum[:4])
-}()
+	cssVersion = hex.EncodeToString(sum[:4])
+}

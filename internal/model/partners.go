@@ -3,22 +3,34 @@ package model
 type Partner struct {
 	Src       string
 	Alt       string
+	Width     int
+	Height    int
 	Title     string
 	URL       string
 	DarkClass string
 }
+
+// Partner logos are exported at 288x73. Pola Office is 500x109.
+const (
+	partnerLogoWidth  = 288
+	partnerLogoHeight = 73
+)
 
 func GetPartnersData() []Partner {
 	return []Partner{
 		{
 			Src:   "/public/partners/cuti-lift.webp",
 			Alt:   "Foto Cutis Lift",
+			Width: partnerLogoWidth,
+			Height: partnerLogoHeight,
 			Title: "Cutis Lift",
 			URL:   "https://www.onyx17.com/",
 		},
 		{
 			Src:       "/public/partners/galderma-logo.webp",
 			Alt:       "Foto Galderma",
+			Width:     partnerLogoWidth,
+			Height:    partnerLogoHeight,
 			Title:     "Galderma",
 			URL:       "https://www.galderma.com/",
 			DarkClass: "dark:brightness-0 dark:invert",
@@ -26,12 +38,16 @@ func GetPartnersData() []Partner {
 		{
 			Src:   "/public/partners/colgate-logo.webp",
 			Alt:   "Foto Colgate",
+			Width: partnerLogoWidth,
+			Height: partnerLogoHeight,
 			Title: "Colgate",
 			URL:   "https://www.colgate.com/es-cl",
 		},
 		{
 			Src:       "/public/partners/polaoffice-logo.webp",
 			Alt:       "Foto Pola Office",
+			Width:     500,
+			Height:    109,
 			Title:     "Pola Office",
 			URL:       "https://www.sdi.com.au/es-sp/product/polaoffice-plus/",
 			DarkClass: "dark:brightness-[1.6]",
@@ -39,6 +55,8 @@ func GetPartnersData() []Partner {
 		{
 			Src:       "/public/partners/kerr-logo.webp",
 			Alt:       "Foto Kerr",
+			Width:     partnerLogoWidth,
+			Height:    partnerLogoHeight,
 			Title:     "Kerr",
 			URL:       "https://www.kerrdental.com/es-cl/",
 			DarkClass: "dark:brightness-0 dark:invert",

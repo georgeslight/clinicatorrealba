@@ -3,6 +3,7 @@ package components
 templ Booking() {
 	<div
 		id="booking"
+		data-reveal
 		class="relative w-full h-full my-16 border-[#e6e6e6] border-opacity-100 text-center mx-auto"
 	>
 		<div class="mx-auto max-w-[1280px] h-full flex-col justify-center grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -29,6 +30,10 @@ templ Booking() {
 				<img
 					src="/public/images-clinic/monito_cut.webp"
 					alt="monito"
+					width="1200"
+					height="678"
+					loading="lazy"
+					decoding="async"
 					class="w-full h-full object-fill md:max-h-96"
 				/>
 				<div class="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent to-[#ecf0f3] dark:to-[#151b23] w-1/4 left-3/4"></div>

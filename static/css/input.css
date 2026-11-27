@@ -43,29 +43,81 @@ html.dark {
   background-color: #151b23;
 }
 
-/* Page transition: the navbar renders instantly (identical on every page, so
-   it reads as static), while the content below starts as the page background
-   and fades in — giving images time to load behind the fade. Works in every
-   browser. The View Transitions block adds a cross-fade from the old page on
-   top, where supported (Chrome/Edge 126+, Safari 18.2+; Firefox skips it). */
+/* Sections rise into place as they scroll in. The hidden state only exists when
+   the page script has confirmed IntersectionObserver support and no
+   reduced-motion preference. Content is never hidden from a user or crawler
+   that cannot reveal it. Only transform and opacity animate, so nothing shifts. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 0, 0, 1),
+    transform 0.6s cubic-bezier(0.22, 0, 0, 1);
+}
+
+/* An anchor jump measures the section while it is still offset. Cancel that
+   offset for the jump. Once revealed, the element sits at its layout position. */
+.reveal-ready [data-reveal]:not(.is-in) {
+  scroll-margin-top: 32px;
+}
+
+.reveal-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page transition. Navigations cross-fade through the View Transitions API in
+   Chrome, Edge and Safari. Firefox skips it. Page load has no opacity animation
+   because it allocates a full-page layer and costs about 60 milliseconds of
+   blocking time and 50 milliseconds of Speed Index on a throttled phone. */
 @media (prefers-reduced-motion: no-preference) {
-  .page-fade {
-    animation: page-fade-in 0.9s ease-out 0.15s both;
-  }
-
-  @keyframes page-fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
   @view-transition {
     navigation: auto;
   }
 
-  ::view-transition-old(root),
+  /* The navbar and the floating button are identical on every page. Each one
+     gets its own snapshot. The new snapshot shows at once and the old one fades
+     out on top of it. The chrome stays still while the content swaps, and the
+     navbar still blends when its state differs, for example the scrolled shadow. */
+  #site-header {
+    view-transition-name: site-header;
+  }
+
+  #floating-icons {
+    view-transition-name: floating-icons;
+  }
+
+  ::view-transition-old(site-header),
+  ::view-transition-old(floating-icons) {
+    animation: 120ms ease-out both page-leave;
+  }
+
+  ::view-transition-new(site-header),
+  ::view-transition-new(floating-icons) {
+    animation: none;
+  }
+
+  /* The old page fades out quickly. The new one settles in from slightly below.
+     Short enough to read as one movement, long enough not to feel like a flash. */
+  ::view-transition-old(root) {
+    animation: 160ms cubic-bezier(0.4, 0, 1, 1) both page-leave;
+  }
+
   ::view-transition-new(root) {
-    animation-duration: 0.3s;
+    animation: 280ms cubic-bezier(0.22, 0, 0, 1) both page-enter;
+  }
+
+  @keyframes page-leave {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
   }
 }
 

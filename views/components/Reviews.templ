@@ -3,6 +3,7 @@ package components
 templ Reviews() {
 	<div
 		id="reviews"
+		data-reveal
 		class="w-full pb-16"
 		x-data="{
 			reviews: [],
@@ -21,6 +22,9 @@ templ Reviews() {
 			async init() {
 				this.updatePerView();
 				window.addEventListener('resize', () => this.updatePerView());
+				window.onNearViewport(this.$el, () => this.load());
+			},
+			async load() {
 				try {
 					const r = await fetch('/api/reviews');
 					const json = await r.json();
@@ -107,7 +111,7 @@ templ Reviews() {
 			reviewText(r) { return r.originalText || r.text || ''; }
 		}"
 	>
-		<div class="max-w-[1240px] mx-auto px-4 xl:px-0 w-full">
+		<div class="max-w-[1240px] mx-auto px-4 xl:px-0 w-full min-h-[320px]">
 			<!-- Error state -->
 			<template x-if="error">
 				<div class="text-center text-gray-400 text-sm py-8">
@@ -168,7 +172,7 @@ templ Reviews() {
 											<!-- Author -->
 											<div class="flex items-center gap-2">
 												<template x-if="review.author && review.author.avatarUrl">
-													<img :src="review.author.avatarUrl" :alt="review.author.name || 'Anónimo'" class="w-9 h-9 rounded-full object-cover flex-shrink-0" referrerpolicy="no-referrer"/>
+													<img :src="review.author.avatarUrl" :alt="review.author.name || 'Anónimo'" width="36" height="36" class="w-9 h-9 rounded-full object-cover flex-shrink-0" referrerpolicy="no-referrer"/>
 												</template>
 												<template x-if="!(review.author && review.author.avatarUrl)">
 													<div

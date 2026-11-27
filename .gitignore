@@ -85,3 +85,8 @@ build
 # Nix
 .result
 result
+
+# Lighthouse budget report
+/lighthouse.json
+
+.codegraph/

@@ -23,7 +23,8 @@ func main() {
 
 	// Static assets with cache headers
 	staticFs := http.FileServer(http.Dir("./static"))
-	mux.Handle("/static/", cacheControl(http.StripPrefix("/static/", staticFs), "public, max-age=3600"))
+	// styles.css is fingerprinted by content, so it can be cached forever.
+	mux.Handle("/static/", cacheControl(http.StripPrefix("/static/", staticFs), "public, max-age=31536000, immutable"))
 
 	publicFs := http.FileServer(http.Dir("./public"))
 	mux.Handle("/public/", cacheControl(http.StripPrefix("/public/", publicFs), "public, max-age=604800, immutable"))
@@ -151,6 +152,7 @@ func (w *gzipResponseWriter) Write(b []byte) (int, error) {
 
 func gzipMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Add("Vary", "Accept-Encoding")
 		if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 			next.ServeHTTP(w, r)
 			return
@@ -164,7 +166,7 @@ func gzipMiddleware(next http.Handler) http.Handler {
 		}
 		w.Header().Set("Content-Encoding", "gzip")
 		w.Header().Del("Content-Length")
-		gz, _ := gzip.NewWriterLevel(w, gzip.BestSpeed)
+		gz, _ := gzip.NewWriterLevel(w, gzip.DefaultCompression)
 		defer gz.Close()
 		next.ServeHTTP(&gzipResponseWriter{gz: gz, ResponseWriter: w}, r)
 	})

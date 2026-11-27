@@ -1,9 +1,13 @@
 package components
 
-import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+import (
+	"strconv"
+
+	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+)
 
 templ Specialities(specialities []model.Speciality) {
-	<div id="specialities" class="w-full py-16">
+	<div id="specialities" data-reveal class="w-full py-16">
 		<div class="max-w-[1240px] mx-auto w-full h-full flex-col justify-center">
 			<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center">
 				Nuestras especialidades
@@ -18,6 +22,8 @@ templ Specialities(specialities []model.Speciality) {
 							<img
 								src={ spec.Src }
 								alt={ spec.Alt }
+								width={ strconv.Itoa(spec.Width) }
+								height={ strconv.Itoa(spec.Height) }
 								class="rounded-t-md"
 								loading="lazy"
 							/>

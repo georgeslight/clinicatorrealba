@@ -1,9 +1,13 @@
 package components
 
-import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+import (
+	"strconv"
+
+	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+)
 
 templ PartnersSlider(partners []model.Partner) {
-	<div class="w-full py-16">
+	<div data-reveal class="w-full py-16">
 		<div class="mx-auto w-full h-full justify-center">
 			<h2 class="font-didot tracking-widest uppercase text-[#2cd5c4] py-10 text-center items-center text-2xl md:text-3xl">
 				Nuestros Partners
@@ -19,17 +23,19 @@ templ PartnersSlider(partners []model.Partner) {
 					rk: 0,
 					offset: 0,
 					init() {
-						this.total = this.$refs.partnerTrack.children.length;
-						const items = Array.from(this.$refs.partnerTrack.children);
-						items.forEach(c => this.$refs.partnerTrack.appendChild(c.cloneNode(true)));
-						items.reverse().forEach(c => this.$refs.partnerTrack.prepend(c.cloneNode(true)));
-						this.offset = this.total;
-						this.current = this.offset;
 						this.updatePerView();
 						window.addEventListener('resize', () => this.updatePerView());
-						this.timer = setInterval(() => { this.next(); }, 5000);
-						this.$nextTick(() => {
-							requestAnimationFrame(() => { this.skip = false; });
+						window.onNearViewport(this.$el, () => {
+							this.total = this.$refs.partnerTrack.children.length;
+							const items = Array.from(this.$refs.partnerTrack.children);
+							items.forEach(c => this.$refs.partnerTrack.appendChild(c.cloneNode(true)));
+							items.reverse().forEach(c => this.$refs.partnerTrack.prepend(c.cloneNode(true)));
+							this.offset = this.total;
+							this.current = this.offset;
+							this.timer = setInterval(() => { this.next(); }, 5000);
+							this.$nextTick(() => {
+								requestAnimationFrame(() => { this.skip = false; });
+							});
 						});
 					},
 					updatePerView() {
@@ -89,7 +95,10 @@ templ PartnersSlider(partners []model.Partner) {
 											class={ "rounded-md relative max-w-36 object-scale-down py-1 " + partner.DarkClass }
 											src={ partner.Src }
 											alt={ partner.Alt }
+											width={ strconv.Itoa(partner.Width) }
+											height={ strconv.Itoa(partner.Height) }
 											loading="lazy"
+											decoding="async"
 										/>
 									</div>
 								</a>

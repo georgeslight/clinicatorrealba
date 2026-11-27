@@ -86,19 +86,44 @@ templ BaseLayout(page templ.Component, meta model.PageMeta) {
 						}
 					} catch (e) {}
 				})();
+				// Runs fn once, when el is within rootMargin of the viewport. Sliders and the
+				// reviews widget use it so their cloning/fetching does not run during load.
+				window.onNearViewport = function (el, fn, rootMargin) {
+					if (!('IntersectionObserver' in window)) return fn();
+					var io = new IntersectionObserver(function (entries) {
+						if (!entries.some(function (e) { return e.isIntersecting; })) return;
+						io.disconnect();
+						fn();
+					}, { rootMargin: rootMargin || '400px' });
+					io.observe(el);
+				};
+				// Reveal every [data-reveal] section as it scrolls in. Without this class
+				// the sections are plain visible boxes, so no-JS and reduced-motion users
+				// never see hidden content.
+				if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.documentElement.classList.add('reveal-ready');
+					document.addEventListener('DOMContentLoaded', function () {
+						Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]'), function (el) {
+							window.onNearViewport(el, function () { el.classList.add('is-in'); }, '0px 0px -60px 0px');
+						});
+					});
+				}
 			</script>
-			<link rel="preload" as="image" href="/public/assets/torrealba.webp"/>
-				<link rel="preload" as="image" href="/public/assets/torrealba-negro.webp"/>
-			<link rel="preload" as="font" type="font/woff2" href="/public/fonts/Montserrat-latin.woff2" crossorigin/>
-			<link rel="preload" as="font" type="font/woff2" href="/public/fonts/Didot.woff2" crossorigin/>
+			<link rel="preload" as="image" href="/public/assets/torrealba-640.webp" fetchpriority="high"/>
+			<link rel="preload" as="image" href="/public/assets/torrealba-negro.webp" fetchpriority="high"/>
 			<link rel="manifest" href="/manifest.json"/>
-			<link rel="stylesheet" href={ templ.URL("/static/css/styles.css?v=" + cssVersion) }/>
-			<script defer src="/public/js/alpine-3.15.12.min.js"></script>			<link rel="icon" type="image/png" href="/public/assets/favicon.ico"/>
-			<link rel="apple-touch-icon" href="/public/assets/favicon.ico"/>
+			if cssContent != "" {
+				@templ.Raw("<style>" + cssContent + "</style>")
+			} else {
+				<link rel="stylesheet" href={ templ.URL("/static/css/styles.css?v=" + cssVersion) }/>
+			}
+			<script defer src="/public/js/alpine-3.15.12.min.js"></script>
+			<link rel="icon" type="image/png" sizes="32x32" href="/public/assets/favicon-32.png"/>
+			<link rel="apple-touch-icon" sizes="512x512" href="/public/assets/icon-512.png"/>
 		</head>
 		<body class="h-full flex flex-col w-full mx-auto">
 			@components.Navbar()
-			<div class="flex-1 w-full page-fade">
+			<div class="flex-1 w-full">
 				@page
 			</div>
 			@components.Footer()
