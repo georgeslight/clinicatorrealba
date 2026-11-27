@@ -13,6 +13,7 @@ import (
 	"github.com/a-h/templ"
 
 	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+	"codeberg.org/ligeros/clinicatorrealba/internal/videos"
 	"codeberg.org/ligeros/clinicatorrealba/views/layouts"
 	"codeberg.org/ligeros/clinicatorrealba/views/pages"
 	"codeberg.org/ligeros/clinicatorrealba/views/pages/servicios"
@@ -63,6 +64,7 @@ func main() {
 	// Servicios routes
 	mux.HandleFunc("/servicios/cirugia-oral", serviceHandler(servicios.CirugiaOralPage(), model.CirugiaOralMeta()))
 	mux.HandleFunc("/servicios/ortodoncia", serviceHandler(servicios.OrtodonciaPage(), model.OrtodociaMeta()))
+	mux.HandleFunc("/servicios/ortodoncia/a-linea", alineaHandler)
 	mux.HandleFunc("/servicios/medicina-estetica", serviceHandler(servicios.MedicinaEsteticaPage(), model.MedicinaEsteticaMeta()))
 	mux.HandleFunc("/servicios/endodoncia", serviceHandler(servicios.EndodonciaPage(), model.EndodonciaMeta()))
 	mux.HandleFunc("/servicios/rehabilitacion-oral", serviceHandler(servicios.RehabilitacionOralPage(), model.RehabilitacionOralMeta()))
@@ -91,6 +93,15 @@ func ubicacionHandler(w http.ResponseWriter, r *http.Request) {
 	locationPage := pages.LocationPage()
 	html := layouts.BaseLayout(locationPage, model.UbicacionMeta())
 	html.Render(r.Context(), w)
+}
+
+func alineaHandler(w http.ResponseWriter, r *http.Request) {
+	items, err := videos.Recent(r.Context(), model.Alinea.ChannelID)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "videos feed:", err)
+	}
+	page := layouts.ServiceLayout(servicios.AlineaPage(videos.CourseOrder(items)))
+	layouts.BaseLayout(page, model.AlineaMeta()).Render(r.Context(), w)
 }
 
 func serviceHandler(page templ.Component, meta model.PageMeta) http.HandlerFunc {

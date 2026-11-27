@@ -5,6 +5,7 @@ type Treatment struct {
 	Description string
 	ImageSrc    string
 	ImageAlt    string
+	Href        string
 }
 
 func GetOrtodonciaData() []Treatment {
@@ -26,6 +27,7 @@ func GetOrtodonciaData() []Treatment {
 			Description: "Es el tratamiento más moderno para lograr la alineación dental. Consiste en placas transparentes, removibles y estéticas, que ejercen las fuerzas hasta lograr la posición deseada.",
 			ImageSrc:    "/public/ortodoncia/alineadores.webp",
 			ImageAlt:    "Alineadores",
+			Href:        "/servicios/ortodoncia/a-linea",
 		},
 	}
 }

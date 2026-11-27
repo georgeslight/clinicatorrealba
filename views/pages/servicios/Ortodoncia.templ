@@ -47,10 +47,29 @@ templ OrtodonciaPage() {
 						@treatmentCard(t)
 					}
 				</div>
-				<div class="flex-col justify-center md:w-1/2 items-center text-center object-center mx-2 md:mx-auto lg:px-2.5">
+				<div class="grid md:grid-cols-2 gap-6 items-center mx-2 lg:mx-0 pb-16">
 					for _, t := range model.GetOrtodonciaData()[2:] {
 						@treatmentCard(t)
 					}
+					<div class="font-helvetica text-center md:text-left px-2">
+						<h3 class="font-didot text-xl md:text-2xl">Conoce los alineadores en video</h3>
+						<div class="bg-[#2cd5c4] w-16 h-[2px] my-3 mx-auto md:mx-0"></div>
+						<p class="text-sm md:text-base leading-relaxed">
+							Mira cómo se planifica y se controla un tratamiento con alineadores
+							transparentes: escaneo, planificación digital y seguimiento de los
+							controles.
+						</p>
+						<p class="text-sm pt-3 text-gray-600 dark:text-gray-400">
+							Material de formación de A-linea Academy. Puedes hacer clic en la
+							tarjeta o en el enlace para ver todos los videos.
+						</p>
+						<a
+							href="/servicios/ortodoncia/a-linea"
+							class="inline-block mt-4 font-bold text-[#0f7868] hover:underline focus-visible:ring-2 focus-visible:ring-[#0f7868]"
+						>
+							Ver todos los videos →
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -78,7 +97,15 @@ templ treatmentCard(t model.Treatment) {
 				<div class="bg-[#2cd5c4] w-1/2 h-[2px] my-1"></div>
 				<p class="font-helvetica text-sm font-light pt-2 px-6">{ t.Description }</p>
 			</div>
-			<div class="absolute flex flex-col text-center items-center bottom-0 mb-4">
+			if t.Href != "" {
+				<a
+					href={ t.Href }
+					tabindex="-1"
+					aria-hidden="true"
+					class="absolute inset-0 rounded-sm ring-[#2cd5c4] hover:ring-2"
+				></a>
+			}
+			<div class="absolute flex flex-col gap-2 text-center items-center bottom-0 mb-4 w-full px-4 z-10">
 				<a
 					href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
 					target="_blank"
