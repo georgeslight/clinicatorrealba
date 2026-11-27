@@ -1,5 +1,7 @@
 package servicios
 
+import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+
 templ ImplantologiaPeridonciaPage() {
 	<div class="w-full h-full pb-1">
 		<div class="h-full w-full mx-auto">
@@ -30,8 +32,13 @@ templ ImplantologiaPeridonciaPage() {
 					<div class="col-span-1 relative w-full h-full flex items-end overflow-hidden">
 						<img
 							class="object-contain w-full h-auto z-1 rounded-sm"
-							src="/public/implantologia-peridoncia/IMG_1873.webp"
+							src={ model.HeroImplantologia }
 							alt="Foto Implantología y Periodoncia"
+							width="1280"
+							height="1060"
+							loading="eager"
+							decoding="async"
+							fetchpriority="high"
 						/>
 					</div>
 				</div>

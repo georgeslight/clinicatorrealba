@@ -28,8 +28,13 @@ templ MedicinaEsteticaPage() {
 					<div class="col-span-1">
 						<img
 							class="object-cover z-1 rounded-sm h-full w-full"
-							src="/public/medicina-estetica/IMG_2003.webp"
+							src={ model.HeroMedicinaEstetica }
 							alt="Foto Medicina Estética"
+							width="1280"
+							height="1280"
+							loading="eager"
+							decoding="async"
+							fetchpriority="high"
 						/>
 					</div>
 				</div>
@@ -45,6 +50,10 @@ templ MedicinaEsteticaPage() {
 										src={ c.ImageSrc }
 										alt={ c.ImageAlt }
 										class="object-contain"
+										width="1280"
+										height="850"
+										loading="lazy"
+										decoding="async"
 									/>
 								</div>
 							</div>

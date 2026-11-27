@@ -1,5 +1,7 @@
 package servicios
 
+import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+
 templ CirugiaOralPage() {
 	<div class="w-full h-full pb-1">
 		<div class="h-full w-full mx-auto">
@@ -33,8 +35,13 @@ templ CirugiaOralPage() {
 					<div class="col-span-1">
 						<img
 							class="object-cover z-1 rounded-sm h-full w-full"
-							src="/public/cirugia/cirugia-oral.webp"
+							src={ model.HeroCirugiaOral }
 							alt="Foto Cirugía Oral"
+							width="1280"
+							height="1060"
+							loading="eager"
+							decoding="async"
+							fetchpriority="high"
 						/>
 					</div>
 				</div>

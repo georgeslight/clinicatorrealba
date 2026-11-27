@@ -110,7 +110,9 @@ templ BaseLayout(page templ.Component, meta model.PageMeta) {
 				}
 			</script>
 			<link rel="preload" as="image" href="/public/assets/torrealba-640.webp" fetchpriority="high"/>
-			<link rel="preload" as="image" href="/public/assets/torrealba-negro.webp" fetchpriority="high"/>
+			if meta.PreloadImage != "" {
+				<link rel="preload" as="image" href={ templ.URL(meta.PreloadImage) } fetchpriority="high"/>
+			}
 			<link rel="manifest" href="/manifest.json"/>
 			if cssContent != "" {
 				@templ.Raw("<style>" + cssContent + "</style>")

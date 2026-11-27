@@ -27,8 +27,13 @@ templ OrtodonciaPage() {
 					<div class="col-span-1">
 						<img
 							class="object-cover z-1 rounded-sm h-full w-full"
-							src="/public/ortodoncia/ortodoncia.webp"
+							src={ model.HeroOrtodoncia }
 							alt="Foto Ortodoncia"
+							width="1280"
+							height="1280"
+							loading="eager"
+							decoding="async"
+							fetchpriority="high"
 						/>
 					</div>
 				</div>
@@ -58,6 +63,10 @@ templ treatmentCard(t model.Treatment) {
 					src={ t.ImageSrc }
 					alt={ t.ImageAlt }
 					class="object-contain"
+					width="1280"
+					height="850"
+					loading="lazy"
+					decoding="async"
 				/>
 				<div class="absolute inset-0 bg-gradient-to-t from-[#ecf0f3] dark:from-white to-transparent top-1/2 h-1/2"></div>
 			</div>

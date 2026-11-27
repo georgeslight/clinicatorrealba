@@ -1,5 +1,7 @@
 package servicios
 
+import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+
 templ RehabilitacionOralPage() {
 	<div class="w-full h-full pb-1">
 		<div class="h-full w-full mx-auto">
@@ -28,8 +30,13 @@ templ RehabilitacionOralPage() {
 					<div class="col-span-1">
 						<img
 							class="w-[100vw] sm:w-full object-cover z-1 rounded-sm h-full"
-							src="/public/rehabilitacion-oral/IMG_1963-r.webp"
+							src={ model.HeroRehabilitacionOral }
 							alt="Foto Rehabilitación Oral"
+							width="1280"
+							height="1280"
+							loading="eager"
+							decoding="async"
+							fetchpriority="high"
 						/>
 					</div>
 				</div>
