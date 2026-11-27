@@ -40,36 +40,40 @@ templ OrtodonciaPage() {
 					</div>
 				</div>
 			</div>
-			<!-- Treatments -->
+			<!-- The treatment with a video page leads, with its note beside it -->
 			<div class="max-w-[1000px] 2xl:max-w-[1280px] mx-auto">
-				<div class="py-16 grid md:grid-cols-2 gap-6 mx-2 lg:mx-0">
-					for _, t := range model.GetOrtodonciaData()[:2] {
-						@treatmentCard(t)
+				<div class="py-16 grid md:grid-cols-2 gap-6 items-center mx-2 lg:mx-0">
+					for _, t := range model.GetOrtodonciaData() {
+						if t.Href != "" {
+							@treatmentCard(t)
+							<div class="font-helvetica text-center md:text-left px-2">
+								<h3 class="font-didot text-xl md:text-2xl">Conoce los alineadores en video</h3>
+								<div class="bg-[#2cd5c4] w-16 h-[2px] my-3 mx-auto md:mx-0"></div>
+								<p class="text-sm md:text-base leading-relaxed">
+									Mira cómo se planifica y se controla un tratamiento con alineadores
+									transparentes: escaneo, planificación digital y seguimiento de los
+									controles.
+								</p>
+								<p class="text-sm pt-3 text-gray-600 dark:text-gray-400">
+									Material de formación de A-linea Academy. Puedes hacer clic en la
+									tarjeta o en el enlace para ver todos los videos.
+								</p>
+								<a
+									href="/servicios/ortodoncia/a-linea"
+									class="inline-block mt-4 font-bold text-[#0f7868] hover:underline focus-visible:ring-2 focus-visible:ring-[#0f7868]"
+								>
+									Ver todos los videos →
+								</a>
+							</div>
+						}
 					}
 				</div>
-				<div class="grid md:grid-cols-2 gap-6 items-center mx-2 lg:mx-0 pb-16">
-					for _, t := range model.GetOrtodonciaData()[2:] {
-						@treatmentCard(t)
+				<div class="pb-16 grid md:grid-cols-2 gap-6 mx-2 lg:mx-0">
+					for _, t := range model.GetOrtodonciaData() {
+						if t.Href == "" {
+							@treatmentCard(t)
+						}
 					}
-					<div class="font-helvetica text-center md:text-left px-2">
-						<h3 class="font-didot text-xl md:text-2xl">Conoce los alineadores en video</h3>
-						<div class="bg-[#2cd5c4] w-16 h-[2px] my-3 mx-auto md:mx-0"></div>
-						<p class="text-sm md:text-base leading-relaxed">
-							Mira cómo se planifica y se controla un tratamiento con alineadores
-							transparentes: escaneo, planificación digital y seguimiento de los
-							controles.
-						</p>
-						<p class="text-sm pt-3 text-gray-600 dark:text-gray-400">
-							Material de formación de A-linea Academy. Puedes hacer clic en la
-							tarjeta o en el enlace para ver todos los videos.
-						</p>
-						<a
-							href="/servicios/ortodoncia/a-linea"
-							class="inline-block mt-4 font-bold text-[#0f7868] hover:underline focus-visible:ring-2 focus-visible:ring-[#0f7868]"
-						>
-							Ver todos los videos →
-						</a>
-					</div>
 				</div>
 			</div>
 		</div>
