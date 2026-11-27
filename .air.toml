@@ -3,7 +3,7 @@ tmp_dir = "build"
 
 [build]
 	bin = "./build/main"
-	cmd = "templ generate && go build -o ./build/main cmd/main.go"
+	cmd = "make templ && go build -o ./build/main cmd/main.go"
 	delay = 1000
 	exclude_dir = ["static", "node_modules", "build"]
 	exclude_regex = [".*_templ.go"]

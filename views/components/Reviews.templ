@@ -214,7 +214,15 @@ templ Reviews() {
 					</div>
 					<!-- Bottom controls: prev | dots | next -->
 					<div class="flex items-center justify-between mt-4">
-						<button @click="prev(); resetTimer()" class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-1 cursor-pointer leading-none text-6xl w-12 h-12 flex items-center justify-center">‹</button>
+						<button
+							@click="prev(); resetTimer()"
+							aria-label="Reseña anterior"
+							class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-0 cursor-pointer w-12 h-12 flex items-center justify-center"
+						>
+							<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+							</svg>
+						</button>
 						<div class="flex gap-2 items-center">
 							<template x-for="(_, i) in Array.from({length: origCount})" :key="i">
 								<button
@@ -226,7 +234,15 @@ templ Reviews() {
 								></button>
 							</template>
 						</div>
-						<button @click="next(); resetTimer()" class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-1 cursor-pointer leading-none text-6xl w-12 h-12 flex items-center justify-center">›</button>
+						<button
+							@click="next(); resetTimer()"
+							aria-label="Reseña siguiente"
+							class="bg-transparent border-none text-[#2cd5c4] hover:text-[#1bb3a6] p-0 cursor-pointer w-12 h-12 flex items-center justify-center"
+						>
+							<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+							</svg>
+						</button>
 					</div>
 				</div>
 			</template>

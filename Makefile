@@ -1,7 +1,9 @@
 # Tools
 GO_BIN := $(shell which go)
 BUN_BIN := $(shell which bun)
-TEMPL_BIN := $(shell which templ)
+# The generator version pinned in go.mod, not whatever `templ` happens to be on PATH.
+TEMPL_VERSION := $(shell $(GO_BIN) list -m -f '{{.Version}}' github.com/a-h/templ)
+TEMPL_BIN := $(GO_BIN) run github.com/a-h/templ/cmd/templ@$(TEMPL_VERSION)
 AIR_BIN := $(shell which air)
 
 # Project info
