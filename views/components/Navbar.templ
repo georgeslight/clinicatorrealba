@@ -1,5 +1,7 @@
 package components
 
+const bookingURL = "https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
+
 templ Navbar() {
 	<div
 		id="site-header"
@@ -80,9 +82,7 @@ templ Navbar() {
 						</a>
 					</li>
 					<li class="ml-6 2xl:ml-12">
-						<a href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda" target="_blank" rel="noopener noreferrer" class="font-didot text-xs 2xl:text-sm uppercase cursor-pointer bg-[#2cd5c4] text-black px-4 py-1.5 rounded-full hover:bg-[#1bb3a6] hover:scale-105 ease-in-out duration-150 shadow-md whitespace-nowrap ring-2 ring-[#2cd5c4] ring-offset-2 ring-offset-[#ecf0f3] dark:ring-offset-[#151b23] tracking-widest">
-							Agenda Tu Hora
-						</a>
+						@bookingCta("text-xs 2xl:text-sm", "hidden xl:block")
 					</li>
 				</ul>
 			</div>
@@ -165,10 +165,8 @@ templ Navbar() {
 						<li><a href="/#team" @click="side = false" class="font-didot block py-4 text-sm hover:text-[#2cd5c4]">Equipo Dental</a></li>
 						<li><a href="/#specialities" @click="side = false" class="font-didot block py-4 text-sm hover:text-[#2cd5c4]">Especialidades</a></li>
 						<li><a href="/#contact" @click="side = false" class="font-didot block py-4 text-sm hover:text-[#2cd5c4]">Contacto</a></li>
-						<li>
-							<a href="https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda" target="_blank" rel="noopener noreferrer" @click="side = false" class="font-didot mt-4 block text-sm text-black tracking-widest bg-[#2cd5c4] px-5 py-3 rounded-full text-center cursor-pointer hover:bg-[#1bb3a6] hover:scale-105 ease-in-out duration-150 shadow-md ring-2 ring-[#2cd5c4] ring-offset-2 ring-offset-[#ecf0f3] dark:ring-offset-[#151b23]">
-								Agenda Tu Hora
-							</a>
+						<li class="mt-4">
+							@bookingCta("w-full py-3 text-sm", "")
 						</li>
 					</ul>
 				</div>
@@ -193,6 +191,21 @@ templ Navbar() {
 			</div>
 		</div>
 	</div>
+}
+
+templ bookingCta(classes string, iconClasses string) {
+	<a
+		href={ templ.SafeURL(bookingURL) }
+		target="_blank"
+		rel="noopener noreferrer"
+		@click="side = false"
+		class={ "group inline-flex items-center justify-center gap-2 rounded-full bg-[#2cd5c4] px-5 py-2.5 font-didot uppercase tracking-[0.08em] text-[#062b27] whitespace-nowrap shadow-[0_6px_18px_-6px_rgba(44,213,196,0.85)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#3de6d5] hover:shadow-[0_12px_24px_-8px_rgba(44,213,196,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2 focus-visible:ring-offset-[#ecf0f3] dark:focus-visible:ring-offset-[#151b23]", classes }
+	>
+		<svg class={ "w-4 h-4 shrink-0", iconClasses } fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+			<path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path>
+		</svg>
+		<span>Agenda tu hora</span>
+	</a>
 }
 
 templ themeToggle() {
