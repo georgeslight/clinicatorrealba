@@ -30,7 +30,9 @@ templ RehabilitacionOralPage() {
 					<div class="col-span-1">
 						<img
 							class="w-[100vw] sm:w-full object-cover z-1 rounded-sm h-full"
-							src={ model.HeroRehabilitacionOral }
+							src={ model.HeroRehabilitacionOral.Src }
+							srcset={ model.HeroRehabilitacionOral.SrcSet }
+							sizes={ model.HeroRehabilitacionOral.Sizes }
 							alt="Foto Rehabilitación Oral"
 							width="1280"
 							height="1280"

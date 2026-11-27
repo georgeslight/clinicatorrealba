@@ -14,6 +14,23 @@ templ BaseLayout(page templ.Component, meta model.PageMeta) {
 		<head>
 			<meta charset="UTF-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			for _, href := range meta.PreloadFonts {
+				<link rel="preload" as="font" type="font/woff2" href={ templ.URL(href) } crossorigin/>
+			}
+			if meta.PreloadImage != nil {
+				if meta.PreloadImage.SrcSet != "" {
+					<link
+						rel="preload"
+						as="image"
+						href={ templ.URL(meta.PreloadImage.Src) }
+						imagesrcset={ meta.PreloadImage.SrcSet }
+						imagesizes={ meta.PreloadImage.Sizes }
+						fetchpriority="high"
+					/>
+				} else {
+					<link rel="preload" as="image" href={ templ.URL(meta.PreloadImage.Src) } fetchpriority="high"/>
+				}
+			}
 			<title>{ meta.Title }</title>
 			<meta name="description" content={ meta.Description }/>
 			<link rel="canonical" href={ meta.Canonical }/>
@@ -109,10 +126,6 @@ templ BaseLayout(page templ.Component, meta model.PageMeta) {
 					});
 				}
 			</script>
-			<link rel="preload" as="image" href="/public/assets/torrealba-640.webp" fetchpriority="high"/>
-			if meta.PreloadImage != "" {
-				<link rel="preload" as="image" href={ templ.URL(meta.PreloadImage) } fetchpriority="high"/>
-			}
 			<link rel="manifest" href="/manifest.json"/>
 			if cssContent != "" {
 				@templ.Raw("<style>" + cssContent + "</style>")
@@ -123,7 +136,7 @@ templ BaseLayout(page templ.Component, meta model.PageMeta) {
 			<link rel="icon" type="image/png" sizes="32x32" href="/public/assets/favicon-32.png"/>
 			<link rel="apple-touch-icon" sizes="512x512" href="/public/assets/icon-512.png"/>
 		</head>
-		<body class="h-full flex flex-col w-full mx-auto">
+		<body class={ "h-full flex flex-col w-full mx-auto " + meta.BodyClass }>
 			@components.Navbar()
 			<div class="flex-1 w-full">
 				@page

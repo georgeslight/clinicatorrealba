@@ -28,7 +28,9 @@ templ MedicinaEsteticaPage() {
 					<div class="col-span-1">
 						<img
 							class="object-cover z-1 rounded-sm h-full w-full"
-							src={ model.HeroMedicinaEstetica }
+							src={ model.HeroMedicinaEstetica.Src }
+							srcset={ model.HeroMedicinaEstetica.SrcSet }
+							sizes={ model.HeroMedicinaEstetica.Sizes }
 							alt="Foto Medicina Estética"
 							width="1280"
 							height="1280"
@@ -53,6 +55,7 @@ templ MedicinaEsteticaPage() {
 										width="1280"
 										height="850"
 										loading="lazy"
+										fetchpriority="low"
 										decoding="async"
 									/>
 								</div>

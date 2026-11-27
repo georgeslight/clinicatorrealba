@@ -98,6 +98,7 @@ templ PartnersSlider(partners []model.Partner) {
 											width={ strconv.Itoa(partner.Width) }
 											height={ strconv.Itoa(partner.Height) }
 											loading="lazy"
+											fetchpriority="low"
 											decoding="async"
 										/>
 									</div>

@@ -32,7 +32,9 @@ templ ImplantologiaPeridonciaPage() {
 					<div class="col-span-1 relative w-full h-full flex items-end overflow-hidden">
 						<img
 							class="object-contain w-full h-auto z-1 rounded-sm"
-							src={ model.HeroImplantologia }
+							src={ model.HeroImplantologia.Src }
+							srcset={ model.HeroImplantologia.SrcSet }
+							sizes={ model.HeroImplantologia.Sizes }
 							alt="Foto Implantología y Periodoncia"
 							width="1280"
 							height="1060"
