@@ -50,7 +50,7 @@ var (
 
 	// Above-the-fold fonts by page type.
 	serviceFonts = []string{"/public/fonts/Didot.woff2", "/public/fonts/HelveticaNeue.woff2"}
-	baseFonts    = []string{"/public/fonts/Montserrat-latin.woff2", "/public/fonts/Didot.woff2"}
+	baseFonts    = []string{"/public/fonts/Montserrat-variable-latin.woff2", "/public/fonts/Didot.woff2"}
 )
 
 func HomeMeta() PageMeta {
