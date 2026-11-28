@@ -1,6 +1,20 @@
 package components
 
+import "fmt"
+
 const bookingURL = "https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
+
+const navLinkClasses = "font-montserrat text-sm 2xl:text-base font-medium rounded-sm transition-colors duration-150 hover:text-[#0d6f66] dark:hover:text-[#2cd5c4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
+
+// The section the reader is inside gets the brand teal and an underline. The
+// resting colour is bound too, so the two states never fight over the cascade.
+// #0d6f66 keeps 5.26:1 on the light background, where the brand teal is 1.6:1.
+func navActiveClass(section string) string {
+	return fmt.Sprintf(
+		"active === '%s' ? 'text-[#0d6f66] dark:text-[#2cd5c4] underline decoration-2 underline-offset-[10px]' : 'text-[#1f2937] dark:text-gray-200'",
+		section,
+	)
+}
 
 templ Navbar() {
 	<div
@@ -10,7 +24,9 @@ templ Navbar() {
 			side: false,
 			startX: null,
 			startY: null,
+			active: 'home',
 			init() {
+				this.spySections();
 				window.addEventListener('scroll', () => {
 					this.shadow = window.scrollY >= 90;
 				});
@@ -22,6 +38,18 @@ templ Navbar() {
 						const focusable = Array.from(sidebar.querySelectorAll('a, button'));
 						focusable[0]?.focus();
 					});
+				});
+			},
+			spySections() {
+				if (!('IntersectionObserver' in window)) return;
+				const io = new IntersectionObserver(entries => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) this.active = entry.target.id;
+					});
+				}, { rootMargin: '-45% 0px -50% 0px' });
+				['home', 'alinea', 'team', 'specialities', 'sedes'].forEach(id => {
+					const el = document.getElementById(id);
+					if (el) io.observe(el);
 				});
 			},
 			trapFocus(e) {
@@ -59,47 +87,25 @@ templ Navbar() {
 				</a>
 			</div>
 			<!-- Desktop Nav -->
-			<div class="flex-grow">
-				<ul class="hidden lg:flex justify-center items-center">
+			<div class="hidden lg:flex flex-grow items-center justify-end gap-6 2xl:gap-10">
+				<ul class="flex items-center gap-5 xl:gap-7">
 					<li>
-						<a href="/#home" class="font-didot mx-5 2xl:mx-10 lg:text-md 2xl:text-lg uppercase cursor-pointer hover:text-[#2cd5c4] hover:scale-105 ease-in-out duration-150">
-							Inicio
-						</a>
+						<a href="/#home" class={ navLinkClasses } x-bind:class={ navActiveClass("home") }>Inicio</a>
 					</li>
 					<li>
-						<a href="/#team" class="font-didot mx-5 2xl:mx-10 lg:text-md 2xl:text-lg uppercase cursor-pointer hover:text-[#2cd5c4] hover:scale-105 ease-in-out duration-150">
-							Equipo Dental
-						</a>
+						<a href="/#alinea" class={ navLinkClasses } x-bind:class={ navActiveClass("alinea") }>Alineadores</a>
 					</li>
 					<li>
-						<a href="/#specialities" class="font-didot mx-5 2xl:mx-10 lg:text-md 2xl:text-lg uppercase cursor-pointer hover:text-[#2cd5c4] hover:scale-105 ease-in-out duration-150">
-							Especialidades
-						</a>
+						<a href="/#team" class={ navLinkClasses } x-bind:class={ navActiveClass("team") }>Equipo</a>
 					</li>
 					<li>
-						<a href="/#sedes" class="font-didot mx-5 2xl:mx-10 lg:text-md 2xl:text-lg uppercase cursor-pointer hover:text-[#2cd5c4] hover:scale-105 ease-in-out duration-150">
-							Contacto
-						</a>
+						<a href="/#specialities" class={ navLinkClasses } x-bind:class={ navActiveClass("specialities") }>Especialidades</a>
 					</li>
-					<li class="ml-6 2xl:ml-12">
-						@bookingCta("text-xs 2xl:text-sm", "hidden xl:block")
+					<li>
+						<a href="/#sedes" class={ navLinkClasses } x-bind:class={ navActiveClass("sedes") }>Sedes</a>
 					</li>
 				</ul>
-			</div>
-			<!-- Desktop Social Icons -->
-			<div class="hidden lg:flex space-x-4 items-center">
-				@socialIconCircle("https://www.facebook.com/profile.php?id=61552994867158") {
-					@iconFacebook()
-				}
-				@socialIconCircle("https://www.instagram.com/clinicatorrealba/") {
-					@iconInstagram()
-				}
-				@socialIconCircle("https://api.whatsapp.com/send/?phone=56940987902&text&type=phone_number&app_absent=0") {
-					@iconWhatsapp()
-				}
-				@socialIconCircle("mailto:clinicadentaltorrealba@gmail.com") {
-					@iconMail()
-				}
+				@bookingCta("text-xs 2xl:text-sm", "hidden")
 				@themeToggle()
 			</div>
 			<!-- Mobile Menu Button -->
@@ -160,11 +166,12 @@ templ Navbar() {
 					</div>
 				</div>
 				<div class="py-4 flex flex-col">
-					<ul class="uppercase">
-						<li><a href="/#home" @click="side = false" class="font-didot block py-4 text-sm hover:text-[#2cd5c4]">Inicio</a></li>
-						<li><a href="/#team" @click="side = false" class="font-didot block py-4 text-sm hover:text-[#2cd5c4]">Equipo Dental</a></li>
-						<li><a href="/#specialities" @click="side = false" class="font-didot block py-4 text-sm hover:text-[#2cd5c4]">Especialidades</a></li>
-						<li><a href="/#sedes" @click="side = false" class="font-didot block py-4 text-sm hover:text-[#2cd5c4]">Contacto</a></li>
+					<ul class="">
+						<li><a href="/#home" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Inicio</a></li>
+						<li><a href="/#alinea" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Alineadores</a></li>
+						<li><a href="/#team" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Equipo</a></li>
+						<li><a href="/#specialities" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Especialidades</a></li>
+						<li><a href="/#sedes" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Sedes</a></li>
 						<li class="mt-4">
 							@bookingCta("w-full py-3 text-sm", "")
 						</li>
@@ -204,7 +211,7 @@ templ bookingCta(classes string, iconClasses string) {
 		<svg class={ "w-4 h-4 shrink-0", iconClasses } fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
 			<path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path>
 		</svg>
-		<span>Agenda tu hora</span>
+		<span>Agenda tu evaluación</span>
 	</a>
 }
 
