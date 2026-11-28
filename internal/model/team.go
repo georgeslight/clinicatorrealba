@@ -50,12 +50,29 @@ func GetTeamData() []TeamMember {
 			Title:       "Dra. Paola Bedoya",
 		},
 		{
-			Src:         "/public/team/IMG_1594.webp",
-			Alt:         "Foto Dra. Macarena Muñoz",
+			Src:         "/public/team/IMG_3501.webp",
+			Alt:         "Foto Dr. Mario Hernández",
 			Width:       teamPhotoWidth,
 			Height:      teamPhotoHeight,
 			Description: []string{"Rehabilitación oral"},
-			Title:       "Dra. Macarena Muñoz",
+			Title:       "Dr. Mario Hernández",
 		},
+		{
+			Src:         "/public/team/IMG_3502.webp",
+			Alt:         "Foto Dr. Álvaro Zúñiga",
+			Width:       teamPhotoWidth,
+			Height:      teamPhotoHeight,
+			Description: []string{"Periodoncia e implantes"},
+			Title:       "Dr. Álvaro Zúñiga",
+		},
+		// Out of the carousel for now. The portrait stays on disk and in git.
+		// {
+		// 	Src:         "/public/team/IMG_1594.webp",
+		// 	Alt:         "Foto Dra. Macarena Muñoz",
+		// 	Width:       teamPhotoWidth,
+		// 	Height:      teamPhotoHeight,
+		// 	Description: []string{"Rehabilitación oral"},
+		// 	Title:       "Dra. Macarena Muñoz",
+		// },
 	}
 }
