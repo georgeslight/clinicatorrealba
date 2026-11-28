@@ -22,7 +22,7 @@ func GetTeamData() []TeamMember {
 			Alt:         "Foto Dr. Alfredo Torrealba",
 			Width:       teamPhotoWidth,
 			Height:      teamPhotoHeight,
-			Description: []string{"Director Clínico", "Odontología General", "Ortodoncia"},
+			Description: []string{"Director Clínico", "Ortodoncista", "Cofundador de A-línea"},
 			Title:       "Dr. Alfredo Torrealba",
 		},
 		{
