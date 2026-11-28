@@ -10,7 +10,9 @@ import (
 templ AlineaProcess() {
 	<section id="alinea-proceso" data-reveal class="w-full py-16">
 		<div class="max-w-[1240px] mx-auto px-4">
-			<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 lg:items-end">
+			<!-- From xl the title gets its natural width, so "Así se hacen tus alineadores"
+			     stays on one line and the paragraph takes the rest. -->
+			<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[auto_minmax(0,1fr)] gap-6 lg:gap-12 lg:items-end">
 				<div>
 					<img
 						src={ model.AlineaLogo.Src }
@@ -22,7 +24,7 @@ templ AlineaProcess() {
 						fetchpriority="low"
 						decoding="async"
 					/>
-					<h2 class="font-didot font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1]">
+					<h2 class="font-didot font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1] xl:whitespace-nowrap">
 						Así se hacen tus <em class="italic text-[#0c9486] dark:text-[#2cd5c4]">alineadores</em>
 					</h2>
 				</div>
