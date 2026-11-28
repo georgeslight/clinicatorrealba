@@ -27,7 +27,7 @@ templ Sedes() {
 			<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
 				<div>
 					<h2 class="font-didot font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1] pb-10">
-						Dos sedes para <em class="italic text-[#0c9486] dark:text-[#2cd5c4]">atenderte</em>
+						Dos sedes para <em class="italic text-[#2cd5c4]">atenderte</em>
 					</h2>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						for _, sede := range model.GetSedes() {
@@ -39,7 +39,7 @@ templ Sedes() {
 							>
 								<h3 class="font-didot text-2xl pb-3">{ sede.Name }</h3>
 								<p class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">{ sede.Address }</p>
-								<span class="inline-block pt-4 text-sm text-[#0d6f66] dark:text-[#2cd5c4] underline-offset-2 group-hover:underline">
+								<span class="inline-block pt-4 text-sm text-[#2cd5c4] underline-offset-2 group-hover:underline">
 									Cómo llegar →
 								</span>
 							</a>
@@ -55,7 +55,7 @@ templ Sedes() {
 								href={ templ.SafeURL(model.ClinicWhatsAppURL) }
 								target="_blank"
 								rel="noopener noreferrer"
-								class="hover:text-[#0d6f66] dark:hover:text-[#2cd5c4] hover:underline underline-offset-2"
+								class="hover:text-[#2cd5c4] hover:underline underline-offset-2"
 							>
 								{ model.ClinicWhatsAppLabel }
 							</a>
