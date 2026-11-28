@@ -9,14 +9,15 @@ import (
 
 const bookingURL = "https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
 
-const navLinkClasses = "font-montserrat text-sm 2xl:text-base font-medium whitespace-nowrap rounded-sm transition-colors duration-150 hover:text-[#0d6f66] dark:hover:text-[#2cd5c4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
+const navLinkClasses = "font-montserrat text-sm 2xl:text-base font-medium whitespace-nowrap rounded-sm transition-colors duration-150 hover:text-[#2cd5c4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
 
-// The section the reader is inside gets the brand teal and an underline. The
-// resting colour is bound too, so the two states never fight over the cascade.
-// #0d6f66 keeps 5.26:1 on the light background, where the brand teal is 1.6:1.
+// The active section gets the brand teal and an underline. The resting colour
+// is bound as well, so the active and resting classes do not conflict.
+// Both themes use the same teal, as requested. On the light background it
+// measures 1.6:1, which is below WCAG AA for text this size.
 func navActiveClass(section string) string {
 	return fmt.Sprintf(
-		"active === '%s' ? 'text-[#0d6f66] dark:text-[#2cd5c4] underline decoration-2 underline-offset-[10px]' : 'text-[#1f2937] dark:text-gray-200'",
+		"active === '%s' ? 'text-[#2cd5c4] underline decoration-2 underline-offset-[10px]' : 'text-[#1f2937] dark:text-gray-200'",
 		section,
 	)
 }
@@ -80,7 +81,7 @@ templ Navbar() {
 		<!-- Announcement strip: darker than the bar, and only while the page is at the top. -->
 		<div
 			x-bind:class="shadow ? 'max-h-0 opacity-0' : 'max-h-9 opacity-100'"
-			class="overflow-hidden bg-[#dce2e7] dark:bg-[#0a0f15] transition-all duration-300 ease-out"
+			class="overflow-hidden bg-[#d5dadd] dark:bg-[#0a0f15] transition-all duration-300 ease-out"
 		>
 			<!-- Right padding = bar padding (32) + gap (24/40) + theme toggle (36), so the
 			     WhatsApp number ends where the CTA pill does. -->
@@ -102,7 +103,7 @@ templ Navbar() {
 					href={ templ.SafeURL(model.ClinicWhatsAppURL) }
 					target="_blank"
 					rel="noopener noreferrer"
-					class="hidden sm:inline-block shrink-0 whitespace-nowrap font-montserrat font-semibold text-[#0d6f66] dark:text-[#2cd5c4] hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84]"
+					class="hidden sm:inline-block shrink-0 whitespace-nowrap font-montserrat font-semibold text-[#2cd5c4] hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84]"
 				>
 					WhatsApp { model.ClinicWhatsAppLabel }
 				</a>
@@ -207,13 +208,15 @@ templ Navbar() {
 				</div>
 				<div class="py-4 flex flex-col">
 					<ul class="">
-						<li><a href="/#home" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Inicio</a></li>
-						<li><a href="/#alinea" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Alineadores A-línea</a></li>
-						<li><a href="/#team" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Equipo</a></li>
-						<li><a href="/#specialities" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Especialidades</a></li>
-						<li><a href="/#sedes" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Sedes</a></li>
+						<li><a href="/#home" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#2cd5c4]">Inicio</a></li>
+						<li><a href="/#alinea" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#2cd5c4]">Alineadores A-línea</a></li>
+						<li><a href="/#team" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#2cd5c4]">Equipo</a></li>
+						<li><a href="/#specialities" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#2cd5c4]">Especialidades</a></li>
+						<li><a href="/#sedes" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#2cd5c4]">Sedes</a></li>
 						<li class="mt-4">
-							@bookingCta("w-full py-3 text-sm")
+							<!-- The pill extends 20px into the sidebar padding so its label starts on
+							     the same x line as the menu labels above. -->
+							@bookingCta("w-fit -ml-5 py-3 text-sm")
 						</li>
 					</ul>
 				</div>
