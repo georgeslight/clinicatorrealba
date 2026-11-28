@@ -4,6 +4,7 @@ import (
 	"compress/gzip"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"strings"
@@ -120,8 +121,24 @@ func notFoundHandler(w http.ResponseWriter, r *http.Request) {
 	html.Render(r.Context(), w)
 }
 
+// CSP is enforcing, not report-only. Content lives in Go structs and templ escapes
+// every interpolated value, so the live risk is a future injection reaching a sink;
+// the policy removes the sinks.
+//
+//	unsafe-eval       Alpine resolves x-data/x-on expressions through new Function.
+//	unsafe-inline     (style only) the stylesheet is inlined in <head> at boot and
+//	                  the sliders set style= attributes for their geometry.
+//	lh3/ytimg         review avatars from the Featurable widget, YouTube thumbnails.
+//	frame-src         the Google Maps embed on the home page, YouTube on A-Línea.
+const contentSecurityPolicy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; " +
+	"script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; " +
+	"img-src 'self' https://lh3.googleusercontent.com https://*.ytimg.com; " +
+	"font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; " +
+	"frame-src https://www.google.com https://www.youtube-nocookie.com"
+
 func securityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Security-Policy", contentSecurityPolicy)
 		w.Header().Set("X-Frame-Options", "SAMEORIGIN")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
@@ -131,10 +148,30 @@ func securityHeaders(next http.Handler) http.Handler {
 	})
 }
 
+// Hosts a redirect may target. r.Host is attacker-controlled, so building the
+// target from it is an open redirect; unknown hosts fall back to the canonical
+// domain rather than being reflected back.
+var publicHosts = map[string]bool{
+	"clinicatorrealba.cl":      true,
+	"www.clinicatorrealba.cl":  true,
+	"clinicatorrealba.fly.dev": true,
+}
+
+func redirectHost(requestHost string) string {
+	host := requestHost
+	if h, _, err := net.SplitHostPort(requestHost); err == nil {
+		host = h
+	}
+	if publicHosts[host] {
+		return host
+	}
+	return "clinicatorrealba.cl"
+}
+
 func httpsRedirect(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("X-Forwarded-Proto") == "http" {
-			target := "https://" + r.Host + r.URL.RequestURI()
+			target := "https://" + redirectHost(r.Host) + r.URL.RequestURI()
 			http.Redirect(w, r, target, http.StatusMovedPermanently)
 			return
 		}
@@ -193,7 +230,13 @@ var (
 	reviewsCacheAt  time.Time
 	reviewsCacheMu  sync.Mutex
 	reviewsWidgetID = "480efc38-f868-4d4a-820c-00327542da87"
+	// Without a timeout an unresponsive upstream blocks every caller: the cache
+	// mutex is held across the fetch, so the whole endpoint backs up behind it.
+	reviewsClient = &http.Client{Timeout: 5 * time.Second}
 )
+
+// Bounds what an upstream can make this process hold in memory.
+const maxReviewsBody = 1 << 20
 
 func reviewsHandler(w http.ResponseWriter, r *http.Request) {
 	reviewsCacheMu.Lock()
@@ -205,14 +248,14 @@ func reviewsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resp, err := http.Get("https://featurable.com/api/v2/widgets/" + reviewsWidgetID)
+	resp, err := reviewsClient.Get("https://featurable.com/api/v2/widgets/" + reviewsWidgetID)
 	if err != nil || resp.StatusCode != http.StatusOK {
 		http.Error(w, "upstream error", http.StatusBadGateway)
 		return
 	}
 	defer resp.Body.Close()
 
-	body, err := io.ReadAll(resp.Body)
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxReviewsBody))
 	if err != nil {
 		http.Error(w, "read error", http.StatusBadGateway)
 		return

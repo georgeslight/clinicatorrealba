@@ -258,7 +258,7 @@ templ bookingCta(classes string) {
 
 templ themeToggle() {
 	<button
-		onclick="var d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}"
+		data-theme-toggle
 		aria-label="Cambiar tema"
 		class="cursor-pointer p-2 text-gray-600 dark:text-gray-300 hover:text-[#2cd5c4] dark:hover:text-[#2cd5c4] hover:scale-110 ease-in-out duration-150"
 	>

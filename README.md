@@ -120,12 +120,33 @@ Fly.io config: `clinicatorrealba` app, region `gru`, 256MB RAM, auto-start enabl
 
 `cmd/main.go` sets these headers on every response:
 
-- `X-Frame-Options: DENY`
-- `Content-Security-Policy`
+- `Content-Security-Policy` (enforcing — see the note below)
+- `X-Frame-Options: SAMEORIGIN`
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy` — camera, microphone and geolocation denied
 - `Strict-Transport-Security`
-- HTTPS redirect middleware
 
-Static assets served with aggressive cache headers: `/static` → 1 hour, `/public` → 7 days.
+Plus an HTTPS redirect middleware that only ever targets a known host, so a
+spoofed `Host` header cannot turn it into an open redirect.
+
+### Content Security Policy
+
+The policy is enforcing. `script-src` is `'self' 'unsafe-eval'`: Alpine resolves
+`x-data`/`x-on` expressions through `new Function`, so `'unsafe-eval'` is not
+removable without replacing Alpine with its CSP build. There is no
+`'unsafe-inline'` for scripts — that is why the theme bootstrap lives in
+`public/js/boot.js` rather than an inline `<script>`, and the theme toggle uses a
+delegated `data-theme-toggle` listener rather than `onclick`.
+
+`views/layouts/csp_test.go` renders the home page and fails if an inline
+`<script>` or an `on*=` handler is ever reintroduced.
+
+Allowed third-party origins are deliberate: `lh3.googleusercontent.com` (review
+avatars), `*.ytimg.com` (video thumbnails), `www.google.com` (the maps embed) and
+`www.youtube-nocookie.com` (the A-Línea player).
+
+Static assets are served with aggressive cache headers: `/static` → 1 year, `/public` → 7 days.
 
 ## SEO
 
