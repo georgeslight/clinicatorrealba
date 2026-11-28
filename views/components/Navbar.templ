@@ -1,6 +1,11 @@
 package components
 
-import "fmt"
+import (
+	"fmt"
+	"strconv"
+
+	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+)
 
 const bookingURL = "https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
 
@@ -72,6 +77,32 @@ templ Navbar() {
 		class="px-8 py-5 fixed w-full z-[100] bg-[#ecf0f3] dark:bg-[#151b23] transition-all duration-500"
 		:class="shadow ? '!py-3 2xl:!py-2 shadow-xl !bg-[rgba(236,240,243,0.8)] dark:!bg-[rgba(21,27,35,0.85)]' : ''"
 	>
+		<div
+			x-bind:class="shadow ? 'max-h-0 opacity-0 mb-0 pb-0 border-transparent' : 'max-h-16 opacity-100 mb-4 pb-3 border-black/10 dark:border-white/10'"
+			class="flex items-center justify-between gap-4 overflow-hidden border-b text-xs lg:text-sm transition-all duration-300 ease-out"
+		>
+			<div class="flex min-w-0 items-center gap-3">
+				<img
+					src={ model.AlineaLogo.Src }
+					alt={ model.AlineaLogo.Alt }
+					width={ strconv.Itoa(model.AlineaLogo.Width) }
+					height={ strconv.Itoa(model.AlineaLogo.Height) }
+					class="h-6 w-auto shrink-0 dark:brightness-0 dark:invert"
+					loading="eager"
+				/>
+				<p class="min-w-0 truncate">
+					Centro A-línea<span class="hidden lg:inline"> · Ortodoncia invisible planificada por ortodoncistas, fabricada en Chile</span>
+				</p>
+			</div>
+			<a
+				href={ templ.SafeURL(model.ClinicWhatsAppURL) }
+				target="_blank"
+				rel="noopener noreferrer"
+				class="hidden sm:inline-block shrink-0 whitespace-nowrap font-montserrat font-semibold text-[#0d6f66] dark:text-[#2cd5c4] hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84]"
+			>
+				WhatsApp { model.ClinicWhatsAppLabel }
+			</a>
+		</div>
 		<div class="flex justify-between items-center h-full 2xl:pl-16">
 			<!-- Logo -->
 			<div class="w-5/6 sm:w-1/3 lg:w-1/5 xl:w-1/5 2xl:w-1/6">
