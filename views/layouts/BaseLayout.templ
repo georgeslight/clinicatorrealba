@@ -133,6 +133,9 @@ templ BaseLayout(page templ.Component, meta model.PageMeta) {
 				<link rel="stylesheet" href={ templ.URL("/static/css/styles.css?v=" + cssVersion) }/>
 			}
 			<script defer src="/public/js/alpine-3.15.12.min.js"></script>
+			<link rel="stylesheet" href="/public/js/leaflet/leaflet.css"/>
+			<script defer src="/public/js/leaflet/leaflet.js"></script>
+			<script defer src="/public/js/sedes-map.js"></script>
 			<link rel="icon" type="image/png" sizes="32x32" href="/public/assets/favicon-32.png"/>
 			<link rel="apple-touch-icon" sizes="512x512" href="/public/assets/icon-512.png"/>
 		</head>

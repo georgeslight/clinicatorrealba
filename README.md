@@ -40,7 +40,6 @@ No database. Content lives in Go structs under `internal/model/`.
 │   │   └── ServiceLayout.templ # Wrapper for service pages
 │   ├── pages/
 │   │   ├── HomePage.templ
-│   │   ├── LocationPage.templ
 │   │   ├── NotFound.templ
 │   │   └── servicios/          # One .templ per dental specialty
 │   └── components/             # Reusable UI (Hero, Navbar, Footer, sliders, etc.)
@@ -61,8 +60,8 @@ No database. Content lives in Go structs under `internal/model/`.
 
 | Route | Page |
 |-------|------|
-| `/` | Home — hero carousel, team, services, partners, booking CTA, reviews |
-| `/ubicacion` | Two clinic locations with maps |
+| `/` | Home — hero carousel, team, services, partners, sedes + map, reviews |
+| `/ubicacion` | 301 → `/#sedes` |
 | `/servicios/cirugia-oral` | Oral surgery |
 | `/servicios/ortodoncia` | Orthodontics |
 | `/servicios/medicina-estetica` | Aesthetic medicine |

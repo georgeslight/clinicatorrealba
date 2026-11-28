@@ -59,7 +59,10 @@ func main() {
 
 	// Routes
 	mux.HandleFunc("/", homeHandler)
-	mux.HandleFunc("/ubicacion", ubicacionHandler)
+	// Locations live in the home page now; keep the old URL working.
+	mux.HandleFunc("/ubicacion", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/#sedes", http.StatusMovedPermanently)
+	})
 
 	// Servicios routes
 	mux.HandleFunc("/servicios/cirugia-oral", serviceHandler(servicios.CirugiaOralPage(), model.CirugiaOralMeta()))
@@ -86,12 +89,6 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	homePage := pages.HomePage(model.GetHomeData())
 	html := layouts.BaseLayout(homePage, model.HomeMeta())
-	html.Render(r.Context(), w)
-}
-
-func ubicacionHandler(w http.ResponseWriter, r *http.Request) {
-	locationPage := pages.LocationPage()
-	html := layouts.BaseLayout(locationPage, model.UbicacionMeta())
 	html.Render(r.Context(), w)
 }
 

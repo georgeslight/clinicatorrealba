@@ -63,15 +63,6 @@ func HomeMeta() PageMeta {
 	}
 }
 
-func UbicacionMeta() PageMeta {
-	return PageMeta{
-		Title:        "Ubicación | Clínica Dental Torrealba | Las Condes y Huechuraba",
-		Description:  "Visítanos en Las Condes (Av. La Dehesa 1201) y Huechuraba (Av. Pedro Fontova 6651). Clínica Dental Torrealba, Santiago.",
-		Canonical:    baseURL + "/ubicacion",
-		PreloadFonts: baseFonts,
-	}
-}
-
 func CirugiaOralMeta() PageMeta {
 	return PageMeta{
 		Title:        "Cirugía Oral | Clínica Dental Torrealba | Santiago",
