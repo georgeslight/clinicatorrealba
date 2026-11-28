@@ -79,7 +79,7 @@ make serve
 make watch
 ```
 
-Requires: Go, Templ, Air, Bun, Tailwind CLI — all provided by `nix develop`.
+Requires: Go, Templ, Air, Tailwind CLI — all provided by `nix develop`.
 
 ```bash
 nix develop  # enters dev shell with all tools
@@ -97,7 +97,7 @@ make deploy
 
 The production build sequence:
 1. `templ generate` — compiles `.templ` → `.go`
-2. `bun run build:css` — minifies Tailwind into `static/css/styles.css`
+2. `tailwindcss -i static/css/input.css -o static/css/styles.css --minify` (from the dev shell)
 3. `go build` — produces single static binary
 
 ## Deployment

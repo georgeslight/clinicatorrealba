@@ -1,7 +1,0 @@
-{
-  "name": "clinica-torrealba",
-  "devDependencies": {
-    "@tailwindcss/cli": "latest",
-    "tailwindcss": "latest"
-  }
-}
