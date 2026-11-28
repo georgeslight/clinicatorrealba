@@ -10,6 +10,40 @@ var Alinea = struct {
 	ChannelURL: "https://www.youtube.com/@a-linea-chile",
 }
 
+type AlineaStep struct {
+	Title  string
+	Detail string
+}
+
+// The patient-facing manufacturing story: what happens to a case between the
+// scan and the box of aligners.
+func GetAlineaSteps() []AlineaStep {
+	return []AlineaStep{
+		{
+			Title:  "Escaneo digital, sin moldes",
+			Detail: "Registramos tu boca con un escáner intraoral. Sin pastas ni moldes incómodos, en una sola sesión.",
+		},
+		{
+			Title:  "Planificación por ortodoncistas",
+			Detail: "El movimiento se diseña pieza por pieza en la plataforma A-línea, antes de fabricar nada.",
+		},
+		{
+			Title:  "Fabricados en Chile",
+			Detail: "A-línea produce tus alineadores en el país con impresión 3D y termoformado, caso por caso.",
+		},
+		{
+			Title:  "Directo a tu clínica",
+			Detail: "Retiras tus cajas en La Dehesa o Huechuraba y los controles se hacen con nosotros.",
+		},
+	}
+}
+
+var AlineaHighlights = []string{
+	"Escaneo digital, sin moldes",
+	"Planificación en 3D",
+	"Fabricados en Chile",
+}
+
 func AlineaMeta() PageMeta {
 	return PageMeta{
 		Title:        "A-linea Academy | Ortodoncia con alineadores | Clínica Torrealba",

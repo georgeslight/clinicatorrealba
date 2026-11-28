@@ -1,0 +1,48 @@
+package components
+
+import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+
+templ AlineaIntro() {
+	<section id="alinea" data-reveal class="w-full py-16">
+		<div class="max-w-[1240px] mx-auto px-4">
+			<span class="inline-block rounded-sm bg-[#0f3b38] px-4 py-2 text-[0.65rem] sm:text-xs uppercase tracking-[0.18em] text-[#2cd5c4]">
+				Ortodoncia · Alineadores A-línea · Estética facial
+			</span>
+			<h2 class="font-didot font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1] pt-8 max-w-3xl">
+				Ortodoncia invisible, <em class="italic text-[#0c9486] dark:text-[#2cd5c4]">planificada</em>
+				por ortodoncistas
+			</h2>
+			<p class="pt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+				En Clínica Torrealba trabajamos con alineadores A-línea, fabricados en Chile.
+				Ortodoncia, estética facial natural y odontología integral en La Dehesa y Huechuraba.
+			</p>
+			<div class="flex flex-col sm:flex-row gap-3 pt-8">
+				<a
+					href={ templ.SafeURL(bookingURL) }
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center justify-center rounded-full bg-[#2cd5c4] px-7 py-3 text-base font-semibold text-[#062b27] transition-colors duration-200 hover:bg-[#3de6d5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
+				>
+					Agenda tu evaluación
+				</a>
+				<a
+					href={ templ.SafeURL(model.ClinicWhatsAppURL) }
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center justify-center gap-2 rounded-full border border-current px-7 py-3 text-base font-semibold transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
+				>
+					@iconWhatsapp()
+					Escríbenos por WhatsApp
+				</a>
+			</div>
+			<div class="flex flex-wrap gap-x-8 gap-y-2 pt-8 text-sm">
+				for _, highlight := range model.AlineaHighlights {
+					<div class="flex items-center gap-2">
+						<span class="w-1.5 h-1.5 rounded-full bg-[#0c9486] dark:bg-[#2cd5c4]" aria-hidden="true"></span>
+						{ highlight }
+					</div>
+				}
+			</div>
+		</div>
+	</section>
+}

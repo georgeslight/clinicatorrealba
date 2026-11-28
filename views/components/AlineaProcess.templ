@@ -1,0 +1,46 @@
+package components
+
+import (
+	"fmt"
+
+	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+)
+
+templ AlineaProcess() {
+	<section id="alinea-proceso" data-reveal class="w-full py-16">
+		<div class="max-w-[1240px] mx-auto px-4">
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 lg:items-end">
+				<h2 class="font-didot font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1]">
+					Así se hacen tus <em class="italic text-[#0c9486] dark:text-[#2cd5c4]">alineadores</em>
+				</h2>
+				<p class="text-base leading-relaxed text-gray-700 dark:text-gray-300 lg:max-w-md lg:justify-self-end">
+					Del escaneo a tu caja de alineadores: planificados por ortodoncistas y fabricados
+					en Chile. En Clínica Torrealba te acompañamos en todo el tratamiento.
+				</p>
+			</div>
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 pt-12">
+				for i, step := range model.GetAlineaSteps() {
+					<div class="border-t border-black/15 dark:border-white/20 pt-5">
+						<span class="font-didot italic text-sm text-[#0c9486] dark:text-[#2cd5c4]">
+							{ fmt.Sprintf("%02d", i+1) }
+						</span>
+						<h3 class="font-didot text-xl pt-2 lg:min-h-[3.75rem]">{ step.Title }</h3>
+						<p class="text-sm leading-relaxed pt-3 text-gray-700 dark:text-gray-300">
+							{ step.Detail }
+						</p>
+					</div>
+				}
+			</div>
+			<div class="pt-12">
+				<a
+					href={ templ.SafeURL(model.ClinicWhatsAppURL) }
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center justify-center rounded-full bg-[#2cd5c4] px-7 py-3 text-base font-semibold text-[#062b27] transition-colors duration-200 hover:bg-[#3de6d5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
+				>
+					Evalúa tu caso de alineadores
+				</a>
+			</div>
+		</div>
+	</section>
+}
