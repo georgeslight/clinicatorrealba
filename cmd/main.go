@@ -167,7 +167,8 @@ func gzipMiddleware(next http.Handler) http.Handler {
 		}
 		if i := strings.LastIndex(r.URL.Path, "."); i >= 0 {
 			switch r.URL.Path[i:] {
-			case ".webp", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".woff", ".woff2":
+			// Images, fonts and video go out as-is: gzip would break byte-range seeking.
+			case ".webp", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".woff", ".woff2", ".mp4", ".webm":
 				next.ServeHTTP(w, r)
 				return
 			}
