@@ -25,7 +25,7 @@ templ AlineaProcess() {
 						decoding="async"
 					/>
 					<h2 class="font-didot font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1] xl:whitespace-nowrap">
-						Así se hacen tus <em class="italic text-[#0c9486] dark:text-[#2cd5c4]">alineadores</em>
+						Así se hacen tus <em class="italic text-[#2cd5c4]">alineadores</em>
 					</h2>
 				</div>
 				<p class="text-base leading-relaxed text-gray-700 dark:text-gray-300 lg:max-w-md lg:justify-self-end">
@@ -56,7 +56,7 @@ templ AlineaProcess() {
 							fetchpriority="low"
 							decoding="async"
 						/>
-						<span class="block pt-4 font-didot italic text-sm text-[#0c9486] dark:text-[#2cd5c4]">
+						<span class="block pt-4 font-didot italic text-sm text-[#2cd5c4]">
 							{ fmt.Sprintf("%02d", i+1) }
 						</span>
 						<h3 class="font-didot text-xl pt-2 lg:min-h-[3.75rem]">{ step.Title }</h3>
@@ -65,16 +65,6 @@ templ AlineaProcess() {
 						</p>
 					</div>
 				}
-			</div>
-			<div class="pt-12">
-				<a
-					href={ templ.SafeURL(model.ClinicWhatsAppURL) }
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center justify-center rounded-full bg-[#2cd5c4] px-7 py-3 text-base font-montserrat font-semibold text-[#062b27] transition-colors duration-200 hover:bg-[#3de6d5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
-				>
-					Evalúa tu caso de alineadores
-				</a>
 			</div>
 		</div>
 	</section>

@@ -1,0 +1,85 @@
+package components
+
+import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+
+// The estuche is what every patient takes home, so it ends the manufacturing section.
+templ AlineaKit() {
+	<section id="alinea-estuche" data-reveal class="w-full pb-16">
+		<div class="max-w-[1240px] mx-auto px-4">
+			<div
+				class="relative overflow-hidden rounded-2xl bg-[#44bab9] px-6 py-12 ring-1 ring-black/10 sm:px-10 lg:px-14 lg:py-16 dark:bg-[#0f3b38] dark:ring-white/10"
+			>
+				<div
+					class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/25 blur-3xl dark:bg-[#2cd5c4]/10"
+					aria-hidden="true"
+				></div>
+				<div class="relative grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] lg:gap-16">
+					<div class="relative mx-auto w-full max-w-[340px]" x-data="{ playing: true }" x-init="playing = !$refs.clip.paused">
+						<video
+							x-ref="clip"
+							class="aspect-square w-full rounded-xl bg-black object-cover shadow-lg ring-1 ring-white/15"
+							src={ model.AlineaEstuche.Src }
+							poster={ model.AlineaEstuche.Poster }
+							autoplay
+							muted
+							loop
+							playsinline
+							preload="metadata"
+							x-on:play="playing = true"
+							x-on:pause="playing = false"
+							aria-label={ model.AlineaEstuche.Alt }
+						></video>
+						<!-- Autoplay is blocked on some setups (low power mode, Safari, data saver).
+						     The play overlay keeps the clip discoverable, and the pause button
+						     satisfies the pause requirement for looping motion. -->
+						<button
+							type="button"
+							x-cloak
+							x-show="!playing"
+							x-on:click="$refs.clip.play()"
+							aria-label="Reproducir el video del estuche"
+							class="absolute inset-0 flex items-center justify-center rounded-xl bg-black/35 transition-colors hover:bg-black/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2cd5c4]"
+						>
+							<span class="flex h-14 w-14 items-center justify-center rounded-full bg-[#2cd5c4] text-[#062b27]">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor" aria-hidden="true">
+									<path d="M8 5v14l11-7z"></path>
+								</svg>
+							</span>
+						</button>
+						<button
+							type="button"
+							x-cloak
+							x-show="playing"
+							x-on:click="$refs.clip.pause()"
+							aria-label="Pausar el video del estuche"
+							class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2cd5c4]"
+						>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+								<path d="M7 5h4v14H7zM13 5h4v14h-4z"></path>
+							</svg>
+						</button>
+					</div>
+					<div class="text-center">
+						<span class="block text-[0.65rem] uppercase tracking-[0.18em] text-[#0f3b38] dark:text-[#2cd5c4]">
+							Incluido en tu tratamiento
+						</span>
+						<h2 class="pt-4 font-didot font-normal text-3xl leading-[1.1] text-white sm:text-4xl lg:text-5xl">
+							Tu <em class="italic text-[#0c4a45] dark:text-[#2cd5c4]">estuche</em> A-línea
+						</h2>
+						<p class="mx-auto max-w-md pt-4 text-base leading-relaxed text-[#10403c] dark:text-[#c3dbd7]">
+							Para guardar tus alineadores cada vez que te los sacas.
+						</p>
+						<a
+							href={ templ.SafeURL(model.ClinicWhatsAppURL) }
+							target="_blank"
+							rel="noopener noreferrer"
+							class="mt-8 inline-flex items-center justify-center rounded-full bg-[#0f3b38] px-7 py-3 font-montserrat text-base font-semibold text-white transition-colors duration-200 hover:bg-[#155650] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f3b38] focus-visible:ring-offset-2 focus-visible:ring-offset-[#44bab9] dark:bg-[#2cd5c4] dark:text-[#062b27] dark:hover:bg-[#3de6d5] dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0f3b38]"
+						>
+							Evalúa tu caso de alineadores
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+}

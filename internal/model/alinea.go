@@ -85,6 +85,18 @@ var AlineaLogo = struct {
 	Height: 579,
 }
 
+// Square clip of the case that comes with every A-línea treatment. The poster
+// is a frame of the clip, so a blocked autoplay still shows the open case.
+var AlineaEstuche = struct {
+	Src    string
+	Poster string
+	Alt    string
+}{
+	Src:    "/public/a-linea/alinea-estuche.mp4",
+	Poster: "/public/a-linea/alinea-estuche-poster.jpeg",
+	Alt:    "Estuche A-línea guardando los alineadores",
+}
+
 var AlineaHighlights = []string{
 	"Escaneo digital, sin moldes",
 	"Planificación en 3D",
