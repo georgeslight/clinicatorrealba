@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - prod
 
 env:
   FLY_IMAGE_TAG: registry.fly.io/clinicatorrealba:${{ github.sha }}
@@ -18,7 +17,7 @@ jobs:
 
   containerize:
     runs-on: deploy
-    if: github.ref == 'refs/heads/prod'
+    if: github.ref == 'refs/heads/main'
     needs: [check]
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +35,7 @@ jobs:
 
   deploy:
     runs-on: deploy
-    if: github.ref == 'refs/heads/prod'
+    if: github.ref == 'refs/heads/main'
     needs: [check, containerize]
     env:
       FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

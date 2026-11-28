@@ -106,8 +106,8 @@ The production build sequence:
 CI runs on push via Forgejo Workflows:
 
 1. **check** (all branches) — validates Nix flake
-2. **containerize** (prod branch) — builds Docker image via Nix, pushes to `registry.fly.io`
-3. **deploy** (prod branch) — deploys image to Fly.io
+2. **containerize** (main branch) — builds Docker image via Nix, pushes to `registry.fly.io`
+3. **deploy** (main branch) — deploys image to Fly.io
 
 Manual deploy:
 
