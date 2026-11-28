@@ -1,0 +1,33 @@
+package components
+
+import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+
+// Closing call to action. Full-bleed dark band that sits between the page
+// content and the footer.
+templ CtaBand() {
+	<section data-reveal class="w-full bg-[#062b27] text-[#ecf0f3]">
+		<div class="max-w-[1240px] mx-auto px-4 py-12 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+			<h2 class="font-didot text-3xl sm:text-4xl lg:text-5xl leading-[1.1]">
+				Agenda tu <em class="italic text-[#2cd5c4]">evaluación</em>
+			</h2>
+			<div class="flex flex-col sm:flex-row gap-3">
+				<a
+					href={ templ.SafeURL(bookingURL) }
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center justify-center rounded-full bg-[#2cd5c4] px-7 py-3 text-base font-semibold text-[#062b27] transition-colors duration-200 hover:bg-[#3de6d5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3de6d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#062b27]"
+				>
+					Reservar hora
+				</a>
+				<a
+					href={ templ.SafeURL(model.ClinicWhatsAppURL) }
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center justify-center rounded-full border border-current px-7 py-3 text-base font-semibold text-[#ecf0f3] transition-colors duration-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3de6d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#062b27]"
+				>
+					WhatsApp { model.ClinicWhatsAppLabel }
+				</a>
+			</div>
+		</div>
+	</section>
+}
