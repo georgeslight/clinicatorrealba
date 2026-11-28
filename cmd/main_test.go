@@ -9,40 +9,72 @@ import (
 
 // r.Host is attacker-controlled. Before this was closed, any Host with
 // X-Forwarded-Proto: http produced a redirect to that host.
-func TestRedirectHostNeverReflectsUnknownHosts(t *testing.T) {
-	cases := map[string]string{
-		"clinicatorrealba.cl":      "clinicatorrealba.cl",
-		"clinicatorrealba.cl:443":  "clinicatorrealba.cl",
-		"clinicatorrealba.fly.dev": "clinicatorrealba.fly.dev",
-		"evil.example":             "clinicatorrealba.cl",
-		"evil.example:8080":        "clinicatorrealba.cl",
-		"":                         "clinicatorrealba.cl",
-		"[::1]:8080":               "clinicatorrealba.cl",
+func TestCanonicalHostMatchesOnlyTheApex(t *testing.T) {
+	cases := map[string]bool{
+		"clinicatorrealba.cl":      true,
+		"clinicatorrealba.cl:443":  true,
+		"www.clinicatorrealba.cl":  false,
+		"clinicatorrealba.fly.dev": false,
+		"evil.example":             false,
+		"evil.example:8080":        false,
+		"":                         false,
+		"[::1]:8080":               false,
 	}
 	for host, want := range cases {
-		if got := redirectHost(host); got != want {
-			t.Errorf("redirectHost(%q) = %q, want %q", host, got, want)
+		if got := isCanonicalHost(host); got != want {
+			t.Errorf("isCanonicalHost(%q) = %t, want %t", host, got, want)
 		}
 	}
 }
 
-func TestHTTPSRedirectIgnoresSpoofedHost(t *testing.T) {
-	var location string
+func TestCanonicalRedirectSendsEveryOtherOriginToTheApex(t *testing.T) {
+	cases := []struct {
+		name, url, proto string
+	}{
+		{"http on the apex", "http://clinicatorrealba.cl/servicios/ortodoncia", "http"},
+		{"spoofed host", "http://evil.example/servicios/ortodoncia", "http"},
+		{"www", "https://www.clinicatorrealba.cl/servicios/ortodoncia", "https"},
+		{"fly.dev", "https://clinicatorrealba.fly.dev/servicios/ortodoncia", "https"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			rec := serveThroughCanonicalRedirect(t, c.url, c.proto)
+			if rec.Code != http.StatusMovedPermanently {
+				t.Fatalf("status = %d, want 301", rec.Code)
+			}
+			if got := rec.Header().Get("Location"); got != "https://clinicatorrealba.cl/servicios/ortodoncia" {
+				t.Errorf("Location = %q, want https://clinicatorrealba.cl/servicios/ortodoncia", got)
+			}
+		})
+	}
+}
+
+func TestCanonicalRedirectLeavesTheApexAlone(t *testing.T) {
+	rec := serveThroughCanonicalRedirect(t, "https://clinicatorrealba.cl/servicios/ortodoncia", "https")
+	if rec.Code != http.StatusOK {
+		t.Errorf("status = %d, want 200", rec.Code)
+	}
+}
+
+// Fly's health checker reaches the machine over plain HTTP on the internal
+// hostname. A 301 there fails the check and rolls the deploy back.
+func TestHealthCheckIsNeverRedirected(t *testing.T) {
+	rec := serveThroughCanonicalRedirect(t, "http://clinicatorrealba.fly.dev/health", "http")
+	if rec.Code != http.StatusOK {
+		t.Errorf("status = %d, want 200", rec.Code)
+	}
+}
+
+func serveThroughCanonicalRedirect(t *testing.T, url, proto string) *httptest.ResponseRecorder {
+	t.Helper()
 	next := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {})
-	handler := httpsRedirect(next)
-
-	req := httptest.NewRequest(http.MethodGet, "http://evil.example/servicios/ortodoncia", nil)
-	req.Header.Set("X-Forwarded-Proto", "http")
+	req := httptest.NewRequest(http.MethodGet, url, nil)
+	if proto != "" {
+		req.Header.Set("X-Forwarded-Proto", proto)
+	}
 	rec := httptest.NewRecorder()
-	handler.ServeHTTP(rec, req)
-
-	if rec.Code != http.StatusMovedPermanently {
-		t.Fatalf("status = %d, want 301", rec.Code)
-	}
-	location = rec.Header().Get("Location")
-	if !strings.HasPrefix(location, "https://clinicatorrealba.cl/") {
-		t.Errorf("Location = %q, want https://clinicatorrealba.cl/...", location)
-	}
+	canonicalRedirect(next).ServeHTTP(rec, req)
+	return rec
 }
 
 func TestSecurityHeadersSetCSP(t *testing.T) {

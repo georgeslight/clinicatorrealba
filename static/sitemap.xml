@@ -6,37 +6,37 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.clinicatorrealba.cl/servicios/ortodoncia</loc>
+    <loc>https://clinicatorrealba.cl/servicios/ortodoncia</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.clinicatorrealba.cl/servicios/ortodoncia/a-linea</loc>
+    <loc>https://clinicatorrealba.cl/servicios/ortodoncia/a-linea</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.clinicatorrealba.cl/servicios/medicina-estetica</loc>
+    <loc>https://clinicatorrealba.cl/servicios/medicina-estetica</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.clinicatorrealba.cl/servicios/cirugia-oral</loc>
+    <loc>https://clinicatorrealba.cl/servicios/cirugia-oral</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.clinicatorrealba.cl/servicios/rehabilitacion-oral</loc>
+    <loc>https://clinicatorrealba.cl/servicios/rehabilitacion-oral</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.clinicatorrealba.cl/servicios/endodoncia</loc>
+    <loc>https://clinicatorrealba.cl/servicios/endodoncia</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.clinicatorrealba.cl/servicios/implantalogia-periodoncia</loc>
+    <loc>https://clinicatorrealba.cl/servicios/implantalogia-periodoncia</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

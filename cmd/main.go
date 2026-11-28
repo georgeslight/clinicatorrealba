@@ -74,7 +74,7 @@ func main() {
 	mux.HandleFunc("/servicios/rehabilitacion-oral", serviceHandler(servicios.RehabilitacionOralPage(), model.RehabilitacionOralMeta()))
 	mux.HandleFunc("/servicios/implantalogia-periodoncia", serviceHandler(servicios.ImplantologiaPeridonciaPage(), model.ImplantologiaPeridociaMeta()))
 
-	handler := securityHeaders(httpsRedirect(gzipMiddleware(mux)))
+	handler := securityHeaders(canonicalRedirect(gzipMiddleware(mux)))
 
 	fmt.Println("Listening on :3000")
 	if err := http.ListenAndServe(":3000", handler); err != nil {
@@ -148,35 +148,36 @@ func securityHeaders(next http.Handler) http.Handler {
 	})
 }
 
-// Hosts a redirect may target. r.Host is attacker-controlled, so building the
-// target from it is an open redirect; unknown hosts fall back to the canonical
-// domain rather than being reflected back.
-var publicHosts = map[string]bool{
-	"clinicatorrealba.cl":      true,
-	"www.clinicatorrealba.cl":  true,
-	"clinicatorrealba.fly.dev": true,
-}
+// One origin for the whole site. www, the fly.dev hostname and plain HTTP all
+// 301 to it, so every page has exactly one address. r.Host is attacker
+// controlled, so the target is a constant; the request host is only compared.
+const canonicalHost = "clinicatorrealba.cl"
 
-func redirectHost(requestHost string) string {
-	host := requestHost
-	if h, _, err := net.SplitHostPort(requestHost); err == nil {
-		host = h
-	}
-	if publicHosts[host] {
-		return host
-	}
-	return "clinicatorrealba.cl"
-}
+const canonicalOrigin = "https://" + canonicalHost
 
-func httpsRedirect(next http.Handler) http.Handler {
+// /health is exempt. Fly's checker reaches the machine over plain HTTP using
+// the app's internal hostname, so redirecting it away would fail every
+// deployment's health check.
+func canonicalRedirect(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("X-Forwarded-Proto") == "http" {
-			target := "https://" + redirectHost(r.Host) + r.URL.RequestURI()
-			http.Redirect(w, r, target, http.StatusMovedPermanently)
+		if r.URL.Path == "/health" {
+			next.ServeHTTP(w, r)
+			return
+		}
+		if r.Header.Get("X-Forwarded-Proto") == "http" || !isCanonicalHost(r.Host) {
+			http.Redirect(w, r, canonicalOrigin+r.URL.RequestURI(), http.StatusMovedPermanently)
 			return
 		}
 		next.ServeHTTP(w, r)
 	})
+}
+
+func isCanonicalHost(requestHost string) bool {
+	host := requestHost
+	if h, _, err := net.SplitHostPort(requestHost); err == nil {
+		host = h
+	}
+	return host == canonicalHost
 }
 
 type gzipResponseWriter struct {
