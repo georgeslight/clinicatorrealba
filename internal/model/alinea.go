@@ -71,6 +71,20 @@ func GetAlineaSteps() []AlineaStep {
 	}
 }
 
+// Brand mark shown above the process title. The background was keyed out of the
+// supplied PNG, so it sits on either theme; in dark mode it renders white.
+var AlineaLogo = struct {
+	Src    string
+	Alt    string
+	Width  int
+	Height int
+}{
+	Src:    "/public/a-linea/alinea-logo.png",
+	Alt:    "A-línea",
+	Width:  1184,
+	Height: 579,
+}
+
 var AlineaHighlights = []string{
 	"Escaneo digital, sin moldes",
 	"Planificación en 3D",
