@@ -8,9 +8,11 @@ type Partner struct {
 	Title     string
 	URL       string
 	DarkClass string
+	ImgClass  string
 }
 
-// Partner logos are exported at 288x73. Pola Office is 500x109.
+// Partner logos are exported at 288x73. Pola Office is 500x109 and the A-línea
+// mark is 1184x579 (max-h-11 keeps its visual weight in the row).
 const (
 	partnerLogoWidth  = 288
 	partnerLogoHeight = 73
@@ -18,6 +20,16 @@ const (
 
 func GetPartnersData() []Partner {
 	return []Partner{
+		{
+			Src:       "/public/a-linea/alinea-logo.png",
+			Alt:       "Logo A-línea",
+			Width:     1184,
+			Height:    579,
+			Title:     "A-línea",
+			URL:       "https://a-linea.cl/",
+			DarkClass: "dark:brightness-0 dark:invert",
+			ImgClass:  "max-h-11",
+		},
 		{
 			Src:   "/public/partners/cuti-lift.webp",
 			Alt:   "Foto Cutis Lift",
