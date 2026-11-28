@@ -49,7 +49,6 @@ No database. Content lives in Go structs under `internal/model/`.
 │       ├── input.css           # Tailwind source + custom theme variables
 │       └── styles.css          # Generated, minified output (committed)
 ├── Makefile                    # Build targets
-├── Dockerfile                  # Production image (debian bookworm-slim)
 ├── fly.toml                    # Fly.io config (port 3000, region gru, 256MB)
 ├── flake.nix                   # Nix dev shell + reproducible build
 └── .forgejo/workflows/
@@ -111,10 +110,25 @@ CI runs on push via Forgejo Workflows:
 Manual deploy:
 
 ```bash
-fly deploy
+# CI ships a prebuilt image; there is no Dockerfile in the repo.
+fly deploy -i registry.fly.io/clinicatorrealba:<tag>
 ```
 
 Fly.io config: `clinicatorrealba` app, region `gru`, 256MB RAM, auto-start enabled, scales to zero when idle.
+
+### Custom domains
+
+Neither the app nor the workflow configures domains — they are Fly-side state, so
+a redeploy will never fix a broken domain. The canonical origin is
+`https://clinicatorrealba.cl`; everything else 301s to it.
+
+```bash
+fly certs list -a clinicatorrealba   # each hostname must be "Issued"
+fly ips list   -a clinicatorrealba   # the A/AAAA the DNS must point at
+```
+
+The apex needs A + AAAA records (`.cl` cannot CNAME an apex). `www` needs its own
+certificate, otherwise TLS fails for that name while `*.fly.dev` keeps working.
 
 ## Security
 
@@ -127,8 +141,10 @@ Fly.io config: `clinicatorrealba` app, region `gru`, 256MB RAM, auto-start enabl
 - `Permissions-Policy` — camera, microphone and geolocation denied
 - `Strict-Transport-Security`
 
-Plus an HTTPS redirect middleware that only ever targets a known host, so a
-spoofed `Host` header cannot turn it into an open redirect.
+Plus a canonical redirect: `www.clinicatorrealba.cl`, `clinicatorrealba.fly.dev`
+and plain HTTP all 301 to `https://clinicatorrealba.cl`, built from a constant,
+never from the request `Host`, so a spoofed header cannot turn it into an open
+redirect. `/health` is exempt because Fly's checker speaks plain HTTP.
 
 ### Content Security Policy
 
