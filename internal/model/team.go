@@ -58,7 +58,7 @@ func GetTeamData() []TeamMember {
 			Title:       "Dr. Mario Hernández",
 		},
 		{
-			Src:         "/public/team/IMG_3502.webp",
+			Src:         "/public/team/alvaro-zuniga.webp",
 			Alt:         "Foto Dr. Álvaro Zúñiga",
 			Width:       teamPhotoWidth,
 			Height:      teamPhotoHeight,
