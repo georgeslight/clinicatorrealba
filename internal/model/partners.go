@@ -21,22 +21,22 @@ const (
 func GetPartnersData() []Partner {
 	return []Partner{
 		{
-			Src:       "/public/a-linea/alinea-logo.png",
-			Alt:       "Logo A-línea",
-			Width:     1184,
-			Height:    579,
-			Title:     "A-línea",
-			URL:       "https://a-linea.cl/",
-			DarkClass: "dark:brightness-0 dark:invert",
-			ImgClass:  "max-h-11",
+			Src:    "/public/a-linea/alinea-logo.png",
+			Alt:    "Logo A-línea",
+			Width:  1184,
+			Height: 579,
+			Title:  "A-línea",
+			URL:    "https://a-linea.cl/",
+			// Keeps its own blue in both themes; dark:brightness-0 inverted it to white.
+			ImgClass: "max-h-11",
 		},
 		{
-			Src:   "/public/partners/cuti-lift.webp",
-			Alt:   "Foto Cutis Lift",
-			Width: partnerLogoWidth,
+			Src:    "/public/partners/cuti-lift.webp",
+			Alt:    "Foto Cutis Lift",
+			Width:  partnerLogoWidth,
 			Height: partnerLogoHeight,
-			Title: "Cutis Lift",
-			URL:   "https://www.onyx17.com/",
+			Title:  "Cutis Lift",
+			URL:    "https://www.onyx17.com/",
 		},
 		{
 			Src:       "/public/partners/galderma-logo.webp",
@@ -48,12 +48,12 @@ func GetPartnersData() []Partner {
 			DarkClass: "dark:brightness-0 dark:invert",
 		},
 		{
-			Src:   "/public/partners/colgate-logo.webp",
-			Alt:   "Foto Colgate",
-			Width: partnerLogoWidth,
+			Src:    "/public/partners/colgate-logo.webp",
+			Alt:    "Foto Colgate",
+			Width:  partnerLogoWidth,
 			Height: partnerLogoHeight,
-			Title: "Colgate",
-			URL:   "https://www.colgate.com/es-cl",
+			Title:  "Colgate",
+			URL:    "https://www.colgate.com/es-cl",
 		},
 		{
 			Src:       "/public/partners/polaoffice-logo.webp",
