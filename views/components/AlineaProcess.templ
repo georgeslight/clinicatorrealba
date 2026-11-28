@@ -6,189 +6,51 @@ import (
 	"codeberg.org/ligeros/clinicatorrealba/internal/model"
 )
 
-// The A-línea clip sits large between the intro copy and the steps. Clicking it
-// grows the same footage into a centred player (FLIP via the Web Animations
-// API), so the click reads as a zoom rather than a new screen.
 templ AlineaProcess() {
-	<div x-data="alineaCinema()">
-		<section id="alinea-proceso" data-reveal class="w-full py-16">
-			<div class="max-w-[1240px] mx-auto px-4">
-				<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 lg:items-end">
-					<h2 class="font-didot font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1]">
-						Así se hacen tus <em class="italic text-[#0c9486] dark:text-[#2cd5c4]">alineadores</em>
-					</h2>
-					<p class="text-base leading-relaxed text-gray-700 dark:text-gray-300 lg:max-w-md lg:justify-self-end">
-						Del escaneo a tu caja de alineadores: planificados por ortodoncistas y fabricados
-						en Chile. En Clínica Torrealba te acompañamos en todo el tratamiento.
-					</p>
-				</div>
-				<div class="pt-10">
-					<button
-						type="button"
-						x-ref="preview"
-						x-bind:class="open ? 'invisible' : ''"
-						@click="show()"
-						aria-haspopup="dialog"
-						aria-controls="alinea-video"
-						aria-label="Ver el video de A-línea en grande"
-						class="group relative block w-full max-w-[900px] mx-auto rounded-lg overflow-hidden bg-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
-					>
-						<video
-							class="w-full h-auto aspect-video object-cover"
-							src="/public/a-linea/a-linea-introducction.mp4"
-							preload="metadata"
-							muted
-							playsinline
-							tabindex="-1"
-							aria-hidden="true"
-						></video>
-						<span class="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors duration-200 group-hover:bg-black/40">
-							<span class="flex items-center justify-center w-20 h-20 rounded-full bg-[#2cd5c4] text-[#062b27] shadow-lg transition-transform duration-200 group-hover:scale-110">
-								<svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-									<path d="M8 5v14l11-7z"></path>
-								</svg>
-							</span>
-						</span>
-					</button>
-				</div>
-				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 pt-12">
-					for i, step := range model.GetAlineaSteps() {
-						<div class="border-t border-black/15 dark:border-white/20 pt-5">
-							<span class="font-didot italic text-sm text-[#0c9486] dark:text-[#2cd5c4]">
-								{ fmt.Sprintf("%02d", i+1) }
-							</span>
-							<h3 class="font-didot text-xl pt-2 lg:min-h-[3.75rem]">{ step.Title }</h3>
-							<p class="text-sm leading-relaxed pt-3 text-gray-700 dark:text-gray-300">
-								{ step.Detail }
-							</p>
-						</div>
-					}
-				</div>
-				<div class="pt-12">
-					<a
-						href={ templ.SafeURL(model.ClinicWhatsAppURL) }
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex items-center justify-center rounded-full bg-[#2cd5c4] px-7 py-3 text-base font-semibold text-[#062b27] transition-colors duration-200 hover:bg-[#3de6d5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
-					>
-						Evalúa tu caso de alineadores
-					</a>
-				</div>
+	<section id="alinea-proceso" data-reveal class="w-full py-16">
+		<div class="max-w-[1240px] mx-auto px-4">
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 lg:items-end">
+				<h2 class="font-didot font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1]">
+					Así se hacen tus <em class="italic text-[#0c9486] dark:text-[#2cd5c4]">alineadores</em>
+				</h2>
+				<p class="text-base leading-relaxed text-gray-700 dark:text-gray-300 lg:max-w-md lg:justify-self-end">
+					Del escaneo a tu caja de alineadores: planificados por ortodoncistas y fabricados
+					en Chile. En Clínica Torrealba te acompañamos en todo el tratamiento.
+				</p>
 			</div>
-		</section>
-		<div
-			id="alinea-video"
-			x-show="open"
-			x-cloak
-			x-effect="document.body.style.overflow = open ? 'hidden' : ''"
-			@keydown.escape.window="hide()"
-			@click.self="hide()"
-			role="dialog"
-			aria-modal="true"
-			aria-label="Video de presentación de alineadores A-línea"
-			x-transition:enter="transition-opacity ease-out duration-300"
-			x-transition:enter-start="opacity-0"
-			x-transition:enter-end="opacity-100"
-			x-transition:leave="transition-opacity ease-in duration-200"
-			x-transition:leave-start="opacity-100"
-			x-transition:leave-end="opacity-0"
-			class="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 p-4 sm:p-8"
-		>
-			<div x-ref="panel" class="relative w-full max-w-[1200px]" style="transform-origin: top left;">
+			<div class="pt-10">
 				<video
-					x-ref="player"
-					class="w-full aspect-video rounded-lg bg-black shadow-2xl"
+					class="w-full h-auto aspect-video rounded-lg bg-black"
 					src="/public/a-linea/a-linea-introducction.mp4"
 					controls
 					playsinline
 					preload="metadata"
+					aria-label="Cómo se fabrican los alineadores A-línea"
 				></video>
-				<button
-					type="button"
-					x-ref="close"
-					@click="hide()"
-					aria-label="Cerrar video"
-					class="absolute -top-12 right-0 flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white cursor-pointer transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3de6d5]"
+			</div>
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 pt-12">
+				for i, step := range model.GetAlineaSteps() {
+					<div class="border-t border-black/15 dark:border-white/20 pt-5">
+						<span class="font-didot italic text-sm text-[#0c9486] dark:text-[#2cd5c4]">
+							{ fmt.Sprintf("%02d", i+1) }
+						</span>
+						<h3 class="font-didot text-xl pt-2 lg:min-h-[3.75rem]">{ step.Title }</h3>
+						<p class="text-sm leading-relaxed pt-3 text-gray-700 dark:text-gray-300">
+							{ step.Detail }
+						</p>
+					</div>
+				}
+			</div>
+			<div class="pt-12">
+				<a
+					href={ templ.SafeURL(model.ClinicWhatsAppURL) }
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center justify-center rounded-full bg-[#2cd5c4] px-7 py-3 text-base font-semibold text-[#062b27] transition-colors duration-200 hover:bg-[#3de6d5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
 				>
-					Cerrar
-					<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-					</svg>
-				</button>
+					Evalúa tu caso de alineadores
+				</a>
 			</div>
 		</div>
-		<script>
-			window.alineaCinema = function () {
-				return {
-					open: false,
-					closing: false,
-					origin: null,
-					reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-
-					rectOf: function (el) {
-						var r = el.getBoundingClientRect();
-						return { left: r.left, top: r.top, width: r.width, height: r.height };
-					},
-					// Transform that maps the panel's final rect onto the thumbnail's rect.
-					flipFrom: function (panelRect) {
-						var from = this.origin || panelRect;
-						var sx = from.width / panelRect.width;
-						var sy = from.height / panelRect.height;
-						var dx = from.left - panelRect.left;
-						var dy = from.top - panelRect.top;
-						return 'translate(' + dx + 'px, ' + dy + 'px) scale(' + sx + ', ' + sy + ')';
-					},
-					show: function () {
-						var self = this;
-						if (this.open) return;
-						this.origin = this.rectOf(this.$refs.preview);
-						this.open = true;
-						this.$nextTick(function () {
-							requestAnimationFrame(function () {
-								var panel = self.$refs.panel;
-								if (!self.reduceMotion) {
-									panel.animate(
-										[
-											// The panel starts exactly over the thumbnail, so it needs no fade:
-											// the thumbnail hides instead, which avoids a ghosted double image.
-											{ transform: self.flipFrom(self.rectOf(panel)) },
-											{ transform: 'none' }
-										],
-										{ duration: 460, easing: 'cubic-bezier(0.22, 0, 0, 1)' }
-									);
-								}
-								self.$refs.close.focus();
-								self.$refs.player.play().catch(function () {});
-							});
-						});
-					},
-					hide: function () {
-						var self = this;
-						if (!this.open || this.closing) return;
-						this.$refs.player.pause();
-						if (this.reduceMotion) {
-							this.open = false;
-							this.$refs.preview.focus();
-							return;
-						}
-						this.closing = true;
-						var panel = this.$refs.panel;
-						var animation = panel.animate(
-							[
-								{ transform: 'none' },
-								{ transform: this.flipFrom(this.rectOf(panel)) }
-							],
-							{ duration: 320, easing: 'cubic-bezier(0.4, 0, 1, 1)' }
-						);
-						animation.onfinish = function () {
-							self.open = false;
-							self.closing = false;
-							// The thumbnail is still invisible until Alpine flushes x-bind:class.
-							self.$nextTick(function () { self.$refs.preview.focus(); });
-						};
-					}
-				};
-			};
-		</script>
-	</div>
+	</section>
 }
