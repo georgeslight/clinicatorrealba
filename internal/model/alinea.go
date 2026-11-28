@@ -10,6 +10,23 @@ var Alinea = struct {
 	ChannelURL: "https://www.youtube.com/@a-linea-chile",
 }
 
+// The orthodontist who plans the cases, shown next to the A-línea intro.
+var AlineaLead = struct {
+	Name   string
+	Role   string
+	Src    string
+	Alt    string
+	Width  int
+	Height int
+}{
+	Name:   "Dr. Alfredo Torrealba",
+	Role:   "Director clínico · Ortodoncista",
+	Src:    "/public/team/IMG_3278.webp",
+	Alt:    "Dr. Alfredo Torrealba, director clínico de Clínica Torrealba",
+	Width:  1200,
+	Height: 1800,
+}
+
 type AlineaStep struct {
 	Title  string
 	Detail string
