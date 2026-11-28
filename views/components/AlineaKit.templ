@@ -24,14 +24,15 @@ templ AlineaKit() {
 							muted
 							loop
 							playsinline
-							preload="metadata"
+							preload="auto"
 							x-on:play="playing = true"
 							x-on:pause="playing = false"
 							aria-label={ model.AlineaEstuche.Alt }
 						></video>
-						<!-- Autoplay is blocked on some setups (low power mode, Safari, data saver).
-						     The play overlay keeps the clip discoverable, and the pause button
-						     satisfies the pause requirement for looping motion. -->
+						<!-- Autoplay is still refused on low power mode, data saver and in-app
+						     webviews. The base layout retries playback on the first gesture; this
+						     overlay is the fallback, and the pause button satisfies the pause
+						     requirement for looping motion. -->
 						<button
 							type="button"
 							x-cloak
