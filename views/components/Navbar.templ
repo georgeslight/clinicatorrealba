@@ -4,7 +4,7 @@ import "fmt"
 
 const bookingURL = "https://4c2c5c15e0c38ccb091c5ef98afcb3afac9dce65.agenda.softwaredentalink.com/agenda"
 
-const navLinkClasses = "font-montserrat text-sm 2xl:text-base font-medium rounded-sm transition-colors duration-150 hover:text-[#0d6f66] dark:hover:text-[#2cd5c4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
+const navLinkClasses = "font-montserrat text-sm 2xl:text-base font-medium whitespace-nowrap rounded-sm transition-colors duration-150 hover:text-[#0d6f66] dark:hover:text-[#2cd5c4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2"
 
 // The section the reader is inside gets the brand teal and an underline. The
 // resting colour is bound too, so the two states never fight over the cascade.
@@ -88,12 +88,12 @@ templ Navbar() {
 			</div>
 			<!-- Desktop Nav -->
 			<div class="hidden lg:flex flex-grow items-center justify-end gap-6 2xl:gap-10">
-				<ul class="flex items-center gap-5 xl:gap-7">
+				<ul class="flex items-center gap-4 xl:gap-7">
 					<li>
 						<a href="/#home" class={ navLinkClasses } x-bind:class={ navActiveClass("home") }>Inicio</a>
 					</li>
 					<li>
-						<a href="/#alinea" class={ navLinkClasses } x-bind:class={ navActiveClass("alinea") }>Alineadores</a>
+						<a href="/#alinea" class={ navLinkClasses } x-bind:class={ navActiveClass("alinea") }>Alineadores A-línea</a>
 					</li>
 					<li>
 						<a href="/#team" class={ navLinkClasses } x-bind:class={ navActiveClass("team") }>Equipo</a>
@@ -105,7 +105,10 @@ templ Navbar() {
 						<a href="/#sedes" class={ navLinkClasses } x-bind:class={ navActiveClass("sedes") }>Sedes</a>
 					</li>
 				</ul>
-				@bookingCta("text-xs 2xl:text-sm", "hidden")
+				// Booking needs the full row: below xl the links plus the pill do not fit.
+				<div class="hidden xl:block">
+					@bookingCta("text-xs 2xl:text-sm", "")
+				</div>
 				@themeToggle()
 			</div>
 			<!-- Mobile Menu Button -->
@@ -168,7 +171,7 @@ templ Navbar() {
 				<div class="py-4 flex flex-col">
 					<ul class="">
 						<li><a href="/#home" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Inicio</a></li>
-						<li><a href="/#alinea" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Alineadores</a></li>
+						<li><a href="/#alinea" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Alineadores A-línea</a></li>
 						<li><a href="/#team" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Equipo</a></li>
 						<li><a href="/#specialities" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Especialidades</a></li>
 						<li><a href="/#sedes" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#0d6f66] dark:hover:text-[#2cd5c4]">Sedes</a></li>
