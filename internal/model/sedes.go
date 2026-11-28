@@ -3,31 +3,30 @@ package model
 type Sede struct {
 	Name          string
 	Address       string
-	Lat           float64
-	Lng           float64
 	DirectionsURL string
 }
 
-// One entry per clinic. The cards, the directions links and the map markers all
-// read from this list, so a sede is described exactly once.
+// One entry per clinic. The cards and the directions links read from this list,
+// so a sede is described exactly once.
 func GetSedes() []Sede {
 	return []Sede{
 		{
 			Name:          "La Dehesa",
 			Address:       "Av. La Dehesa 1201, oficina 227, Torre Oriente, Lo Barnechea",
-			Lat:           -33.360447,
-			Lng:           -70.515612,
 			DirectionsURL: "https://www.google.com/maps/dir//-33.360447,-70.515612/",
 		},
 		{
 			Name:          "Huechuraba",
 			Address:       "Av. Pedro Fontova 6651, local 33, segundo piso, Huechuraba",
-			Lat:           -33.361595,
-			Lng:           -70.670206,
 			DirectionsURL: "https://www.google.com/maps/dir//Clinica+Torrealba+-+Av.+Pedro+Fontova+6651,+8600578+Huechuraba",
 		},
 	}
 }
+
+// Keyless Google embed: it resolves to the clinic's Google listing, with the
+// place card and "Ver en Google Maps". A plain embed pins one place, so swap
+// this for a My Maps embed (maps/d/u/0/embed?mid=…) to show both sedes.
+const SedesMapEmbedURL = "https://www.google.com/maps?q=Cl%C3%ADnica+Torrealba+Ortodoncia+y+Est%C3%A9tica+Facial&hl=es&z=13&output=embed"
 
 const (
 	ClinicHours         = "Lunes a viernes, 9:00 a 19:30"
