@@ -30,7 +30,15 @@ var AlineaLead = struct {
 type AlineaStep struct {
 	Title  string
 	Detail string
+	Src    string
+	Alt    string
 }
+
+// Step stills are frames of the A-línea clip, exported at 1280x720.
+const (
+	AlineaStepWidth  = 1280
+	AlineaStepHeight = 720
+)
 
 // The patient-facing manufacturing story: what happens to a case between the
 // scan and the box of aligners.
@@ -39,18 +47,26 @@ func GetAlineaSteps() []AlineaStep {
 		{
 			Title:  "Escaneo digital, sin moldes",
 			Detail: "Registramos tu boca con un escáner intraoral. Sin pastas ni moldes incómodos, en una sola sesión.",
+			Src:    "/public/a-linea/alinea-escaneo.jpeg",
+			Alt:    "Escáner intraoral registrando la boca de una paciente",
 		},
 		{
 			Title:  "Planificación por ortodoncistas",
 			Detail: "El movimiento se diseña pieza por pieza en la plataforma A-línea, antes de fabricar nada.",
+			Src:    "/public/a-linea/alinea-planificacion.jpeg",
+			Alt:    "Planificación digital del movimiento dental en la plataforma A-línea",
 		},
 		{
 			Title:  "Fabricados en Chile",
 			Detail: "A-línea produce tus alineadores en el país con impresión 3D y termoformado, caso por caso.",
+			Src:    "/public/a-linea/alinea-fabricacion.jpeg",
+			Alt:    "Impresión 3D de los modelos que se termoforman en el laboratorio A-línea",
 		},
 		{
 			Title:  "Directo a tu clínica",
 			Detail: "Retiras tus cajas en La Dehesa o Huechuraba y los controles se hacen con nosotros.",
+			Src:    "/public/a-linea/alinea-envio.jpeg",
+			Alt:    "Caja de alineadores A-línea lista para entregar en la clínica",
 		},
 	}
 }

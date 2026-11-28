@@ -2,6 +2,7 @@ package components
 
 import (
 	"fmt"
+	"strconv"
 
 	"codeberg.org/ligeros/clinicatorrealba/internal/model"
 )
@@ -31,7 +32,17 @@ templ AlineaProcess() {
 			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 pt-12">
 				for i, step := range model.GetAlineaSteps() {
 					<div class="border-t border-black/15 dark:border-white/20 pt-5">
-						<span class="font-didot italic text-sm text-[#0c9486] dark:text-[#2cd5c4]">
+						<img
+							src={ step.Src }
+							alt={ step.Alt }
+							width={ strconv.Itoa(model.AlineaStepWidth) }
+							height={ strconv.Itoa(model.AlineaStepHeight) }
+							class="w-full aspect-video object-cover rounded-md"
+							loading="lazy"
+							fetchpriority="low"
+							decoding="async"
+						/>
+						<span class="block pt-4 font-didot italic text-sm text-[#0c9486] dark:text-[#2cd5c4]">
 							{ fmt.Sprintf("%02d", i+1) }
 						</span>
 						<h3 class="font-didot text-xl pt-2 lg:min-h-[3.75rem]">{ step.Title }</h3>
