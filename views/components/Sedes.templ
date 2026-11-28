@@ -28,7 +28,7 @@ func sedesMapData(sedes []model.Sede) string {
 }
 
 templ Sedes() {
-	<section id="sedes" data-reveal class="w-full py-16">
+	<section id="sedes" data-reveal class="w-full py-16 my-12 lg:my-20">
 		<div class="max-w-[1240px] mx-auto px-4">
 			<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
 				<div>
@@ -66,9 +66,6 @@ templ Sedes() {
 								{ model.ClinicWhatsAppLabel }
 							</a>
 						</p>
-					</div>
-					<div class="pt-8">
-						@bookingCta("text-sm", "hidden")
 					</div>
 				</div>
 				<div>
