@@ -1,6 +1,25 @@
 package components
 
-import "codeberg.org/ligeros/clinicatorrealba/internal/model"
+import (
+	"encoding/json"
+	"fmt"
+
+	"codeberg.org/ligeros/clinicatorrealba/internal/model"
+)
+
+// Alpine state for the map tabs. Only the selected sede's embed is bound to the
+// iframe, so the second map is never requested.
+func sedesPanelData(sedes []model.Sede) string {
+	maps := make([]string, len(sedes))
+	for i, sede := range sedes {
+		maps[i] = sede.MapEmbedURL
+	}
+	encoded, err := json.Marshal(maps)
+	if err != nil {
+		return "{ active: 0, maps: [] }"
+	}
+	return fmt.Sprintf("{ active: 0, maps: %s }", encoded)
+}
 
 templ Sedes() {
 	<section id="sedes" data-reveal class="w-full py-16 my-12 lg:my-20">
@@ -43,11 +62,26 @@ templ Sedes() {
 						</p>
 					</div>
 				</div>
-				<div>
+				<div class="relative z-0" x-data={ sedesPanelData(model.GetSedes()) }>
+					<div class="flex gap-2 pb-3" role="tablist" aria-label="Mapa de cada sede">
+						for i, sede := range model.GetSedes() {
+							<button
+								type="button"
+								role="tab"
+								aria-controls="sedes-map"
+								x-bind:aria-selected={ fmt.Sprintf("active === %d", i) }
+								@click={ fmt.Sprintf("active = %d", i) }
+								class="rounded-full px-4 py-2 text-sm font-didot uppercase tracking-[0.08em] cursor-pointer bg-black/[0.04] dark:bg-white/10 aria-selected:bg-[#2cd5c4] aria-selected:text-[#062b27] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84]"
+							>
+								{ sede.Name }
+							</button>
+						}
+					</div>
 					<iframe
-						src={ templ.SafeURL(model.SedesMapEmbedURL) }
-						title="Mapa de Clínica Dental Torrealba"
-						class="relative z-0 w-full h-[320px] lg:h-[420px] rounded-lg bg-black/5 dark:bg-white/5"
+						id="sedes-map"
+						x-bind:src="maps[active]"
+						title="Mapa de las sedes de Clínica Dental Torrealba"
+						class="w-full h-[320px] lg:h-[400px] rounded-lg bg-black/5 dark:bg-white/5"
 						style="border:0;"
 						loading="lazy"
 						referrerpolicy="no-referrer-when-downgrade"
