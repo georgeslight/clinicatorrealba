@@ -44,7 +44,7 @@ func GetConveniosData() []Convenio {
 			Width:  convenioLogoWidth,
 			Height: convenioLogoHeight,
 			Title:  "Dental Assist",
-			URL:   "https://www.dentalassist.cl/",
+			URL:    "https://www.dentalassist.cl/",
 		},
 		{
 			Src:    "/public/convenios/logo-dentalAssist.webp",
@@ -52,7 +52,16 @@ func GetConveniosData() []Convenio {
 			Width:  convenioLogoWidth,
 			Height: convenioLogoHeight,
 			Title:  "Global Dent",
-			URL:   "",
+			URL:    "",
+		},
+		{
+			Src:       "/public/convenios/logo-fundamenta.webp",
+			Alt:       "Logo Fundamenta Inmobiliaria",
+			Width:     convenioLogoWidth,
+			Height:    convenioLogoHeight,
+			Title:     "Fundamenta",
+			URL:       "https://www.fundamenta.cl/",
+			DarkClass: "dark:brightness-[1.6]",
 		},
 		{
 			Src:    "/public/convenios/logo-cepaPumahue.webp",
@@ -60,7 +69,7 @@ func GetConveniosData() []Convenio {
 			Width:  convenioLogoWidth,
 			Height: convenioLogoHeight,
 			Title:  "CEPA Pumahue",
-			URL:   "http://cepapumahue.cl/1967/w3-channel.html",
+			URL:    "http://cepapumahue.cl/1967/w3-channel.html",
 		},
 		{
 			Src:       "/public/convenios/logo-municipalidadDeHuechuraba.webp",

@@ -31,6 +31,15 @@ func GetPartnersData() []Partner {
 			ImgClass: "max-h-11",
 		},
 		{
+			Src:       "/public/partners/logo-abbott.webp",
+			Alt:       "Logo Abbott",
+			Width:     partnerLogoWidth,
+			Height:    partnerLogoHeight,
+			Title:     "Abbott",
+			URL:       "https://www.abbott.com/",
+			DarkClass: "dark:invert dark:hue-rotate-180",
+		},
+		{
 			Src:    "/public/partners/cuti-lift.webp",
 			Alt:    "Foto Cutis Lift",
 			Width:  partnerLogoWidth,
