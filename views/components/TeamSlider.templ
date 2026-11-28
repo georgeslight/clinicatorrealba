@@ -107,7 +107,7 @@ templ TeamSlider(team []model.TeamMember) {
 											<h3 class="text-sm sm:text-base xl:text-xl text-white text-center px-1 pt-1.5 pb-0.5 sm:py-1.5 lg:py-3 text-wrap">
 												{ member.Title }
 											</h3>
-											<ul class="font-montserrat font-thin italic text-xs sm:text-sm xl:text-lg px-1 text-white text-center list m-auto w-fit leading-normal lg:leading-relaxed h-auto break-words text-wrap">
+											<ul class="font-montserrat font-light italic text-xs sm:text-sm xl:text-lg px-1 text-white text-center list m-auto w-fit leading-normal lg:leading-relaxed h-auto break-words text-wrap">
 												for _, desc := range member.Description {
 													<li>{ desc }</li>
 												}
