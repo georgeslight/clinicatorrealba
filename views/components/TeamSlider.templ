@@ -32,7 +32,7 @@ templ TeamSlider(team []model.TeamMember) {
 							items.reverse().forEach(c => this.$refs.track.prepend(c.cloneNode(true)));
 							this.offset = this.total;
 							this.current = this.offset;
-							this.timer = setInterval(() => { this.next(); }, 5000);
+							this.timer = setInterval(() => { this.next(); }, 4000);
 							this.$nextTick(() => {
 								requestAnimationFrame(() => { this.skip = false; });
 							});
