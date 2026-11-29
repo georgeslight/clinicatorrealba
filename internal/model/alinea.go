@@ -30,14 +30,17 @@ var AlineaLead = struct {
 type AlineaStep struct {
 	Title  string
 	Detail string
-	Src    string
 	Alt    string
+	Image  *Image
 }
 
-// Step stills are frames of the A-línea clip, exported at 1280x720.
+// Step stills are frames of the A-línea clip, exported at 1280x720 and shown in a
+// 4-up grid, so the 480w/768w variants cover every slot.
 const (
 	AlineaStepWidth  = 1280
 	AlineaStepHeight = 720
+
+	stepSizes = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
 )
 
 // The patient-facing manufacturing story: what happens to a case between the
@@ -47,25 +50,25 @@ func GetAlineaSteps() []AlineaStep {
 		{
 			Title:  "Escaneo digital, sin moldes",
 			Detail: "Registramos tu boca con un escáner intraoral. Sin pastas ni moldes incómodos, en una sola sesión.",
-			Src:    "/public/a-linea/alinea-escaneo.jpeg",
+			Image:  responsive("/public/a-linea/alinea-escaneo.webp", stepSizes),
 			Alt:    "Escáner intraoral registrando la boca de una paciente",
 		},
 		{
 			Title:  "Planificación por ortodoncistas",
 			Detail: "El movimiento se diseña pieza por pieza en la plataforma A-línea, antes de fabricar nada.",
-			Src:    "/public/a-linea/alinea-planificacion.jpeg",
+			Image:  responsive("/public/a-linea/alinea-planificacion.webp", stepSizes),
 			Alt:    "Planificación digital del movimiento dental en la plataforma A-línea",
 		},
 		{
 			Title:  "Fabricados en Chile",
 			Detail: "A-línea produce tus alineadores en el país con impresión 3D y termoformado, caso por caso.",
-			Src:    "/public/a-linea/alinea-fabricacion.jpeg",
+			Image:  responsive("/public/a-linea/alinea-fabricacion.webp", stepSizes),
 			Alt:    "Impresión 3D de los modelos que se termoforman en el laboratorio A-línea",
 		},
 		{
 			Title:  "Directo a tu clínica",
 			Detail: "Retiras tus cajas en La Dehesa o Huechuraba y los controles se hacen con nosotros.",
-			Src:    "/public/a-linea/alinea-envio.jpeg",
+			Image:  responsive("/public/a-linea/alinea-envio.webp", stepSizes),
 			Alt:    "Caja de alineadores A-línea lista para entregar en la clínica",
 		},
 	}
@@ -93,7 +96,7 @@ var AlineaEstuche = struct {
 	Alt    string
 }{
 	Src:    "/public/a-linea/alinea-estuche.mp4",
-	Poster: "/public/a-linea/alinea-estuche-poster.jpeg",
+	Poster: "/public/a-linea/alinea-estuche-poster.webp",
 	Alt:    "Estuche A-línea guardando los alineadores",
 }
 

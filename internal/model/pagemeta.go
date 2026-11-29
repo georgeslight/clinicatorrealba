@@ -28,25 +28,26 @@ type PageMeta struct {
 
 const heroSizes = "(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw"
 
-// hero builds an image with 480w/768w variants from scripts/resize-heroes.sh.
-func hero(src string) *Image {
+// responsive builds an image whose 480w/768w variants sit next to the source file.
+// sizes describes the rendered slot so the browser picks the smallest variant that fits.
+func responsive(src, sizes string) *Image {
 	base := strings.TrimSuffix(src, ".webp")
 	return &Image{
 		Src:    src,
 		SrcSet: fmt.Sprintf("%s-480.webp 480w, %s-768.webp 768w, %s 1280w", base, base, src),
-		Sizes:  heroSizes,
+		Sizes:  sizes,
 	}
 }
 
 var (
 	HomeHeroLogo = &Image{Src: "/public/assets/torrealba-negro.webp"}
 
-	HeroCirugiaOral        = hero("/public/cirugia/cirugia-oral.webp")
-	HeroEndodoncia         = hero("/public/endodoncia/IMG_2071.webp")
-	HeroImplantologia      = hero("/public/implantologia-peridoncia/IMG_1873.webp")
-	HeroMedicinaEstetica   = hero("/public/medicina-estetica/IMG_2003.webp")
-	HeroOrtodoncia         = hero("/public/ortodoncia/ortodoncia.webp")
-	HeroRehabilitacionOral = hero("/public/rehabilitacion-oral/IMG_1963-r.webp")
+	HeroCirugiaOral        = responsive("/public/cirugia/cirugia-oral.webp", heroSizes)
+	HeroEndodoncia         = responsive("/public/endodoncia/IMG_2071.webp", heroSizes)
+	HeroImplantologia      = responsive("/public/implantologia-peridoncia/IMG_1873.webp", heroSizes)
+	HeroMedicinaEstetica   = responsive("/public/medicina-estetica/IMG_2003.webp", heroSizes)
+	HeroOrtodoncia         = responsive("/public/ortodoncia/ortodoncia.webp", heroSizes)
+	HeroRehabilitacionOral = responsive("/public/rehabilitacion-oral/IMG_1963-r.webp", heroSizes)
 
 	// Above-the-fold fonts by page type.
 	serviceFonts = []string{"/public/fonts/Didot.woff2", "/public/fonts/HelveticaNeue.woff2"}

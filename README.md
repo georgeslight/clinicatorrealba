@@ -48,9 +48,6 @@ from third parties (see [External services](#external-services)).
 │   ├── css/input.css            # Tailwind source, theme, reveal/view-transition CSS
 │   ├── css/styles.css           # generated, gitignored
 │   └── robots.txt, sitemap.xml, manifest.json
-├── scripts/
-│   ├── resize-heroes.sh         # regenerates 480w/768w hero variants (ffmpeg)
-│   └── lighthouse-budget.sh     # performance budget against a running server
 ├── Makefile                     # templ / css / build / serve / watch / deploy
 ├── flake.nix                    # dev shell and reproducible Docker image
 ├── fly.toml                     # Fly app config (port 3000, gru, 256 MB)
@@ -142,14 +139,6 @@ go test ./...
 - `views/layouts/csp_test.go` — renders the home page and fails if an inline
   `<script>` or an `on*=` handler is reintroduced.
 - `internal/videos` — Atom parsing and `Módulo` course ordering.
-
-Scripts:
-
-- `./scripts/lighthouse-budget.sh [url] [min-score]` — defaults to
-  `http://localhost:3000/` and `0.98`. Needs a running server, uses `CHROME_PATH`
-  or a Chromium build from Nix, and exits non-zero below the budget.
-- `./scripts/resize-heroes.sh` — regenerates the 480w/768w hero variants from the
-  source `.webp` files; needs ffmpeg with libwebp.
 
 ## Build
 
@@ -262,8 +251,8 @@ before the 7-day window expires.
 - Open Graph + Twitter Card tags, per-page title/description/canonical
 - `sitemap.xml` (all 8 indexable URLs), `robots.txt`, `manifest.json`
 - Facebook domain-verification meta tag and the Google verification file
-- Per-page preload of the LCP image and above-the-fold fonts; hero images ship
-  480w/768w srcsets
+- Per-page preload of the LCP image and above-the-fold fonts; hero images and
+  the A-línea step stills ship 480w/768w srcsets
 - Unknown paths return the 404 page with status `404`
 
 ## Performance and accessibility
@@ -274,4 +263,3 @@ before the 7-day window expires.
 - View Transitions cross-fade navigations in supporting browsers; Firefox skips them.
 - Muted autoplay retries on the first user gesture for browsers that refuse it, and
   never overrides a pause.
-- `scripts/lighthouse-budget.sh` guards the performance score against regressions.

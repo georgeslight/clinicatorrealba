@@ -47,7 +47,9 @@ templ AlineaProcess() {
 				for i, step := range model.GetAlineaSteps() {
 					<div class="border-t border-black/15 dark:border-white/20 pt-5">
 						<img
-							src={ step.Src }
+							src={ step.Image.Src }
+							srcset={ step.Image.SrcSet }
+							sizes={ step.Image.Sizes }
 							alt={ step.Alt }
 							width={ strconv.Itoa(model.AlineaStepWidth) }
 							height={ strconv.Itoa(model.AlineaStepHeight) }
