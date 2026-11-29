@@ -155,12 +155,12 @@ const canonicalHost = "clinicatorrealba.cl"
 
 const canonicalOrigin = "https://" + canonicalHost
 
-// /health is exempt. Fly's checker reaches the machine over plain HTTP using
-// the app's internal hostname, so redirecting it away would fail every
-// deployment's health check.
+// /health must not redirect: Fly's checker speaks plain HTTP and would roll back.
+// Direct loopback requests are local dev; the edge always adds X-Forwarded-Proto.
 func canonicalRedirect(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/health" {
+		// No X-Forwarded-Proto means the request bypassed the edge proxy.
+		if r.URL.Path == "/health" || (r.Header.Get("X-Forwarded-Proto") == "" && isLocalDev(r.Host)) {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -172,12 +172,23 @@ func canonicalRedirect(next http.Handler) http.Handler {
 	})
 }
 
-func isCanonicalHost(requestHost string) bool {
-	host := requestHost
+func hostWithoutPort(requestHost string) string {
 	if h, _, err := net.SplitHostPort(requestHost); err == nil {
-		host = h
+		return h
 	}
-	return host == canonicalHost
+	return requestHost
+}
+
+func isCanonicalHost(requestHost string) bool {
+	return hostWithoutPort(requestHost) == canonicalHost
+}
+
+func isLocalDev(requestHost string) bool {
+	switch hostWithoutPort(requestHost) {
+	case "localhost", "127.0.0.1", "::1", "[::1]":
+		return true
+	}
+	return false
 }
 
 type gzipResponseWriter struct {

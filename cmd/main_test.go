@@ -56,8 +56,28 @@ func TestCanonicalRedirectLeavesTheApexAlone(t *testing.T) {
 	}
 }
 
-// Fly's health checker reaches the machine over plain HTTP on the internal
-// hostname. A 301 there fails the check and rolls the deploy back.
+// Redirecting loopback would send local dev to production.
+func TestLocalDevIsNeverRedirected(t *testing.T) {
+	for _, url := range []string{
+		"http://localhost:3000/",
+		"http://127.0.0.1:3000/servicios/ortodoncia",
+		"http://[::1]:3000/",
+	} {
+		if rec := serveThroughCanonicalRedirect(t, url, ""); rec.Code != http.StatusOK {
+			t.Errorf("%s: status = %d, want 200", url, rec.Code)
+		}
+	}
+}
+
+// The edge always sets X-Forwarded-Proto, so loopback still redirects there.
+func TestLoopbackThroughTheProxyStillRedirects(t *testing.T) {
+	rec := serveThroughCanonicalRedirect(t, "https://localhost:3000/", "https")
+	if rec.Code != http.StatusMovedPermanently {
+		t.Errorf("status = %d, want 301", rec.Code)
+	}
+}
+
+// Fly's checker speaks plain HTTP on the internal host, so /health cannot 301.
 func TestHealthCheckIsNeverRedirected(t *testing.T) {
 	rec := serveThroughCanonicalRedirect(t, "http://clinicatorrealba.fly.dev/health", "http")
 	if rec.Code != http.StatusOK {
