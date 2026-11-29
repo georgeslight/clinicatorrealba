@@ -36,14 +36,10 @@ templ Navbar() {
 				window.addEventListener('scroll', () => {
 					this.shadow = window.scrollY >= 90;
 				});
-				this.$watch('side', val => {
-					if (!val) return;
-					this.$nextTick(() => {
-						const sidebar = document.getElementById('sidebar-content');
-						if (!sidebar) return;
-						const focusable = Array.from(sidebar.querySelectorAll('a, button'));
-						focusable[0]?.focus();
-					});
+				this.$watch('side', open => {
+					if (!open) return;
+					// The first link is the logo; focusing it paints a ring on mobile.
+					this.$nextTick(() => document.getElementById('sidebar-content')?.focus());
 				});
 			},
 			spySections() {
@@ -60,18 +56,17 @@ templ Navbar() {
 			},
 			trapFocus(e) {
 				if (!this.side) return;
+				if (e.key === 'Escape') { this.side = false; return; }
+				if (e.key !== 'Tab') return;
 				const sidebar = document.getElementById('sidebar-content');
 				if (!sidebar) return;
 				const focusable = Array.from(sidebar.querySelectorAll('a, button'));
 				const first = focusable[0];
 				const last = focusable[focusable.length - 1];
-				if (e.key === 'Escape') { this.side = false; return; }
-				if (e.key !== 'Tab') return;
-				if (e.shiftKey) {
-					if (document.activeElement === first) { e.preventDefault(); last?.focus(); }
-				} else {
-					if (document.activeElement === last) { e.preventDefault(); first?.focus(); }
-				}
+				const focused = document.activeElement;
+				// Shift+Tab from the panel would leave the dialog.
+				if (e.shiftKey && (focused === first || focused === sidebar)) { e.preventDefault(); last?.focus(); }
+				if (!e.shiftKey && focused === last) { e.preventDefault(); first?.focus(); }
 			}
 		}"
 		@keydown.window="trapFocus($event)"
@@ -145,7 +140,7 @@ templ Navbar() {
 				</ul>
 				// Booking needs the full row: below xl the links plus the pill do not fit.
 				<div class="hidden xl:block">
-					@bookingCta("text-xs 2xl:text-sm")
+					@bookingCta("py-2.5 text-xs 2xl:text-sm")
 				</div>
 				@themeToggle()
 			</div>
@@ -180,16 +175,17 @@ templ Navbar() {
 				role="dialog"
 				aria-modal="true"
 				aria-label="Menú de navegación"
+				tabindex="-1"
 				:class="side ? 'translate-x-0' : '-translate-x-full'"
-				class="fixed left-0 top-0 w-[75%] sm:w-[60%] md:w-[45%] h-full bg-[#ecf0f3] dark:bg-[#151b23] p-10 z-50 lg:hidden transform transition-transform duration-500 ease-in-out"
+				class="outline-none fixed left-0 top-0 w-[75%] sm:w-[60%] md:w-[45%] h-full bg-[#ecf0f3] dark:bg-[#151b23] p-10 z-50 lg:hidden transform transition-transform duration-500 ease-in-out"
 				@touchstart.passive="startX = $event.touches[0].clientX; startY = $event.touches[0].clientY"
 				@touchmove.passive="
-					if (startX !== null && startY !== null) {
-						let diffX = startX - $event.touches[0].clientX;
-						let diffY = startY - $event.touches[0].clientY;
-						if (Math.abs(diffX) > Math.abs(diffY) && diffX > 0) { side = false; }
-						startX = null; startY = null;
-					}
+					if (startX === null || startY === null) return;
+					// A tap drifts a few pixels, hence the 60px threshold.
+					const diffX = startX - $event.touches[0].clientX;
+					const diffY = startY - $event.touches[0].clientY;
+					if (diffX < 0 || Math.abs(diffY) > 40) { startX = null; startY = null; return; }
+					if (diffX > 60) { side = false; startX = null; startY = null; }
 				"
 				x-cloak
 			>
@@ -214,15 +210,14 @@ templ Navbar() {
 						<li><a href="/#specialities" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#2cd5c4]">Especialidades</a></li>
 						<li><a href="/#sedes" @click="side = false" class="block py-4 text-sm font-medium hover:text-[#2cd5c4]">Sedes</a></li>
 						<li class="mt-4">
-							<!-- The pill extends 20px into the sidebar padding so its label starts on
-							     the same x line as the menu labels above. -->
+							<!-- The pill starts 20px into the sidebar padding to line up with the menu labels. -->
 							@bookingCta("w-fit -ml-5 py-3 text-sm")
 						</li>
 					</ul>
 				</div>
-				<!-- Sidebar Social Icons -->
-				<div class="pt-40 w-3/4 absolute inset-x-[10%] bottom-10">
-					<div class="flex items-center justify-between my-4 w-full sm:w-[80%]">
+				<!-- A padded wrapper here puts dead taps over the booking pill. -->
+				<div class="pointer-events-none w-3/4 absolute inset-x-[10%] bottom-10">
+					<div class="pointer-events-auto flex items-center justify-between my-4 w-full sm:w-[80%]">
 						@socialIconCircleSidebar("https://www.facebook.com/profile.php?id=61552994867158") {
 							@iconFacebook()
 						}
@@ -250,7 +245,7 @@ templ bookingCta(classes string) {
 		target="_blank"
 		rel="noopener noreferrer"
 		@click="side = false"
-		class={ "group inline-flex items-center justify-center rounded-full bg-[#2cd5c4] px-5 py-2.5 font-montserrat font-semibold text-[#062b27] whitespace-nowrap shadow-[0_6px_18px_-6px_rgba(44,213,196,0.85)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#3de6d5] hover:shadow-[0_12px_24px_-8px_rgba(44,213,196,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2 focus-visible:ring-offset-[#ecf0f3] dark:focus-visible:ring-offset-[#151b23]", classes }
+		class={ "group inline-flex items-center justify-center rounded-full bg-[#2cd5c4] px-5 font-montserrat font-semibold text-[#062b27] whitespace-nowrap shadow-[0_6px_18px_-6px_rgba(44,213,196,0.85)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#3de6d5] hover:shadow-[0_12px_24px_-8px_rgba(44,213,196,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e8f84] focus-visible:ring-offset-2 focus-visible:ring-offset-[#ecf0f3] dark:focus-visible:ring-offset-[#151b23]", classes }
 	>
 		<span>Agenda tu evaluación</span>
 	</a>
