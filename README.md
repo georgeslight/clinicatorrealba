@@ -1,7 +1,7 @@
 # Clínica Torrealba
 
-Marketing site for Clínica Torrealba, a dental and aesthetic medicine clinic with
-two locations in Santiago, Chile: La Dehesa and Huechuraba.
+Marketing site for Clínica Torrealba, a dental and aesthetic medicine clinic in
+Santiago, Chile
 
 The site is server-rendered Go with Templ templates. There is no database and no
 API keys. The server is one static binary, and assets live in `public/` and
@@ -17,11 +17,6 @@ The rewrite keeps the content, layout, and URLs, and replaces the JavaScript
 stack with a plain Go server. Pages render as HTML on the server. Alpine.js
 handles sliders and menus. Maps use keyless iframe embeds, so there is no Google
 Maps API key.
-
-Two routes differ from the original:
-
-- `/ubicacion` redirects to `/#sedes`; locations live on the home page.
-- `/servicios/ortodoncia/a-linea` is new.
 
 ## Architecture
 
@@ -80,6 +75,6 @@ Pushing to `main` runs `.forgejo/workflows/deploy.yml`. The workflow runs
 fly deploy -i registry.fly.io/clinicatorrealba:<tag>   # redeploy a built image
 ```
 
-`clinicatorrealba.cl` is the canonical address. `www`, the `fly.dev` hostname, and
-plain HTTP all redirect to it. DNS records and TLS certificates are configured in
-Fly.
+`clinicatorrealba.cl` is the canonical address. `www`, the `fly.dev` hostname,
+and plain HTTP all redirect to it. DNS records and TLS certificates are
+configured in Fly.
